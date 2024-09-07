@@ -1,0 +1,247 @@
+[
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "",
+    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
+  },
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#eleições-regionais---madeira-2024",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#eleições-regionais---madeira-2024",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "",
+    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
+  },
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#calculadora",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#calculadora",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "Calculadora",
+    "text": "Calculadora"
+  },
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#experimente",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#experimente",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "Experimente!",
+    "text": "Experimente!\nVeja como teria sido a distribuição dos mandatos no seu distrito nas legislativas de 2024 caso a lei eleitoral contemplasse o método de St Lagüe. Aqui pode encontrar os resultados de todos os distritos (círculos eleitorais). Para experimentar\n\ninsira os partidos e o número de votos na folha de cálculo à direita;\ninsira o número de mandatos (lugares) na caixa à esquerda;\nclique nos botões para ver os resultados e comparar."
+  },
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#hondt-e-python---exercício",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#hondt-e-python---exercício",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "Hondt e Python - exercício",
+    "text": "Hondt e Python - exercício\nAbaixo, em código Python, está um script que permite fazer a conversão de votos em mandatos com o método de Hondt, na situação particular das eleições regionais da Madeira de 24 de setembro de 2023.\n\nExecuta-o e confirma o resultado.\n\n\n\nCódigo\ndef metodo_hondt(votos, lugares):\n    resultados = [0] * len(votos)\n    for i in range(lugares):\n        quocientes = [voto/(resultados[j]+1) for j, voto in enumerate(votos)]\n        indice_max = quocientes.index(max(quocientes))\n        resultados[indice_max] += 1\n        #print(quocientes)\n    return resultados\n\n## Exemplo da RA Madeira\npartidos = [\"PSD\", \"PS\", \"JPP\", \"CH\", \"CDU\", \"IL\", \"PAN\", \"BE\", \"PTP\", \"LIVRE\"]\nvotos = [58399,28844,14933,12028,3677,3555,3046,3036,1369,858]\nlugares = 47\n##\nresultados = metodo_hondt(votos, lugares)\n\nfor i, j in zip(partidos,resultados):\n    print(f\"{i} obteve {j} mandatos.\")\n\n\nPSD obteve 23 mandatos.\nPS obteve 11 mandatos.\nJPP obteve 5 mandatos.\nCH obteve 4 mandatos.\nCDU obteve 1 mandatos.\nIL obteve 1 mandatos.\nPAN obteve 1 mandatos.\nBE obteve 1 mandatos.\nPTP obteve 0 mandatos.\nLIVRE obteve 0 mandatos.\n\n\n\nAltera o código de forma a obteres a conversão de votos em mandatos nas eleições de 2019, na mesma região.\nAltera o código de forma a obteres a conversão de votos em mandatos nas eleições de 2023, pelo método de Saint-Laguë.\n\nNota: a lista quocientes contém a fórmula \\(\\;\\frac{votos}{s+1}\\;\\) que permite obter os quocientes da divisão dos votos dos partidos pelos divisores \\(\\{1,2,3,\\cdots\\}\\). Na alteração que vais fazer ao código para implementares o método de Saint-Laguë, essa fórmula fica \\(\\;\\frac{votos}{2s+1}\\;\\). Qual é o significado desta mudança no denominador?"
+  },
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#pyggb",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#pyggb",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "PyGgb",
+    "text": "PyGgb\nO PyGgb é um ambiente online no qual pode programar em Python e ver os seus resultados gráficos no GeoGebra. O PyGgb está atualmente em versão beta. Pode reportar bugs, fazer pedidos de funcionalidades e partilhar programas interessantes que tenha feito em /r/pyggb.\nFazer Zoom no gráfico de saída do PyGgb."
+  },
+  {
+    "objectID": "artigos/O_Problema_16_Revisitado-2024/index.html",
+    "href": "artigos/O_Problema_16_Revisitado-2024/index.html",
+    "title": "O Problema *16 Revisitado",
+    "section": "",
+    "text": "Artigo publicado na Gazeta de Matemática da SPM e na Revista de Ciência Elementar da Casa das Ciências (Fundação Belmiro de Azevedo). Os estilos usados pelas equipas editoriais não me agradam particularmente. Assim, disponibilizo abaixo o pdf obtido do código \\(\\LaTeX{}\\) original."
+  },
+  {
+    "objectID": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#o-problema",
+    "href": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#o-problema",
+    "title": "Geometria 032",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 032",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-07-21-Geometria-032/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-07-21-Geometria-032/index.html#proposta-de-resolução",
+    "title": "Geometria 032",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#o-problema",
+    "href": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#o-problema",
+    "title": "Geometria 029",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 029",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-06-10-Geometria-029/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-06-10-Geometria-029/index.html#proposta-de-resolução",
+    "title": "Geometria 029",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#o-problema",
+    "href": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#o-problema",
+    "title": "Geometria 026",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 026",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-05-11-Geometria-026/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-05-11-Geometria-026/index.html#proposta-de-resolução",
+    "title": "Geometria 026",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-03-31-Geometria-024/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-03-31-Geometria-024/index.html#proposta-de-resolução",
+    "title": "Geometria 024",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes.html",
+    "href": "reflexoes.html",
+    "title": "Reflexões/Problemas",
+    "section": "",
+    "text": "Geometria 032\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nÂngulos\n\n\nLugar geométrico\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n21 de jul. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nTrigonometria 06\n\n\n\n\n\n\nTrigonometria\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n23 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 029\n\n\n\n\n\n\nGeometria\n\n\nCircunferência\n\n\nÂngulos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n10 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nHondt Vs. Saint Laguë\n\n\n\n\n\n\nHondt\n\n\nSaint Laguë\n\n\npython\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n30 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 027\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nLei dos cossenos\n\n\nDomínios planos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n29 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 025\n\n\n\n\n\n\nTeorema de Pitágoras\n\n\nCircunferência inscrita\n\n\nÁrea\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 026\n\n\n\n\n\n\nGeometria\n\n\nGeometria Analítica\n\n\nTangente\n\n\nCircunferência\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 024\n\n\n\n\n\n\nGeometria\n\n\nIsósceles\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n31 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 023\n\n\n\n\n\n\nGeometria\n\n\nInvariante\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n24 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\nNenhum item correspondente"
+  },
+  {
+    "objectID": "artigos.html",
+    "href": "artigos.html",
+    "title": "Artigos",
+    "section": "",
+    "text": "O Problema *16 Revisitado\n\n\n\n\n\n\n\n\n\n\n\n14 de jul. de 2024\n\n\n\n\n\n\n\n\n\n\n\n\nA Geometria da Regressão Linear\n\n\n\n\n\n\n\n\n\n\n\n14 de mar. de 2020\n\n\n\n\n\n\nNenhum item correspondente"
+  },
+  {
+    "objectID": "reflexoes/2024-03-24-Geometria-023/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-03-24-Geometria-023/index.html#proposta-de-resolução",
+    "title": "Geometria 023",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#o-problema",
+    "href": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#o-problema",
+    "title": "Geometria 023",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 023",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-04-14-Geometria-025/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-04-14-Geometria-025/index.html#proposta-de-resolução",
+    "title": "Geometria 025",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#o-problema",
+    "href": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#o-problema",
+    "title": "Geometria 025",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 025",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-1",
+    "href": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-1",
+    "title": "Geometria 027",
+    "section": "Proposta de resolução 1",
+    "text": "Proposta de resolução 1\n\n\n\n\n\nSejam \\(a\\) o lado do quadrado \\(DEFG\\) e \\(b\\) o lado do quadrado \\(ABCD\\). As diferentes posições do quadrado menor podem ser vistas como o resultado de rotações de amplitude \\(\\theta\\) em torno do ponto \\(D\\). Acima temos duas rotações distintas que resultam em diferentes comprimentos para \\(\\overline{AG}\\) e \\(\\overline{BF}\\). No entanto, a razão entre estes é sempre constante para qualquer rotação \\(\\theta\\).\nVejamos:\n\nem \\(\\Delta BFD\\), \\(\\overline{BD}=\\sqrt{2}\\;b\\) e \\(\\overline{FD}=\\sqrt{2}\\;a\\);\nem \\(\\Delta AGD\\), \\(\\overline{AD}\\;b\\) e \\(\\overline{GD}\\;a\\);\n\\(\\measuredangle{BDF}=\\measuredangle{ADG}=\\theta = \\measuredangle{CDE}\\).\n\nAssim, os triângulos \\(BFD\\) e \\(AGD\\) são semelhantes de razão \\(\\sqrt{2}\\) (caso LAL) e \\(\\overline{BF}=\\sqrt{2}\\cdot\\overline{AG}=6\\)."
+  },
+  {
+    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-2",
+    "href": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-2",
+    "title": "Geometria 027",
+    "section": "Proposta de Resolução 2",
+    "text": "Proposta de Resolução 2\n\n\n\n\n\nSejam \\(a\\) o lado do quadrado \\(DEFG\\) e \\(b\\) o lado do quadrado \\(ABCD\\). As diferentes posições do quadrado menor podem ser vistas como o resultado de rotações de amplitude \\(\\theta\\) em torno do ponto \\(D\\).\nA rotação do quadrado \\(DEFG\\) em torno do ponto \\(D\\) permite concluir que os ângulos \\(BDF\\) e \\(ADG\\) são sempre iguais (e iguais ao ângulo \\(CDE\\)). Pela Lei dos cossenos no \\(\\Delta BDF\\),\n\\[{{\\overline{BF}}^2 = {\\left(\\sqrt{2}b\\right)}² + {\\left(\\sqrt{2}a\\right)}^2 - 2(\\sqrt{2}b)(\\sqrt{2}a)\\cos(\\theta)=2\\underbrace{\\left(b² + a² -2ab\\cos(\\theta)\\right)}_{\\text{Lei dos cossenos em {$\\scriptsize\\Delta ADG$}}}=2\\,\\overline{AG}^2.}\\]\nAssim, \\(\\overline{BF}=\\sqrt{2}\\cdot\\overline{AG}=6\\)."
+  },
+  {
+    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#mais-para-investigar",
+    "href": "reflexoes/2024-05-29-Geometria-027/index.html#mais-para-investigar",
+    "title": "Geometria 027",
+    "section": "Mais para investigar…",
+    "text": "Mais para investigar…"
+  },
+  {
+    "objectID": "reflexoes/2024-06-23-Trigonometria-06/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-06-23-Trigonometria-06/index.html#proposta-de-resolução",
+    "title": "Trigonometria 06",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#o-problema",
+    "href": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#o-problema",
+    "title": "Trigonometria 06",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#proposta-de-resolução",
+    "title": "Trigonometria 06",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
+    "href": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
+    "title": "A Geometria da Regressão Linear",
+    "section": "",
+    "text": "Artigo publicado na Gazeta de Matemática da SPM e na Revista de Ciência Elementar da Casa das Ciências (Fundação Belmiro de Azevedo). Os estilos usados pelas equipas editoriais não me agradam particularmente. Assim, disponibilizo abaixo o pdf obtido do código \\(\\LaTeX{}\\) original."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Carlos Gomes",
+    "section": "",
+    "text": "O Papalagui é, regra geral, um ser vivo dominado por uma perpétua luta entre os seus sentidos e o seu espírito, um ser humano dividido em dois.\nTuiavii de Tiavéa, O Papalagui, Antígona, p. 113 (1989)."
+  },
+  {
+    "objectID": "index.html#formação",
+    "href": "index.html#formação",
+    "title": "Carlos Gomes",
+    "section": "Formação",
+    "text": "Formação\nUniversidade do Minho | Braga\nEscola Secundária Francisco de Holanda | Guimarães"
+  },
+  {
+    "objectID": "index.html#breve-biografia",
+    "href": "index.html#breve-biografia",
+    "title": "Carlos Gomes",
+    "section": "Breve biografia",
+    "text": "Breve biografia\nNasci em Guimarães e vivo em Amarante.\nProfessor de Matemática na Escola Secundária de Amarante desde 2000."
+  }
+]
