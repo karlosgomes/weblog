@@ -1,50 +1,57 @@
 [
   {
-    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
-    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
-    "title": "Hondt Vs. Saint Laguë",
+    "objectID": "reflexoes/2024-09-20-Borda-01/index.html",
+    "href": "reflexoes/2024-09-20-Borda-01/index.html",
+    "title": "Contagens de Borda",
     "section": "",
-    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
+    "text": "Figura 1: Boletim de voto preferencial\nEm sistemas democráticos, a escolha de um método eleitoral adequado é crucial para garantir uma representação justa das preferências dos eleitores. Entre os diversos sistemas de votação preferencial, o método de Contagem de Borda destaca-se pela sua simplicidade e pela forma como pondera as diferentes posições nas preferências dos eleitores. Originalmente proposto por Jean-Charles de Borda no século XVIII, este método permite que cada votante classifique os candidatos, atribuindo-lhes pontos de acordo com a posição em que são colocados.\nAo longo do tempo, surgiram várias variantes deste método, que utilizam diferentes esquemas de pontuação para refletir com mais precisão a intenção dos eleitores em contextos específicos. Essas variantes permitem ajustes na forma como as preferências são ponderadas, tornando o método mais flexível para diferentes tipos de eleições."
   },
   {
-    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#eleições-regionais---madeira-2024",
-    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#eleições-regionais---madeira-2024",
-    "title": "Hondt Vs. Saint Laguë",
+    "objectID": "reflexoes/2024-09-20-Borda-01/index.html#problema-introdutório-encontrado-aqui",
+    "href": "reflexoes/2024-09-20-Borda-01/index.html#problema-introdutório-encontrado-aqui",
+    "title": "Contagens de Borda",
+    "section": "Problema introdutório (encontrado aqui)",
+    "text": "Problema introdutório (encontrado aqui)\n\n\n\n\n\nFigura 2: Resultados da votação preferencial entre os candidatos D, S e F.\n\n\n\n\n\n\n\n\n\n\n\n\n\nErrata\n\n\n\n\n\nNo enunciado da questão 2.4. deve-se trocar Silva por Ferreira.\n\n\n\n\nProposta de resolução\nSupondo que o vector eleitoral é \\(\\left(3,2,1\\right)\\), a distribuição dos pontos pelo candidato Ferreira foi:\n\n32% dos votantes atribuíram 1 ponto;\n34% dos votantes atribuíram 2 pontos;\n34% dos votantes atribuíram 3 pontos.\n\nAssim, em média, o candidato Ferreira obteve 2,02pts/votante:\n\\[\\overline{p}=0,32\\times 1 +0,34\\times 2+ 0,34\\times3 = 2,02\\; \\text{pontos}/votante\\]\n\nCálculos Rp &lt;- c(1,2,3)\nq &lt;- c(0.32,0.34,0.34)\nsum(p*q)\n\n[1] 2.02\n\n\nComo o candidato Ferreira obteve um total de \\(606\\) pontos,\n\\[\\#votantes\\;=\\dfrac{606\\;pts}{2,02\\;pts/votante}=300.\\]\nEstes \\(300\\) votantes são \\(60\\%\\) do total de eleitores inscritos (sócios). Logo, \\(\\#sócios=\\dfrac{300}{0,6}=500. \\quad\\square\\)"
+  },
+  {
+    "objectID": "reflexoes/2024-09-20-Borda-01/index.html#vectores-eleitorais",
+    "href": "reflexoes/2024-09-20-Borda-01/index.html#vectores-eleitorais",
+    "title": "Contagens de Borda",
+    "section": "Vectores Eleitorais",
+    "text": "Vectores Eleitorais\nO método da Contagem de Borda utiliza aquilo a que podemos designar de Vector Eleitoral. No problema acima, o vector eleitoral utilizado foi \\(\\left(3,2,1\\right)\\), mas o resultado manter-se-ia inalterado se tivéssemos utilizado o vector eleitoral \\(\\left(12,8,4\\right)\\), por exemplo, ou \\(\\left(1,\\frac{2}{3},\\frac{1}{3}\\right)\\), ou ainda \\(\\left(2,1,0\\right)\\).\n\nNuma eleição com \\(n\\) candidatos, o vetor \\(P = \\left(p_1,p_2, \\ldots, p_{n-1},0\\right)\\) designa-se por vetor eleitoral e estabelece a pontuação que cada eleitor atribui aos candidatos de acordo com a ordem de preferência por si estabelecida: \\(p_1\\) pontos ao candidato preferido, \\(p_2\\) pontos ao segundo candidato preferido, e assim sucessivamente, com \\(p_1\\geq p_2\\geq \\ldots \\geq p_{n-1}\\geq 0\\) e \\(p_1 &gt; 0\\).\n\nO caso especial do vector eleitoral \\(P_1=\\left(1,0,0, \\ldots, 0\\right)\\) corresponde ao método de votação da Pluralidade (maioria simples). Claro que o vector eleitoral \\(P_2=\\left(k,0,0, \\ldots, 0\\right)\\), com \\(k&gt;0\\), não iria alterar o resultado da eleição! Podemos dizer, por isso, que \\(P_1\\) e \\(P_2\\) são vectores eleitorais equivalentes: \\(P_1\\equiv P_2\\).\n\nDois vetores eleitorais \\(U=\\left(u_1,u_2, \\ldots, u_{n-1},0\\right)\\) e \\(V = \\left(v_1,v_2, \\ldots, v_{n-1},0\\right)\\) dizem-se equivalentes, \\(U\\equiv V\\), se produzem o mesmo resultado numa eleição preferencial, isto é, se a ordenação final dos candidatos se mantém.\n\n\nSejam \\(U\\) e \\(V\\) vetores eleitorais tais que \\(U = kV\\), com \\(k&gt;0\\). Então, \\(U\\equiv V\\).\n\\(\\left(u_1,u_2, \\ldots, u_{n-1},0\\right) = k \\left(v_1,v_2, \\ldots, v_{n-1},0\\right) \\Longrightarrow \\left(u_1,u_2, \\ldots, u_{n-1},0\\right) \\equiv \\left(v_1,v_2, \\ldots, v_{n-1},0\\right)\\).\n\nExemplos\n\nContagem de Borda (5 candidatos): \\(\\left(4,3,2,1,0\\right)\\equiv \\left(1,\\frac{3}{4},\\frac{2}{4},\\frac{1}{4},0\\right)\\)\n\n\n\nCálculos…borda = [x for x in reversed(range(5))]\nbordaNormalizado = [round(x/4,2) for x in borda]\nprint(f'Borda Normalizado: {bordaNormalizado}')\n\nBorda Normalizado: [1.0, 0.75, 0.5, 0.25, 0.0]\n\n\n\nCampeonato de Fórmula 1: \\(\\left(10,8,6,5,4,3,2,1,0,\\ldots,0\\right)\\equiv \\left(1,\\frac{8}{10},\\frac{6}{10},\\frac{5}{10},\\frac{4}{10},\\frac{3}{10},\\frac{2}{10}, \\frac{1}{10},0,\\ldots,0\\right)\\)\n\n\n\nCálculos…#lista1 = list(range(8,10,-1))\nformula1 = [10,8]+[x for x in range(6,0,-1)]+[0,0,0]\nprint(f'F1 Normalizado: {[round(x/10,2) for x in formula1]}')\n\nF1 Normalizado: [1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0, 0.0, 0.0]\n\n\n\nFestival Eurovisão da Canção1: \\(\\left(12,10,8,7,6,5,4,3,2,1,0,\\ldots,0\\right)\\)\n\n\n1 Pontuação atribuída pelo júri internacional. Depois de 2016 o voto popular foi introduzido, mas não é considerado aqui.\nCálculos…#lista1 = list(range(8,10,-1))\neurovisao = [12,10]+[x for x in range(8,0,-1)]+[0,0,0]\nprint(f'Eurovisão Normalizado: {[round(x/12,2) for x in eurovisao]}')\n\nEurovisão Normalizado: [1.0, 0.83, 0.67, 0.58, 0.5, 0.42, 0.33, 0.25, 0.17, 0.08, 0.0, 0.0, 0.0]"
+  },
+  {
+    "objectID": "reflexoes/2024-09-20-Borda-01/index.html#a-contagem-de-borda-em-nauru",
+    "href": "reflexoes/2024-09-20-Borda-01/index.html#a-contagem-de-borda-em-nauru",
+    "title": "Contagens de Borda",
+    "section": "A contagem de Borda em Nauru",
+    "text": "A contagem de Borda em Nauru\nA República de Nauru é provavelmente o Estado independente mais remoto do mundo, uma porção de coral erguido numa vasta e vazia extensão do Oceano Pacífico central. Situada a Sul do equador, é constituída por uma única massa de terra, a ilha de Nauru, um afloramento de baixa altitude com apenas \\(21\\,km^2\\) e uma população total de 9692 pessoas (censo de 2018) de origem predominantemente polinésia.\n\n\n\n\n\n\nFigura 3: República de Nauru\n\n\n\n\n\n\n\n\n\nCom uma história colonial invulgar, Nauru foi governada por três potências coloniais diferentes: Alemanha, Grã-Bretanha e Austrália. A 31 de janeiro de 1968, Nauru tornou-se um Estado independente, tornando-se assim um dos primeiros Estados insulares do Pacífico a conquistar a independência.\nO sistema eleitoral adotado em 1971, uma forma de contagem de Borda, conhecida como contagem de Dowdall Borda, utiliza uma forma única de voto preferencial. Este sistema substituiu o sistema de voto alternativo herdado da Austrália aquando da independência. Os eleitores devem indicar uma ordem de preferência por todos os candidatos no seu boletim de voto. Durante a contagem dos votos, é atribuído a cada preferência um valor correspondente à sua fração de voto. Veja o Guia de Votação de 2022.\nO sistema Dowdall Borda nauruano é ligeiramente mais maioritário do que um sistema Borda puro, uma vez que atribui menos peso às preferências secundárias e inferiores, pois parte do princípio de que os eleitores se preocupam mais com as suas preferências de ordem superior do que com as inferiores, embora estas tenham um impacto nos resultados.\n\n\n\n\n\nFigura 4: Comparativo das pontuações nas contagens de Borda e Dowdall Borda de Nauru.\nImagem retirada do Relatório de 2022, pág. 13.\n\n\nExemplo real em Nauru (círculo de Boe)\nVeja-se a ata dos resultados no círculo eleitoral de Boe nas eleições de 2022:\n\nPor defeito, na aplicação abaixo a pontuação é a definida pelo método Dowdall Borda usada em Nauru. Pode ajustar os pontos das preferências de cada candidato na barra lateral e ver como isso afeta a classificação final. A simulação com a contagem “clássica” de Borda \\(\\left(6,5,4,3,2,1\\right)\\) é particularmente interessante, pelas razões mencionadas na Figura 4 e toda a discussão anterior. Experimente também vectores eleitorais equivalentes ao de Borda clássico para verificar que a ordenação final se mantém.\nLaboratório…\n\n\n\n\n\n//md`##### Resultados da contagem de Borda`\nmd`\n| Candidatos                  | Pontuação Total |\n|----------------------------|----------------:|\n${results.map(d =&gt; `| ${d.name} | ${d.total.toFixed(3)} |`).join('\\n')}\n`\n\n\n\n\n\n\n\n\n\nmd`##### Pontos`\n\n\n\n\n\n\n\nviewof firstPlacePoints = Inputs.range([0, 6], {value: 1.000, label: \"1ª preferência\", step: 0.001})\nviewof secondPlacePoints = Inputs.range([0, 6], {value: 0.500, label: \"2ª preferência\", step: 0.001})\nviewof thirdPlacePoints = Inputs.range([0, 6], {value: 0.333, label: \"3ª preferência\", step: 0.001})\nviewof fourthPlacePoints = Inputs.range([0, 6], {value: 0.250, label: \"4ª preferência\", step: 0.001})\nviewof fifthPlacePoints = Inputs.range([0, 6], {value: 0.200, label: \"5ª preferência\", step: 0.001})\nviewof sixthPlacePoints = Inputs.range([0, 6], {value: 0.167, label: \"6ª preferência\", step: 0.001})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\npoints = [firstPlacePoints, secondPlacePoints, thirdPlacePoints, fourthPlacePoints, fifthPlacePoints, sixthPlacePoints]\n\n// Dados dos candidatos com os votos por preferência (baseado na tabela fornecida)\ncandidates = [\n  {name: \"WAQA, Baron Divavesi\", votes: [103, 66, 114, 106, 260, 393]},\n  {name: \"NAMADUK, Samvic\", votes: [8, 154, 333, 243, 184, 120]},\n  {name: \"DETENAMO, Demsev\", votes: [10, 110, 296, 388, 172, 66]},\n  {name: \"APPI, Asterio\", votes: [396, 175, 92, 51, 107, 221]},\n  {name: \"HUNT, Martin Porkv\", votes: [318, 325, 85, 135, 128, 51]},\n  {name: \"EMIU, Wananganeen Zac\", votes: [207, 212, 122, 119, 191, 191]},\n]\n\n// Função para calcular a pontuação Borda\nfunction calculateBorda(points, candidates) {\n  return candidates.map(candidate =&gt; {\n    const total = candidate.votes.reduce((sum, count, i) =&gt; sum + count * points[i], 0);\n    return {name: candidate.name, total};\n  }).sort((a, b) =&gt; b.total - a.total); // Ordenar por pontuação\n}\n\n// Calculamos os resultados com base nos pontos ajustáveis\nresults = calculateBorda(points, candidates)\n\n// Mostrar os resultados como lista\nmd`##### Pontuação Total`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nbar_plot = Plot.plot({\n  y: {\n    label: \"Pontos\",\n    grid: true\n  },\n  x: {\n    label: \"Candidatos\",\n    domain: results.map(d =&gt; d.name),\n    tickFormat: d =&gt; d.split(\",\")[0], // Mostrar só o primeiro nome para simplificação\n    tickSize: 0, // Remover a linha do tick\n    labelAnchor: \"center\",\n    tickStyle: {fontSize: 16, fontWeight: \"bold\"} // Aumentar tamanho da fonte dos nomes e em negrito -- mas parece não resultar!!!\n  },\n  marks: [\n    Plot.barY(results, {x: \"name\", y: \"total\", fill: \"steelblue\"}), // Barras verticais\n    Plot.text(results, {x: \"name\", y: \"total\", text: d =&gt; d.total.toFixed(3), dy: -10, fill: \"black\", fontWeight: \"bold\", fontSize: 16}), // Texto das pontuações a bold e maior\n    Plot.ruleY([0])  // Para a linha zero\n  ]\n})"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Carlos Gomes",
     "section": "",
-    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
+    "text": "O Papalagui é, regra geral, um ser vivo dominado por uma perpétua luta entre os seus sentidos e o seu espírito, um ser humano dividido em dois.\nTuiavii de Tiavéa, O Papalagui, Antígona, p. 113 (1989)."
   },
   {
-    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#calculadora",
-    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#calculadora",
-    "title": "Hondt Vs. Saint Laguë",
-    "section": "Calculadora",
-    "text": "Calculadora"
+    "objectID": "index.html#formação",
+    "href": "index.html#formação",
+    "title": "Carlos Gomes",
+    "section": "Formação",
+    "text": "Formação\nUniversidade do Minho | Braga\nEscola Secundária Francisco de Holanda | Guimarães"
   },
   {
-    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#experimente",
-    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#experimente",
-    "title": "Hondt Vs. Saint Laguë",
-    "section": "Experimente!",
-    "text": "Experimente!\nVeja como teria sido a distribuição dos mandatos no seu distrito nas legislativas de 2024 caso a lei eleitoral contemplasse o método de St Lagüe. Aqui pode encontrar os resultados de todos os distritos (círculos eleitorais). Para experimentar\n\ninsira os partidos e o número de votos na folha de cálculo à direita;\ninsira o número de mandatos (lugares) na caixa à esquerda;\nclique nos botões para ver os resultados e comparar."
+    "objectID": "index.html#breve-biografia",
+    "href": "index.html#breve-biografia",
+    "title": "Carlos Gomes",
+    "section": "Breve biografia",
+    "text": "Breve biografia\nNasci em Guimarães e vivo em Amarante.\nProfessor de Matemática na Escola Secundária de Amarante desde 2000."
   },
   {
-    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#hondt-e-python---exercício",
-    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#hondt-e-python---exercício",
-    "title": "Hondt Vs. Saint Laguë",
-    "section": "Hondt e Python - exercício",
-    "text": "Hondt e Python - exercício\nAbaixo, em código Python, está um script que permite fazer a conversão de votos em mandatos com o método de Hondt, na situação particular das eleições regionais da Madeira de 24 de setembro de 2023.\n\nExecuta-o e confirma o resultado.\n\n\n\nCódigo\ndef metodo_hondt(votos, lugares):\n    resultados = [0] * len(votos)\n    for i in range(lugares):\n        quocientes = [voto/(resultados[j]+1) for j, voto in enumerate(votos)]\n        indice_max = quocientes.index(max(quocientes))\n        resultados[indice_max] += 1\n        #print(quocientes)\n    return resultados\n\n## Exemplo da RA Madeira\npartidos = [\"PSD\", \"PS\", \"JPP\", \"CH\", \"CDU\", \"IL\", \"PAN\", \"BE\", \"PTP\", \"LIVRE\"]\nvotos = [58399,28844,14933,12028,3677,3555,3046,3036,1369,858]\nlugares = 47\n##\nresultados = metodo_hondt(votos, lugares)\n\nfor i, j in zip(partidos,resultados):\n    print(f\"{i} obteve {j} mandatos.\")\n\n\nPSD obteve 23 mandatos.\nPS obteve 11 mandatos.\nJPP obteve 5 mandatos.\nCH obteve 4 mandatos.\nCDU obteve 1 mandatos.\nIL obteve 1 mandatos.\nPAN obteve 1 mandatos.\nBE obteve 1 mandatos.\nPTP obteve 0 mandatos.\nLIVRE obteve 0 mandatos.\n\n\n\nAltera o código de forma a obteres a conversão de votos em mandatos nas eleições de 2019, na mesma região.\nAltera o código de forma a obteres a conversão de votos em mandatos nas eleições de 2023, pelo método de Saint-Laguë.\n\nNota: a lista quocientes contém a fórmula \\(\\;\\frac{votos}{s+1}\\;\\) que permite obter os quocientes da divisão dos votos dos partidos pelos divisores \\(\\{1,2,3,\\cdots\\}\\). Na alteração que vais fazer ao código para implementares o método de Saint-Laguë, essa fórmula fica \\(\\;\\frac{votos}{2s+1}\\;\\). Qual é o significado desta mudança no denominador?"
-  },
-  {
-    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#pyggb",
-    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#pyggb",
-    "title": "Hondt Vs. Saint Laguë",
-    "section": "PyGgb",
-    "text": "PyGgb\nO PyGgb é um ambiente online no qual pode programar em Python e ver os seus resultados gráficos no GeoGebra. O PyGgb está atualmente em versão beta. Pode reportar bugs, fazer pedidos de funcionalidades e partilhar programas interessantes que tenha feito em /r/pyggb.\nFazer Zoom no gráfico de saída do PyGgb."
-  },
-  {
-    "objectID": "artigos/O_Problema_16_Revisitado-2024/index.html",
-    "href": "artigos/O_Problema_16_Revisitado-2024/index.html",
-    "title": "O Problema *16 Revisitado",
+    "objectID": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
+    "href": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
+    "title": "A Geometria da Regressão Linear",
     "section": "",
     "text": "Artigo publicado na Gazeta de Matemática da SPM e na Revista de Ciência Elementar da Casa das Ciências (Fundação Belmiro de Azevedo). Os estilos usados pelas equipas editoriais não me agradam particularmente. Assim, disponibilizo abaixo o pdf obtido do código \\(\\LaTeX{}\\) original."
   },
@@ -119,11 +126,25 @@
     "text": "Proposta de resolução"
   },
   {
+    "objectID": "software/2024-09-22-teoria-grafos/index.html",
+    "href": "software/2024-09-22-teoria-grafos/index.html",
+    "title": "D3 Graph Theory",
+    "section": "",
+    "text": "Figura 1: Baseado na tecnologia D3.js, D3 Graph Theory é uma excelente ferramenta para iniciar o estudo da Teoria de Grafos.\n\n\n\nO D3 Graph Theory é um projeto destinado a todos os que querem aprender Teoria de Grafos, baseado na tecnologia D3.js. Fornece uma introdução rápida e interactiva ao tema. Os recursos visuais utilizados no projecto fazem dele uma ferramenta de aprendizagem eficaz. E sim, é um projecto de código aberto. Veja o código fonte no GitHub."
+  },
+  {
+    "objectID": "software/2024-09-22-teoria-grafos/index.html#epsilon",
+    "href": "software/2024-09-22-teoria-grafos/index.html#epsilon",
+    "title": "D3 Graph Theory",
+    "section": "",
+    "text": "Figura 1: Baseado na tecnologia D3.js, D3 Graph Theory é uma excelente ferramenta para iniciar o estudo da Teoria de Grafos.\n\n\n\nO D3 Graph Theory é um projeto destinado a todos os que querem aprender Teoria de Grafos, baseado na tecnologia D3.js. Fornece uma introdução rápida e interactiva ao tema. Os recursos visuais utilizados no projecto fazem dele uma ferramenta de aprendizagem eficaz. E sim, é um projecto de código aberto. Veja o código fonte no GitHub."
+  },
+  {
     "objectID": "reflexoes.html",
     "href": "reflexoes.html",
     "title": "Reflexões/Problemas",
     "section": "",
-    "text": "Geometria 032\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nÂngulos\n\n\nLugar geométrico\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n21 de jul. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nTrigonometria 06\n\n\n\n\n\n\nTrigonometria\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n23 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 029\n\n\n\n\n\n\nGeometria\n\n\nCircunferência\n\n\nÂngulos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n10 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nHondt Vs. Saint Laguë\n\n\n\n\n\n\nHondt\n\n\nSaint Laguë\n\n\npython\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n30 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 027\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nLei dos cossenos\n\n\nDomínios planos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n29 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 025\n\n\n\n\n\n\nTeorema de Pitágoras\n\n\nCircunferência inscrita\n\n\nÁrea\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 026\n\n\n\n\n\n\nGeometria\n\n\nGeometria Analítica\n\n\nTangente\n\n\nCircunferência\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 024\n\n\n\n\n\n\nGeometria\n\n\nIsósceles\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n31 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 023\n\n\n\n\n\n\nGeometria\n\n\nInvariante\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n24 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\nNenhum item correspondente"
+    "text": "Contagens de Borda\n\n\n\n\n\n\nBorda\n\n\nVetor eleitoral\n\n\nDowdall Borda\n\n\nNauru\n\n\n\n\n\n\n\n\n\n2 de out. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 032\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nÂngulos\n\n\nLugar geométrico\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n21 de jul. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nTrigonometria 06\n\n\n\n\n\n\nTrigonometria\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n23 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 029\n\n\n\n\n\n\nGeometria\n\n\nCircunferência\n\n\nÂngulos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n10 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nHondt Vs. Saint Laguë\n\n\n\n\n\n\nHondt\n\n\nSaint Laguë\n\n\npython\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n30 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 027\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nLei dos cossenos\n\n\nDomínios planos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n29 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 025\n\n\n\n\n\n\nTeorema de Pitágoras\n\n\nCircunferência inscrita\n\n\nÁrea\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 026\n\n\n\n\n\n\nGeometria\n\n\nGeometria Analítica\n\n\nTangente\n\n\nCircunferência\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 024\n\n\n\n\n\n\nGeometria\n\n\nIsósceles\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n31 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 023\n\n\n\n\n\n\nGeometria\n\n\nInvariante\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n24 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\nNenhum item correspondente"
   },
   {
     "objectID": "artigos.html",
@@ -131,6 +152,13 @@
     "title": "Artigos",
     "section": "",
     "text": "O Problema *16 Revisitado\n\n\n\n\n\n\n\n\n\n\n\n14 de jul. de 2024\n\n\n\n\n\n\n\n\n\n\n\n\nA Geometria da Regressão Linear\n\n\n\n\n\n\n\n\n\n\n\n14 de mar. de 2020\n\n\n\n\n\n\nNenhum item correspondente"
+  },
+  {
+    "objectID": "software.html",
+    "href": "software.html",
+    "title": "Software",
+    "section": "",
+    "text": "D3 Graph Theory\n\n\n\n\n\n\nGrafos\n\n\nD3js\n\n\n\n\n\n\n\n\n\n22 de set. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nEpsilon: Sistema Operativo de Calculadora Gráfica\n\n\n\n\n\n\nCalculadora gráfica\n\n\npython\n\n\n\n\n\n\n\n\n\n12 de set. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\nNenhum item correspondente"
   },
   {
     "objectID": "reflexoes/2024-03-24-Geometria-023/index.html#proposta-de-resolução",
@@ -217,31 +245,66 @@
     "text": "Proposta de resolução"
   },
   {
-    "objectID": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
-    "href": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
-    "title": "A Geometria da Regressão Linear",
+    "objectID": "software/2024-09-12-calculadora_epsilon/index.html",
+    "href": "software/2024-09-12-calculadora_epsilon/index.html",
+    "title": "Epsilon: Sistema Operativo de Calculadora Gráfica",
+    "section": "",
+    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui oito aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda aceder ao código fonte e participar no seu desenvolvimento em github.com/numworks/epsilon."
+  },
+  {
+    "objectID": "software/2024-09-12-calculadora_epsilon/index.html#epsilon",
+    "href": "software/2024-09-12-calculadora_epsilon/index.html#epsilon",
+    "title": "Epsilon: Sistema Operativo de Calculadora Gráfica",
+    "section": "",
+    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui oito aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda aceder ao código fonte e participar no seu desenvolvimento em github.com/numworks/epsilon."
+  },
+  {
+    "objectID": "artigos/O_Problema_16_Revisitado-2024/index.html",
+    "href": "artigos/O_Problema_16_Revisitado-2024/index.html",
+    "title": "O Problema *16 Revisitado",
     "section": "",
     "text": "Artigo publicado na Gazeta de Matemática da SPM e na Revista de Ciência Elementar da Casa das Ciências (Fundação Belmiro de Azevedo). Os estilos usados pelas equipas editoriais não me agradam particularmente. Assim, disponibilizo abaixo o pdf obtido do código \\(\\LaTeX{}\\) original."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Carlos Gomes",
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
+    "title": "Hondt Vs. Saint Laguë",
     "section": "",
-    "text": "O Papalagui é, regra geral, um ser vivo dominado por uma perpétua luta entre os seus sentidos e o seu espírito, um ser humano dividido em dois.\nTuiavii de Tiavéa, O Papalagui, Antígona, p. 113 (1989)."
+    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
   },
   {
-    "objectID": "index.html#formação",
-    "href": "index.html#formação",
-    "title": "Carlos Gomes",
-    "section": "Formação",
-    "text": "Formação\nUniversidade do Minho | Braga\nEscola Secundária Francisco de Holanda | Guimarães"
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#eleições-regionais---madeira-2024",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#eleições-regionais---madeira-2024",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "",
+    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
   },
   {
-    "objectID": "index.html#breve-biografia",
-    "href": "index.html#breve-biografia",
-    "title": "Carlos Gomes",
-    "section": "Breve biografia",
-    "text": "Breve biografia\nNasci em Guimarães e vivo em Amarante.\nProfessor de Matemática na Escola Secundária de Amarante desde 2000."
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#calculadora",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#calculadora",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "Calculadora",
+    "text": "Calculadora"
+  },
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#experimente",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#experimente",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "Experimente!",
+    "text": "Experimente!\nVeja como teria sido a distribuição dos mandatos no seu distrito nas legislativas de 2024 caso a lei eleitoral contemplasse o método de St Lagüe. Aqui pode encontrar os resultados de todos os distritos (círculos eleitorais). Para experimentar\n\ninsira os partidos e o número de votos na folha de cálculo à direita;\ninsira o número de mandatos (lugares) na caixa à esquerda;\nclique nos botões para ver os resultados e comparar."
+  },
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#hondt-e-python-exercício",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#hondt-e-python-exercício",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "Hondt e Python: exercício",
+    "text": "Hondt e Python: exercício\nAbaixo, em código Python, está um script que permite fazer a conversão de votos em mandatos com o método de Hondt, na situação particular das eleições regionais da Madeira de 24 de setembro de 2023.\n\nCopie o código abaixo (canto superior direito) e execute-o na sua plataforma preferida para confirmar o resultado.\n\n\n\nMostrar o código\ndef metodo_hondt(votos, lugares):\n    resultados = [0] * len(votos)\n    for i in range(lugares):\n        quocientes = [voto/(resultados[j]+1) for j, voto in enumerate(votos)]\n        indice_max = quocientes.index(max(quocientes))\n        resultados[indice_max] += 1\n        #print(quocientes)\n    return resultados\n\n## Exemplo da RA Madeira\npartidos = [\"PSD\", \"PS\", \"JPP\", \"CH\", \"CDU\", \"IL\", \"PAN\", \"BE\", \"PTP\", \"LIVRE\"]\nvotos = [58399,28844,14933,12028,3677,3555,3046,3036,1369,858]\nlugares = 47\n##\nresultados = metodo_hondt(votos, lugares)\n\nfor i, j in zip(partidos,resultados):\n    print(f\"{i} obteve {j} mandatos.\")\n\n\nPSD obteve 23 mandatos.\nPS obteve 11 mandatos.\nJPP obteve 5 mandatos.\nCH obteve 4 mandatos.\nCDU obteve 1 mandatos.\nIL obteve 1 mandatos.\nPAN obteve 1 mandatos.\nBE obteve 1 mandatos.\nPTP obteve 0 mandatos.\nLIVRE obteve 0 mandatos.\n\n\n\nAltere o código de forma a obter a conversão de votos em mandatos nas eleições de 2019, na mesma região.\nAltere o código de forma a obter a conversão de votos em mandatos nas eleições de 2023, pelo método de Saint-Laguë.\n\nNota: a lista quocientes contém a fórmula \\(\\;\\frac{votos}{s+1}\\;\\) que permite obter os quocientes da divisão dos votos dos partidos pelos divisores \\(\\{1,2,3,\\cdots\\}\\). Na alteração que irá fazer ao código para implementar o método de Saint-Laguë, essa fórmula fica \\(\\;\\frac{votos}{2s+1}\\;\\). Qual é o significado desta mudança no denominador?"
+  },
+  {
+    "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#pyggb",
+    "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#pyggb",
+    "title": "Hondt Vs. Saint Laguë",
+    "section": "PyGgb",
+    "text": "PyGgb\nO PyGgb é um ambiente online no qual pode programar em Python e ver os seus resultados na tela do GeoGebra. O PyGgb está atualmente em versão beta. Pode reportar bugs, fazer pedidos de funcionalidades e partilhar programas que tenha feito em /r/pyggb.\nVeja um exemplo de aplicação com os métodos referidos acima. Faça Zoom na tela de saída do PyGgb para poder visualizar o gráfico dos resultados. Pode copiar e colar as listas e o número de votos, separados por espaços, para as caixas de entrada."
   }
 ]

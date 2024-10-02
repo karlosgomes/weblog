@@ -107,11 +107,23 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Procurar"
   }
 }</script>
+<style>html{ scroll-behavior: smooth; }</style>
 <style>
 
       .quarto-title-block .quarto-title-banner {
         background: #170C3A;
       }
+</style>
+<style type="text/css">
+hr.dinkus {
+    width: 40px;
+    margin: 1.5em auto 1.5em;
+    border-top: 5px dotted #454545;
+}
+
+div.column-margin+hr.dinkus {
+    margin: 1em auto 2em;
+}
 </style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -144,6 +156,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="../../theorems.css">
 <meta property="og:title" content="Hondt Vs. Saint Laguë | Carlos Gomes">
 <meta property="og:description" content="">
 <meta property="og:image" content="Homem_Guitarra_CG.png">
@@ -185,8 +198,17 @@ window.Quarto = {
     <a class="nav-link" href="../../reflexoes.html"> 
 <span class="menu-text">Reflexões/Problemas</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../software.html"> 
+<span class="menu-text">Software</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:carlosgomesxx1@gmail.com"> <i class="bi bi-envelope-at" role="img" aria-label="email">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/karlosgomes/"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -254,7 +276,7 @@ window.Quarto = {
   <li><a href="#eleições-regionais---madeira-2024" id="toc-eleições-regionais---madeira-2024" class="nav-link active" data-scroll-target="#eleições-regionais---madeira-2024">Eleições Regionais - Madeira 2024</a></li>
   <li><a href="#calculadora" id="toc-calculadora" class="nav-link" data-scroll-target="#calculadora">Calculadora</a></li>
   <li><a href="#experimente" id="toc-experimente" class="nav-link" data-scroll-target="#experimente">Experimente!</a></li>
-  <li><a href="#hondt-e-python---exercício" id="toc-hondt-e-python---exercício" class="nav-link" data-scroll-target="#hondt-e-python---exercício">Hondt e Python - exercício</a></li>
+  <li><a href="#hondt-e-python-exercício" id="toc-hondt-e-python-exercício" class="nav-link" data-scroll-target="#hondt-e-python-exercício">Hondt e Python: exercício</a></li>
   <li><a href="#pyggb" id="toc-pyggb" class="nav-link" data-scroll-target="#pyggb">PyGgb</a></li>
   </ul>
 </nav>
@@ -311,15 +333,15 @@ Figura&nbsp;1: Resultados Eleições Regionais - Madeira 26 maio 2024
 <li>clique nos botões para ver os resultados e comparar.</li>
 </ul>
 </section>
-<section id="hondt-e-python---exercício" class="level2">
-<h2 class="anchored" data-anchor-id="hondt-e-python---exercício">Hondt e Python - exercício</h2>
+<section id="hondt-e-python-exercício" class="level2">
+<h2 class="anchored" data-anchor-id="hondt-e-python-exercício">Hondt e Python: exercício</h2>
 <p>Abaixo, em código Python, está um <code>script</code> que permite fazer a conversão de votos em mandatos com o <code>método de Hondt</code>, na situação particular das <a href="https://www.eleicoes.mai.gov.pt/regionais2023/resultados/territorio-nacional">eleições regionais da Madeira de 24 de setembro de 2023</a>.</p>
 <ol type="1">
-<li>Executa-o e confirma o resultado.</li>
+<li>Copie o código abaixo (canto superior direito) e execute-o na sua plataforma preferida para confirmar o resultado.</li>
 </ol>
-<div id="d02b2453" class="cell" data-execution_count="1">
-<details class="code-fold">
-<summary>Código</summary>
+<div id="544dfb46" class="cell" data-execution_count="1">
+<details open="" class="code-fold">
+<summary>Mostrar o código</summary>
 <div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1"></a><span class="kw">def</span> metodo_hondt(votos, lugares):</span>
 <span id="cb1-2"><a href="#cb1-2"></a>    resultados <span class="op">=</span> [<span class="dv">0</span>] <span class="op">*</span> <span class="bu">len</span>(votos)</span>
 <span id="cb1-3"><a href="#cb1-3"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(lugares):</span>
@@ -353,15 +375,15 @@ LIVRE obteve 0 mandatos.</code></pre>
 </div>
 </div>
 <ol start="2" type="1">
-<li>Altera o código de forma a obteres a conversão de votos em mandatos nas <a href="https://www.eleicoes.mai.gov.pt/regionais2019/">eleições de 2019</a>, na mesma região.</li>
-<li>Altera o código de forma a obteres a conversão de votos em mandatos nas eleições de 2023, pelo <code>método de Saint-Laguë</code>.</li>
+<li>Altere o código de forma a obter a conversão de votos em mandatos nas <a href="https://www.eleicoes.mai.gov.pt/regionais2019/">eleições de 2019</a>, na mesma região.</li>
+<li>Altere o código de forma a obter a conversão de votos em mandatos nas eleições de 2023, pelo <code>método de Saint-Laguë</code>.</li>
 </ol>
-<p><strong>Nota</strong>: a lista <code>quocientes</code> contém a fórmula <span class="math inline">\(\;\frac{votos}{s+1}\;\)</span> que permite obter os quocientes da divisão dos votos dos partidos pelos divisores <span class="math inline">\(\{1,2,3,\cdots\}\)</span>. Na alteração que vais fazer ao código para implementares o método de Saint-Laguë, essa fórmula fica <span class="math inline">\(\;\frac{votos}{2s+1}\;\)</span>. Qual é o significado desta mudança no denominador?</p>
+<p><strong>Nota</strong>: a lista <code>quocientes</code> contém a fórmula <span class="math inline">\(\;\frac{votos}{s+1}\;\)</span> que permite obter os quocientes da divisão dos votos dos partidos pelos divisores <span class="math inline">\(\{1,2,3,\cdots\}\)</span>. Na alteração que irá fazer ao código para implementar o <code>método de Saint-Laguë</code>, essa fórmula fica <span class="math inline">\(\;\frac{votos}{2s+1}\;\)</span>. Qual é o significado desta mudança no denominador?</p>
 </section>
 <section id="pyggb" class="level2">
 <h2 class="anchored" data-anchor-id="pyggb">PyGgb</h2>
-<p>O <code>PyGgb</code> é um ambiente online no qual pode programar em Python e ver os seus resultados gráficos no GeoGebra. O PyGgb está atualmente em versão beta. Pode reportar bugs, fazer pedidos de funcionalidades e partilhar programas interessantes que tenha feito em <a href="https://www.reddit.com/r/pyggb/">/r/pyggb</a>.</p>
-<p>Fazer Zoom no gráfico de saída do <a href="https://www.geogebra.org/python/index.html?name=Hondt+Vs+St+Lague&amp;code=eJzFlc1O20AQx%2B9%2BilFyiPOBSeIkJJFyoEAFFSCLtCeI0CrepIvsXddeV2kRl%2FZJqh6qqudeeoQX66zt%2BCOkgSLUrpQP7878Znbmv%2BuyGnCwoK7nCKAOZXefb7%2Fh5ycN4Gz3hNiU%2BQTazbYJkW06tDJY4%2F363v4Yf%2BGVZcHeIeztv4GjY7B2T%2BHFAVivLbTq9s3BANr9fqcDrc7ANKGFuD6YvZ0dMLvdLpjNTg%2B%2FzB60zN4AXTo74BJuEykCrRj1cUPTmOsJX4JkLtU0m87ApVLY4vKt4LbU3wskN8AJ58SnQXWoAQ78FzqS2CKIjGAE580J1MChPHaoRmYz4QMDxsEnfE71IkONd6GYMsolFhARynNbX2GfX03qrWqEumqAMlFAykOX%2BkTSJNwkRTJusym9dMkCkRnfwHm60HFazyarcZprdnSeYSZQH0ErNUQJeD7jEijMfWz%2BlxmbCrApeIJjJjAVLngkDEigJlsQ0PlSDSkjAuiz0rVHfMkwZj7czRCuN2Rzk7bbKGXpW7hZSyhqt6Zn1li5xgZW5q%2BabwQOpZ7eNLrZ%2FAPaiSsnQx9bXAwTLeXVFEiHzMOkX3%2FWU2L2rIpq1%2B7x%2F7mqlnHzuho9sF7%2Ff7Jbk87fCq%2FeyklvDa%2BBOTvCH5XKs1k7R3xOKSZhNbwnj7j0hR0mV%2FZXrB1WLWozlnRZENCnwvuw7ZFA0qqaJTAjU%2BYwSXwtNUJhLSLpLJRoGPdCqZcS%2FkcCBBwWSALCtyknNom6lPgOoVQ1Ag%2BBOqorDo84Vb9FLMfHMyPvIjA5D4hUxJhSOb37dPtLOSSrQ6igRLX7d%2Fime1%2BLxVMpV2pmM3264Bf8LOXAS8YJC%2BAEC%2FxdoVTQQ0UbVlYB0UFuZK0qHr%2BV3JLzvUa%2FRdkWJboSMaerTprNmKI83K2AAqafRQWP4iveTfcxlnCMQsLnH4Zh3NtMDo2CzVU2u80234JPru6YoOXWMrenlznJ6zkK%2FRtbsfIt">PyGgb.</a></p>
+<p>O <code>PyGgb</code> é um ambiente online no qual pode programar em <code>Python</code> e ver os seus resultados na tela do <code>GeoGebra</code>. O <code>PyGgb</code> está atualmente em versão beta. Pode reportar bugs, fazer pedidos de funcionalidades e partilhar programas que tenha feito em <a href="https://www.reddit.com/r/pyggb/">/r/pyggb</a>.</p>
+<p>Veja um exemplo de aplicação com os métodos referidos acima. Faça Zoom na tela de saída do <a href="https://www.geogebra.org/python/index.html?name=Hondt+Vs+St+Lague&amp;code=eJzFlc1O20AQx%2B9%2BilFyiPOBSeIkJJFyoEAFFSCLtCeI0CrepIvsXddeV2kRl%2FZJqh6qqudeeoQX66zt%2BCOkgSLUrpQP7878Znbmv%2BuyGnCwoK7nCKAOZXefb7%2Fh5ycN4Gz3hNiU%2BQTazbYJkW06tDJY4%2F363v4Yf%2BGVZcHeIeztv4GjY7B2T%2BHFAVivLbTq9s3BANr9fqcDrc7ANKGFuD6YvZ0dMLvdLpjNTg%2B%2FzB60zN4AXTo74BJuEykCrRj1cUPTmOsJX4JkLtU0m87ApVLY4vKt4LbU3wskN8AJ58SnQXWoAQ78FzqS2CKIjGAE580J1MChPHaoRmYz4QMDxsEnfE71IkONd6GYMsolFhARynNbX2GfX03qrWqEumqAMlFAykOX%2BkTSJNwkRTJusym9dMkCkRnfwHm60HFazyarcZprdnSeYSZQH0ErNUQJeD7jEijMfWz%2BlxmbCrApeIJjJjAVLngkDEigJlsQ0PlSDSkjAuiz0rVHfMkwZj7czRCuN2Rzk7bbKGXpW7hZSyhqt6Zn1li5xgZW5q%2BabwQOpZ7eNLrZ%2FAPaiSsnQx9bXAwTLeXVFEiHzMOkX3%2FWU2L2rIpq1%2B7x%2F7mqlnHzuho9sF7%2Ff7Jbk87fCq%2FeyklvDa%2BBOTvCH5XKs1k7R3xOKSZhNbwnj7j0hR0mV%2FZXrB1WLWozlnRZENCnwvuw7ZFA0qqaJTAjU%2BYwSXwtNUJhLSLpLJRoGPdCqZcS%2FkcCBBwWSALCtyknNom6lPgOoVQ1Ag%2BBOqorDo84Vb9FLMfHMyPvIjA5D4hUxJhSOb37dPtLOSSrQ6igRLX7d%2Fime1%2BLxVMpV2pmM3264Bf8LOXAS8YJC%2BAEC%2FxdoVTQQ0UbVlYB0UFuZK0qHr%2BV3JLzvUa%2FRdkWJboSMaerTprNmKI83K2AAqafRQWP4iveTfcxlnCMQsLnH4Zh3NtMDo2CzVU2u80234JPru6YoOXWMrenlznJ6zkK%2FRtbsfIt">PyGgb</a> para poder visualizar o gráfico dos resultados. Pode copiar e colar as listas e o número de votos, separados por espaços, para as caixas de entrada.</p>
 
 
 </section>
@@ -932,7 +954,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"openEffect":"zoom","descPosition":"bottom","loop":false,"selector":".lightbox","closeEffect":"zoom"});
+<script>var lightboxQuarto = GLightbox({"loop":false,"selector":".lightbox","closeEffect":"zoom","descPosition":"bottom","openEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
@@ -968,4 +990,5 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 
 
 
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

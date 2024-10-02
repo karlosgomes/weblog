@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="pt" xml:lang="pt"><head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.5.57">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<meta name="author" content="Carlos Gomes">
+<title>Contagens de Borda | Carlos Gomes</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../Homem_Guitarra_CG.png" rel="icon" type="image/png">
+<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nenhum resultado",
+    "search-matching-documents-text": "documentos correspondentes",
+    "search-copy-link-title": "Copiar link para a busca",
+    "search-hide-matches-text": "Esconder correspondências adicionais",
+    "search-more-match-text": "mais correspondência neste documento",
+    "search-more-matches-text": "mais correspondências neste documento",
+    "search-clear-button-title": "Limpar",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancelar",
+    "search-submit-button-title": "Enviar",
+    "search-label": "Procurar"
+  }
+}</script><style>html{ scroll-behavior: smooth; }</style>
+<style>
+
+      .quarto-title-block .quarto-title-banner {
+        background: #170C3A;
+      }
+</style>
+<script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script><link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
+<style type="text/css">
+hr.dinkus {
+    width: 40px;
+    margin: 1.5em auto 1.5em;
+    border-top: 5px dotted #454545;
+}
+
+div.column-margin+hr.dinkus {
+    margin: 1em auto 2em;
+}
+</style>
+<script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script><script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script><script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script><link rel="stylesheet" href="../../theorems.css">
+<meta property="og:title" content="Contagens de Borda | Carlos Gomes">
+<meta property="og:description" content="">
+<meta property="og:image" content="Homem_Guitarra_CG.png">
+<meta property="og:locale" content="pt_PT">
+<meta name="twitter:title" content="Contagens de Borda | Carlos Gomes">
+<meta name="twitter:description" content="">
+<meta name="twitter:image" content="Homem_Guitarra_CG.png">
+<meta name="twitter:creator" content="@carlosgomesxx1">
+<meta name="twitter:site" content="@carlosgomesxx1">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="floating nav-fixed slimcontent">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner"><nav class="navbar navbar-expand-lg " data-bs-theme="dark"><div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../index.html" class="navbar-brand navbar-brand-logo">
+    <img src="../../Homem_Guitarra_CG.png" alt="" class="navbar-logo"></a>
+  </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+<li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">Início</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../artigos.html"> 
+<span class="menu-text">Artigos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../reflexoes.html"> 
+<span class="menu-text">Reflexões/Problemas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../software.html"> 
+<span class="menu-text">Software</span></a>
+  </li>  
+</ul>
+<ul class="navbar-nav navbar-nav-scroll ms-auto">
+<li class="nav-item compact">
+    <a class="nav-link" href="mailto:carlosgomesxx1@gmail.com"> <i class="bi bi-envelope-at" role="img" aria-label="email">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/karlosgomes/"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.reddit.com/user/carlosgomesxx/"> <i class="bi bi-reddit" role="img" aria-label="reddit">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/carlos-gomes-31135715a/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/carlosgomesxx1"> <i class="bi bi-twitter-x" role="img" aria-label="twitter">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+</div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Alternar modo escuro"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav></header><!-- content --><header id="title-block-header" class="quarto-title-block default toc-left page-columns page-full"><div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Contagens de Borda</h1>
+                                    </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Autor</div>
+      <div class="quarto-title-meta-contents">
+               <p>Carlos Gomes </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Data de Publicação</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">quarta-feira, outubro 2, 2024</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto"><nav id="TOC" role="doc-toc" class="toc-active"><h2 id="toc-title">Conteúdo</h2>
+   
+  <ul>
+<li>
+<a href="#problema-introdut%C3%B3rio-encontrado-aqui" id="toc-problema-introdutório-encontrado-aqui" class="nav-link active" data-scroll-target="#problema-introdut%C3%B3rio-encontrado-aqui">Problema introdutório (encontrado aqui)</a>
+  <ul class="collapse">
+<li><a href="#proposta-de-resolu%C3%A7%C3%A3o" id="toc-proposta-de-resolução" class="nav-link" data-scroll-target="#proposta-de-resolu%C3%A7%C3%A3o">Proposta de resolução</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#vectores-eleitorais" id="toc-vectores-eleitorais" class="nav-link" data-scroll-target="#vectores-eleitorais">Vectores Eleitorais</a>
+  <ul class="collapse">
+<li><a href="#exemplos" id="toc-exemplos" class="nav-link" data-scroll-target="#exemplos">Exemplos</a></li>
+  </ul>
+</li>
+  <li>
+<a href="#a-contagem-de-borda-em-nauru" id="toc-a-contagem-de-borda-em-nauru" class="nav-link" data-scroll-target="#a-contagem-de-borda-em-nauru">A contagem de Borda em Nauru</a>
+  <ul class="collapse">
+<li><a href="#exemplo-real-em-nauru-c%C3%ADrculo-de-boe" id="toc-exemplo-real-em-nauru-círculo-de-boe" class="nav-link" data-scroll-target="#exemplo-real-em-nauru-c%C3%ADrculo-de-boe">Exemplo real em Nauru (círculo de <code>Boe</code>)</a></li>
+  <li><a href="#laborat%C3%B3rio" id="toc-laboratório" class="nav-link" data-scroll-target="#laborat%C3%B3rio">Laboratório…</a></li>
+  </ul>
+</li>
+  </ul></nav>
+</nav><div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block page-columns page-full" id="quarto-document-content">
+<div class="no-row-height column-margin column-container"><div class="">
+<div id="fig-boletim" class="lightbox quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure"><div aria-describedby="fig-boletim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="boletim-preferencial.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Figura&nbsp;1: Boletim de voto preferencial"><img src="boletim-preferencial.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig" id="fig-boletim-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;1: Boletim de voto preferencial
+</figcaption></figure>
+</div>
+</div></div><p>Em sistemas democráticos, a escolha de um método eleitoral adequado é crucial para garantir uma representação justa das preferências dos eleitores. Entre os diversos sistemas de votação preferencial, o método de <code>Contagem de Borda</code> destaca-se pela sua simplicidade e pela forma como pondera as diferentes posições nas preferências dos eleitores. Originalmente proposto por Jean-Charles de Borda no século XVIII, este método permite que cada votante classifique os candidatos, atribuindo-lhes pontos de acordo com a posição em que são colocados.<br>
+Ao longo do tempo, surgiram várias variantes deste método, que utilizam diferentes esquemas de pontuação para refletir com mais precisão a intenção dos eleitores em contextos específicos. Essas variantes permitem ajustes na forma como as preferências são ponderadas, tornando o método mais flexível para diferentes tipos de eleições.<br></p>
+<section id="problema-introdutório-encontrado-aqui" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="problema-introdutório-encontrado-aqui">Problema introdutório (encontrado <a href="https://www.facebook.com/photo?fbid=10229675087293977&amp;set=gm.7891699070938854&amp;idorvanity=162472293861609">aqui</a>)</h2>
+<div id="fig-borda-table" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-borda-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="images/clipboard-1213959984.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="Figura&nbsp;2: Resultados da votação preferencial entre os candidatos D, S e F."><img src="images/clipboard-1213959984.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:70.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-borda-table-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;2: Resultados da votação preferencial entre os candidatos D, S e F.
+</figcaption></figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure"><p><a href="images/clipboard-2709147677.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="images/clipboard-2709147677.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:80.0%"></a></p>
+</figure>
+</div>
+<!-- ::: {.column-margin} -->
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Errata
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No enunciado da questão 2.4. deve-se trocar <code>Silva</code> por <code>Ferreira</code>.</p>
+</div>
+</div>
+</div>
+<!-- ::: -->
+<section id="proposta-de-resolução" class="level3"><h3 class="anchored" data-anchor-id="proposta-de-resolução">Proposta de resolução</h3>
+<p>Supondo que o vector eleitoral é <span class="math inline">\(\left(3,2,1\right)\)</span>, a distribuição dos pontos pelo candidato <code>Ferreira</code> foi:</p>
+<ul>
+<li>32% dos votantes atribuíram 1 ponto;</li>
+<li>34% dos votantes atribuíram 2 pontos;</li>
+<li>34% dos votantes atribuíram 3 pontos.</li>
+</ul>
+<p>Assim, em média, o candidato <code>Ferreira</code> obteve 2,02pts/votante:</p>
+<p><span class="math display">\[\overline{p}=0,32\times 1 +0,34\times 2+ 0,34\times3 = 2,02\; \text{pontos}/votante\]</span></p>
+<div class="cell">
+<details class="code-fold"><summary>Cálculos R</summary><div class="sourceCode" id="cb1"><pre class="downlit sourceCode r code-with-copy"><code class="sourceCode R"><span><span class="va">p</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">1</span>,<span class="fl">2</span>,<span class="fl">3</span><span class="op">)</span></span>
+<span><span class="va">q</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html">c</a></span><span class="op">(</span><span class="fl">0.32</span>,<span class="fl">0.34</span>,<span class="fl">0.34</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/sum.html">sum</a></span><span class="op">(</span><span class="va">p</span><span class="op">*</span><span class="va">q</span><span class="op">)</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>[1] 2.02</code></pre>
+</div>
+</div>
+<p>Como o candidato <code>Ferreira</code> obteve um total de <span class="math inline">\(606\)</span> pontos,</p>
+<p><span class="math display">\[\#votantes\;=\dfrac{606\;pts}{2,02\;pts/votante}=300.\]</span></p>
+<p>Estes <span class="math inline">\(300\)</span> votantes são <span class="math inline">\(60\%\)</span> do total de eleitores inscritos (sócios). Logo, <span class="math inline">\(\#sócios=\dfrac{300}{0,6}=500. \quad\square\)</span></p>
+</section></section><section id="vectores-eleitorais" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="vectores-eleitorais">Vectores Eleitorais</h2>
+<p>O método da Contagem de Borda utiliza aquilo a que podemos designar de <code>Vector Eleitoral</code>. No problema acima, o vector eleitoral utilizado foi <span class="math inline">\(\left(3,2,1\right)\)</span>, mas o resultado manter-se-ia inalterado se tivéssemos utilizado o vector eleitoral <span class="math inline">\(\left(12,8,4\right)\)</span>, por exemplo, ou <span class="math inline">\(\left(1,\frac{2}{3},\frac{1}{3}\right)\)</span>, ou ainda <span class="math inline">\(\left(2,1,0\right)\)</span>.</p>
+<div class="definicao">
+<p>Numa eleição com <span class="math inline">\(n\)</span> candidatos, o vetor <span class="math inline">\(P = \left(p_1,p_2, \ldots, p_{n-1},0\right)\)</span> designa-se por <code>vetor eleitoral</code> e estabelece a pontuação que cada eleitor atribui aos candidatos de acordo com a ordem de preferência por si estabelecida: <span class="math inline">\(p_1\)</span> pontos ao candidato preferido, <span class="math inline">\(p_2\)</span> pontos ao segundo candidato preferido, e assim sucessivamente, com <span class="math inline">\(p_1\geq p_2\geq \ldots \geq p_{n-1}\geq 0\)</span> e <span class="math inline">\(p_1 &gt; 0\)</span>.</p>
+</div>
+<p>O caso especial do vector eleitoral <span class="math inline">\(P_1=\left(1,0,0, \ldots, 0\right)\)</span> corresponde ao método de votação da <code>Pluralidade</code> (maioria simples). Claro que o vector eleitoral <span class="math inline">\(P_2=\left(k,0,0, \ldots, 0\right)\)</span>, com <span class="math inline">\(k&gt;0\)</span>, não iria alterar o resultado da eleição! Podemos dizer, por isso, que <span class="math inline">\(P_1\)</span> e <span class="math inline">\(P_2\)</span> são <em>vectores eleitorais equivalentes</em>: <span class="math inline">\(P_1\equiv P_2\)</span>.</p>
+<div class="definicao">
+<p>Dois vetores eleitorais <span class="math inline">\(U=\left(u_1,u_2, \ldots, u_{n-1},0\right)\)</span> e <span class="math inline">\(V = \left(v_1,v_2, \ldots, v_{n-1},0\right)\)</span> dizem-se equivalentes, <span class="math inline">\(U\equiv V\)</span>, se produzem o mesmo resultado numa eleição preferencial, isto é, se a ordenação final dos candidatos se mantém.</p>
+</div>
+<div class="teorema">
+<p>Sejam <span class="math inline">\(U\)</span> e <span class="math inline">\(V\)</span> vetores eleitorais tais que <span class="math inline">\(U = kV\)</span>, com <span class="math inline">\(k&gt;0\)</span>. Então, <span class="math inline">\(U\equiv V\)</span>.</p>
+<p><span class="math inline">\(\left(u_1,u_2, \ldots, u_{n-1},0\right) = k \left(v_1,v_2, \ldots, v_{n-1},0\right) \Longrightarrow \left(u_1,u_2, \ldots, u_{n-1},0\right) \equiv \left(v_1,v_2, \ldots, v_{n-1},0\right)\)</span>.</p>
+</div>
+<section id="exemplos" class="level3 page-columns page-full"><h3 class="anchored" data-anchor-id="exemplos">Exemplos</h3>
+<ul>
+<li>Contagem de Borda (5 candidatos): <span class="math inline">\(\left(4,3,2,1,0\right)\equiv \left(1,\frac{3}{4},\frac{2}{4},\frac{1}{4},0\right)\)</span>
+</li>
+</ul>
+<div class="cell">
+<details class="code-fold"><summary>Cálculos…</summary><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>borda <span class="op">=</span> [x <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">reversed</span>(<span class="bu">range</span>(<span class="dv">5</span>))]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>bordaNormalizado <span class="op">=</span> [<span class="bu">round</span>(x<span class="op">/</span><span class="dv">4</span>,<span class="dv">2</span>) <span class="cf">for</span> x <span class="kw">in</span> borda]</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Borda Normalizado: </span><span class="sc">{</span>bordaNormalizado<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>Borda Normalizado: [1.0, 0.75, 0.5, 0.25, 0.0]</code></pre>
+</div>
+</div>
+<ul>
+<li>Campeonato de <code>Fórmula 1</code>: <span class="math inline">\(\left(10,8,6,5,4,3,2,1,0,\ldots,0\right)\equiv \left(1,\frac{8}{10},\frac{6}{10},\frac{5}{10},\frac{4}{10},\frac{3}{10},\frac{2}{10}, \frac{1}{10},0,\ldots,0\right)\)</span>
+</li>
+</ul>
+<div class="cell">
+<details class="code-fold"><summary>Cálculos…</summary><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">#lista1 = list(range(8,10,-1))</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>formula1 <span class="op">=</span> [<span class="dv">10</span>,<span class="dv">8</span>]<span class="op">+</span>[x <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">6</span>,<span class="dv">0</span>,<span class="op">-</span><span class="dv">1</span>)]<span class="op">+</span>[<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'F1 Normalizado: </span><span class="sc">{</span>[<span class="bu">round</span>(x<span class="op">/</span><span class="dv">10</span>,<span class="dv">2</span>) <span class="cf">for</span> x <span class="kw">in</span> formula1]<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>F1 Normalizado: [1.0, 0.8, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1, 0.0, 0.0, 0.0]</code></pre>
+</div>
+</div>
+<ul>
+<li>Festival <code>Eurovisão</code> da Canção<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>: <span class="math inline">\(\left(12,10,8,7,6,5,4,3,2,1,0,\ldots,0\right)\)</span>
+</li>
+</ul>
+<div class="no-row-height column-margin column-container"><div id="fn1"><p><sup>1</sup>&nbsp;Pontuação atribuída pelo júri internacional. Depois de 2016 o voto popular foi introduzido, mas não é considerado aqui.</p></div></div><div class="cell">
+<details class="code-fold"><summary>Cálculos…</summary><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">#lista1 = list(range(8,10,-1))</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>eurovisao <span class="op">=</span> [<span class="dv">12</span>,<span class="dv">10</span>]<span class="op">+</span>[x <span class="cf">for</span> x <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">8</span>,<span class="dv">0</span>,<span class="op">-</span><span class="dv">1</span>)]<span class="op">+</span>[<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>]</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f'Eurovisão Normalizado: </span><span class="sc">{</span>[<span class="bu">round</span>(x<span class="op">/</span><span class="dv">12</span>,<span class="dv">2</span>) <span class="cf">for</span> x <span class="kw">in</span> eurovisao]<span class="sc">}</span><span class="ss">'</span>)</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</details><div class="cell-output cell-output-stdout">
+<pre><code>Eurovisão Normalizado: [1.0, 0.83, 0.67, 0.58, 0.5, 0.42, 0.33, 0.25, 0.17, 0.08, 0.0, 0.0, 0.0]</code></pre>
+</div>
+</div>
+</section></section><section id="a-contagem-de-borda-em-nauru" class="level2 page-columns page-full"><h2 class="anchored" data-anchor-id="a-contagem-de-borda-em-nauru">A contagem de Borda em Nauru</h2>
+<p>A <code>República de Nauru</code> é provavelmente o Estado independente mais remoto do mundo, uma porção de coral erguido numa vasta e vazia extensão do Oceano Pacífico central. Situada a Sul do equador, é constituída por uma única massa de terra, a ilha de Nauru, um afloramento de baixa altitude com apenas <span class="math inline">\(21\,km^2\)</span> e uma população total de 9692 pessoas (censo de 2018) de origem predominantemente polinésia.</p>
+<div id="fig-nauru" class="quarto-float quarto-figure quarto-figure-center anchored page-columns page-full" width="100%">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-nauru-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="https://maps.google.com/maps?q=Nauru&amp;t=&amp;z=13&amp;ie=UTF8&amp;iwloc=&amp;output=embed" frameborder="0" scrolling="no" style="width: 100%; height: 400px;">
+</iframe>
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-nauru-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;3: República de Nauru
+</figcaption></figure>
+</div>
+<!-- ::: {.panel-tabset} -->
+<!-- ### República de Nauru -->
+<!-- ![República de Nauru](mapa-nauru.png) -->
+<!-- ### Geolocalização de Nauru -->
+<!-- ![Geolocalização de Nauru](mapa-nauru-ampliado.png) -->
+<!-- ::: -->
+<!-- ::: {layout-ncol=2 layout-valign="bottom"} -->
+<p>Com uma história colonial invulgar, Nauru foi governada por três potências coloniais diferentes: Alemanha, Grã-Bretanha e Austrália. A 31 de janeiro de 1968, Nauru tornou-se um Estado independente, tornando-se assim um dos primeiros Estados insulares do Pacífico a conquistar a independência.</p>
+<p>O sistema eleitoral adotado em 1971, uma forma de contagem de <code>Borda</code>, conhecida como contagem de <code>Dowdall Borda</code>, utiliza uma forma única de voto preferencial. Este sistema substituiu o sistema de voto alternativo herdado da Austrália aquando da independência. Os eleitores devem indicar uma ordem de preferência por todos os candidatos no seu <a href="https://election.com.nr/wp-content/uploads/2019/04/FSH8-Your-Vote-is-Secret.pdf">boletim de voto</a>. Durante a contagem dos votos, é atribuído a cada preferência um valor correspondente à sua fração de voto. Veja o <a href="https://election.com.nr/wp-content/uploads/2022/08/Voting-Guide-2022_web-Ver2-2022.09.01.pdf">Guia de Votação</a> de 2022.</p>
+<p>O sistema <code>Dowdall Borda</code> nauruano é ligeiramente mais maioritário do que um sistema <code>Borda</code> puro, uma vez que atribui menos peso às preferências secundárias e inferiores, pois parte do princípio de que os eleitores se preocupam mais com as suas preferências de ordem superior do que com as inferiores, embora estas tenham um impacto nos resultados.</p>
+<div id="fig-dowdall-borda" class="lightbox quarto-float quarto-figure quarto-figure-center anchored page-columns page-full">
+<figure class="quarto-float quarto-float-fig figure page-columns page-full"><div aria-describedby="fig-dowdall-borda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<a href="nauruandowdall-borda-points.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Figura&nbsp;4: Comparativo das pontuações nas contagens de Borda e Dowdall Borda de Nauru. Imagem retirada do Relatório de 2022, pág. 13."><img src="nauruandowdall-borda-points.png" class="img-fluid figure-img" style="width:75.0%"></a>
+</div>
+<figcaption class="quarto-float-caption-margin quarto-float-caption quarto-float-fig margin-caption" id="fig-dowdall-borda-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figura&nbsp;4: Comparativo das pontuações nas contagens de <code>Borda</code> e <code>Dowdall Borda</code> de Nauru.<br>
+Imagem retirada do <a href="https://election.com.nr/wp-content/uploads/2023/03/2022-PE-Final-Report-web2.pdf">Relatório de 2022, pág. 13</a>.
+</figcaption></figure>
+</div>
+<section id="exemplo-real-em-nauru-círculo-de-boe" class="level3"><h3 class="anchored" data-anchor-id="exemplo-real-em-nauru-círculo-de-boe">Exemplo real em Nauru (círculo de <code>Boe</code>)</h3>
+<p>Veja-se a ata dos resultados no círculo eleitoral de <code>Boe</code> nas eleições de 2022:</p>
+<embed src="Boe-2022-Results.pdf" width="95%" height="500px"><hr>
+<p>Por defeito, na aplicação abaixo a pontuação é a definida pelo método <code>Dowdall Borda</code> usada em Nauru. Pode ajustar os pontos das preferências de cada candidato na barra lateral e ver como isso afeta a classificação final. A simulação com a contagem “clássica” de Borda <span class="math inline">\(\left(6,5,4,3,2,1\right)\)</span> é particularmente interessante, pelas razões mencionadas na <a href="#fig-dowdall-borda" class="quarto-xref">Figura&nbsp;4</a> e toda a discussão anterior. Experimente também vectores eleitorais equivalentes ao de Borda clássico para verificar que a ordenação final se mantém.</p>
+</section><section id="laboratório" class="level3 page-columns page-full"><h3 class="anchored" data-anchor-id="laboratório">Laboratório…</h3>
+<hr>
+
+<!-- :::{.column-body-outset} -->
+<div class="no-row-height column-margin column-container"><div class="">
+<div class="cell">
+<div class="sourceCode cell-code hidden" id="cb9" data-startfrom="258" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 257;"><span id="cb9-258"><a href="#cb9-258" aria-hidden="true" tabindex="-1"></a><span class="co">//md`##### Resultados da contagem de Borda`</span></span>
+<span id="cb9-259"><a href="#cb9-259" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`</span></span>
+<span id="cb9-260"><a href="#cb9-260" aria-hidden="true" tabindex="-1"></a><span class="vs">| Candidatos                  | Pontuação Total |</span></span>
+<span id="cb9-261"><a href="#cb9-261" aria-hidden="true" tabindex="-1"></a><span class="vs">|----------------------------|----------------:|</span></span>
+<span id="cb9-262"><a href="#cb9-262" aria-hidden="true" tabindex="-1"></a><span class="sc">${</span>results<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> <span class="vs">`| </span><span class="sc">${</span>d<span class="op">.</span><span class="at">name</span><span class="sc">}</span><span class="vs"> | </span><span class="sc">${</span>d<span class="op">.</span><span class="at">total</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="sc">}</span><span class="vs"> |`</span>)<span class="op">.</span><span class="fu">join</span>(<span class="st">'</span><span class="sc">\n</span><span class="st">'</span>)<span class="sc">}</span></span>
+<span id="cb9-263"><a href="#cb9-263" aria-hidden="true" tabindex="-1"></a><span class="vs">`</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div id="ojs-cell-1" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+</div></div><div class="column-body">
+<div class="panel-grid layout-sidebar ms-md-0 layout-sidebar-left">
+<div class="cell panel-sidebar card bg-light p-2 g-col-24 g-col-lg-7">
+<div class="sourceCode cell-code hidden" id="cb10" data-startfrom="276" data-source-offset="-53"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 275;"><span id="cb10-276"><a href="#cb10-276" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`##### Pontos`</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-1" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb11" data-startfrom="277" data-source-offset="-70"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 276;"><span id="cb11-277"><a href="#cb11-277" aria-hidden="true" tabindex="-1"></a>viewof firstPlacePoints <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">1.000</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"1ª preferência"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span>})</span>
+<span id="cb11-278"><a href="#cb11-278" aria-hidden="true" tabindex="-1"></a>viewof secondPlacePoints <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.500</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"2ª preferência"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span>})</span>
+<span id="cb11-279"><a href="#cb11-279" aria-hidden="true" tabindex="-1"></a>viewof thirdPlacePoints <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.333</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"3ª preferência"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span>})</span>
+<span id="cb11-280"><a href="#cb11-280" aria-hidden="true" tabindex="-1"></a>viewof fourthPlacePoints <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.250</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"4ª preferência"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span>})</span>
+<span id="cb11-281"><a href="#cb11-281" aria-hidden="true" tabindex="-1"></a>viewof fifthPlacePoints <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.200</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"5ª preferência"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span>})</span>
+<span id="cb11-282"><a href="#cb11-282" aria-hidden="true" tabindex="-1"></a>viewof sixthPlacePoints <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">6</span>]<span class="op">,</span> {<span class="dt">value</span><span class="op">:</span> <span class="fl">0.167</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"6ª preferência"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.001</span>})</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-5" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-2-7" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+<div class="panel-fill panel-grid g-col-24 g-col-lg-17 pt-3 pt-lg-0">
+<div class="g-col-24">
+<div class="cell panel-fill">
+<div class="sourceCode cell-code hidden" id="cb12" data-startfrom="290" data-source-offset="-61"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 289;"><span id="cb12-290"><a href="#cb12-290" aria-hidden="true" tabindex="-1"></a>points <span class="op">=</span> [firstPlacePoints<span class="op">,</span> secondPlacePoints<span class="op">,</span> thirdPlacePoints<span class="op">,</span> fourthPlacePoints<span class="op">,</span> fifthPlacePoints<span class="op">,</span> sixthPlacePoints]</span>
+<span id="cb12-291"><a href="#cb12-291" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-292"><a href="#cb12-292" aria-hidden="true" tabindex="-1"></a><span class="co">// Dados dos candidatos com os votos por preferência (baseado na tabela fornecida)</span></span>
+<span id="cb12-293"><a href="#cb12-293" aria-hidden="true" tabindex="-1"></a>candidates <span class="op">=</span> [</span>
+<span id="cb12-294"><a href="#cb12-294" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"WAQA, Baron Divavesi"</span><span class="op">,</span> <span class="dt">votes</span><span class="op">:</span> [<span class="dv">103</span><span class="op">,</span> <span class="dv">66</span><span class="op">,</span> <span class="dv">114</span><span class="op">,</span> <span class="dv">106</span><span class="op">,</span> <span class="dv">260</span><span class="op">,</span> <span class="dv">393</span>]}<span class="op">,</span></span>
+<span id="cb12-295"><a href="#cb12-295" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"NAMADUK, Samvic"</span><span class="op">,</span> <span class="dt">votes</span><span class="op">:</span> [<span class="dv">8</span><span class="op">,</span> <span class="dv">154</span><span class="op">,</span> <span class="dv">333</span><span class="op">,</span> <span class="dv">243</span><span class="op">,</span> <span class="dv">184</span><span class="op">,</span> <span class="dv">120</span>]}<span class="op">,</span></span>
+<span id="cb12-296"><a href="#cb12-296" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"DETENAMO, Demsev"</span><span class="op">,</span> <span class="dt">votes</span><span class="op">:</span> [<span class="dv">10</span><span class="op">,</span> <span class="dv">110</span><span class="op">,</span> <span class="dv">296</span><span class="op">,</span> <span class="dv">388</span><span class="op">,</span> <span class="dv">172</span><span class="op">,</span> <span class="dv">66</span>]}<span class="op">,</span></span>
+<span id="cb12-297"><a href="#cb12-297" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"APPI, Asterio"</span><span class="op">,</span> <span class="dt">votes</span><span class="op">:</span> [<span class="dv">396</span><span class="op">,</span> <span class="dv">175</span><span class="op">,</span> <span class="dv">92</span><span class="op">,</span> <span class="dv">51</span><span class="op">,</span> <span class="dv">107</span><span class="op">,</span> <span class="dv">221</span>]}<span class="op">,</span></span>
+<span id="cb12-298"><a href="#cb12-298" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"HUNT, Martin Porkv"</span><span class="op">,</span> <span class="dt">votes</span><span class="op">:</span> [<span class="dv">318</span><span class="op">,</span> <span class="dv">325</span><span class="op">,</span> <span class="dv">85</span><span class="op">,</span> <span class="dv">135</span><span class="op">,</span> <span class="dv">128</span><span class="op">,</span> <span class="dv">51</span>]}<span class="op">,</span></span>
+<span id="cb12-299"><a href="#cb12-299" aria-hidden="true" tabindex="-1"></a>  {<span class="dt">name</span><span class="op">:</span> <span class="st">"EMIU, Wananganeen Zac"</span><span class="op">,</span> <span class="dt">votes</span><span class="op">:</span> [<span class="dv">207</span><span class="op">,</span> <span class="dv">212</span><span class="op">,</span> <span class="dv">122</span><span class="op">,</span> <span class="dv">119</span><span class="op">,</span> <span class="dv">191</span><span class="op">,</span> <span class="dv">191</span>]}<span class="op">,</span></span>
+<span id="cb12-300"><a href="#cb12-300" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb12-301"><a href="#cb12-301" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-302"><a href="#cb12-302" aria-hidden="true" tabindex="-1"></a><span class="co">// Função para calcular a pontuação Borda</span></span>
+<span id="cb12-303"><a href="#cb12-303" aria-hidden="true" tabindex="-1"></a><span class="kw">function</span> <span class="fu">calculateBorda</span>(points<span class="op">,</span> candidates) {</span>
+<span id="cb12-304"><a href="#cb12-304" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> candidates<span class="op">.</span><span class="fu">map</span>(candidate <span class="kw">=&gt;</span> {</span>
+<span id="cb12-305"><a href="#cb12-305" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> total <span class="op">=</span> candidate<span class="op">.</span><span class="at">votes</span><span class="op">.</span><span class="fu">reduce</span>((sum<span class="op">,</span> count<span class="op">,</span> i) <span class="kw">=&gt;</span> sum <span class="op">+</span> count <span class="op">*</span> points[i]<span class="op">,</span> <span class="dv">0</span>)<span class="op">;</span></span>
+<span id="cb12-306"><a href="#cb12-306" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> {<span class="dt">name</span><span class="op">:</span> candidate<span class="op">.</span><span class="at">name</span><span class="op">,</span> total}<span class="op">;</span></span>
+<span id="cb12-307"><a href="#cb12-307" aria-hidden="true" tabindex="-1"></a>  })<span class="op">.</span><span class="fu">sort</span>((a<span class="op">,</span> b) <span class="kw">=&gt;</span> b<span class="op">.</span><span class="at">total</span> <span class="op">-</span> a<span class="op">.</span><span class="at">total</span>)<span class="op">;</span> <span class="co">// Ordenar por pontuação</span></span>
+<span id="cb12-308"><a href="#cb12-308" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-309"><a href="#cb12-309" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-310"><a href="#cb12-310" aria-hidden="true" tabindex="-1"></a><span class="co">// Calculamos os resultados com base nos pontos ajustáveis</span></span>
+<span id="cb12-311"><a href="#cb12-311" aria-hidden="true" tabindex="-1"></a>results <span class="op">=</span> <span class="fu">calculateBorda</span>(points<span class="op">,</span> candidates)</span>
+<span id="cb12-312"><a href="#cb12-312" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-313"><a href="#cb12-313" aria-hidden="true" tabindex="-1"></a><span class="co">// Mostrar os resultados como lista</span></span>
+<span id="cb12-314"><a href="#cb12-314" aria-hidden="true" tabindex="-1"></a><span class="fu">md</span><span class="vs">`##### Pontuação Total`</span></span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-1" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-2" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-3" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-4" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-5" data-nodetype="expression">
+
+</div>
+</div>
+</div>
+<div class="sourceCode cell-code hidden" id="cb13" data-startfrom="318" data-source-offset="-1341"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 317;"><span id="cb13-318"><a href="#cb13-318" aria-hidden="true" tabindex="-1"></a>bar_plot <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>({</span>
+<span id="cb13-319"><a href="#cb13-319" aria-hidden="true" tabindex="-1"></a>  <span class="dt">y</span><span class="op">:</span> {</span>
+<span id="cb13-320"><a href="#cb13-320" aria-hidden="true" tabindex="-1"></a>    <span class="dt">label</span><span class="op">:</span> <span class="st">"Pontos"</span><span class="op">,</span></span>
+<span id="cb13-321"><a href="#cb13-321" aria-hidden="true" tabindex="-1"></a>    <span class="dt">grid</span><span class="op">:</span> <span class="kw">true</span></span>
+<span id="cb13-322"><a href="#cb13-322" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb13-323"><a href="#cb13-323" aria-hidden="true" tabindex="-1"></a>  <span class="dt">x</span><span class="op">:</span> {</span>
+<span id="cb13-324"><a href="#cb13-324" aria-hidden="true" tabindex="-1"></a>    <span class="dt">label</span><span class="op">:</span> <span class="st">"Candidatos"</span><span class="op">,</span></span>
+<span id="cb13-325"><a href="#cb13-325" aria-hidden="true" tabindex="-1"></a>    <span class="dt">domain</span><span class="op">:</span> results<span class="op">.</span><span class="fu">map</span>(d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">name</span>)<span class="op">,</span></span>
+<span id="cb13-326"><a href="#cb13-326" aria-hidden="true" tabindex="-1"></a>    <span class="dt">tickFormat</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="fu">split</span>(<span class="st">","</span>)[<span class="dv">0</span>]<span class="op">,</span> <span class="co">// Mostrar só o primeiro nome para simplificação</span></span>
+<span id="cb13-327"><a href="#cb13-327" aria-hidden="true" tabindex="-1"></a>    <span class="dt">tickSize</span><span class="op">:</span> <span class="dv">0</span><span class="op">,</span> <span class="co">// Remover a linha do tick</span></span>
+<span id="cb13-328"><a href="#cb13-328" aria-hidden="true" tabindex="-1"></a>    <span class="dt">labelAnchor</span><span class="op">:</span> <span class="st">"center"</span><span class="op">,</span></span>
+<span id="cb13-329"><a href="#cb13-329" aria-hidden="true" tabindex="-1"></a>    <span class="dt">tickStyle</span><span class="op">:</span> {<span class="dt">fontSize</span><span class="op">:</span> <span class="dv">16</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span>} <span class="co">// Aumentar tamanho da fonte dos nomes e em negrito -- mas parece não resultar!!!</span></span>
+<span id="cb13-330"><a href="#cb13-330" aria-hidden="true" tabindex="-1"></a>  }<span class="op">,</span></span>
+<span id="cb13-331"><a href="#cb13-331" aria-hidden="true" tabindex="-1"></a>  <span class="dt">marks</span><span class="op">:</span> [</span>
+<span id="cb13-332"><a href="#cb13-332" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">barY</span>(results<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"name"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"total"</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"steelblue"</span>})<span class="op">,</span> <span class="co">// Barras verticais</span></span>
+<span id="cb13-333"><a href="#cb13-333" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">text</span>(results<span class="op">,</span> {<span class="dt">x</span><span class="op">:</span> <span class="st">"name"</span><span class="op">,</span> <span class="dt">y</span><span class="op">:</span> <span class="st">"total"</span><span class="op">,</span> <span class="dt">text</span><span class="op">:</span> d <span class="kw">=&gt;</span> d<span class="op">.</span><span class="at">total</span><span class="op">.</span><span class="fu">toFixed</span>(<span class="dv">3</span>)<span class="op">,</span> <span class="dt">dy</span><span class="op">:</span> <span class="op">-</span><span class="dv">10</span><span class="op">,</span> <span class="dt">fill</span><span class="op">:</span> <span class="st">"black"</span><span class="op">,</span> <span class="dt">fontWeight</span><span class="op">:</span> <span class="st">"bold"</span><span class="op">,</span> <span class="dt">fontSize</span><span class="op">:</span> <span class="dv">16</span>})<span class="op">,</span> <span class="co">// Texto das pontuações a bold e maior</span></span>
+<span id="cb13-334"><a href="#cb13-334" aria-hidden="true" tabindex="-1"></a>    Plot<span class="op">.</span><span class="fu">ruleY</span>([<span class="dv">0</span>])  <span class="co">// Para a linha zero</span></span>
+<span id="cb13-335"><a href="#cb13-335" aria-hidden="true" tabindex="-1"></a>  ]</span>
+<span id="cb13-336"><a href="#cb13-336" aria-hidden="true" tabindex="-1"></a>})</span></code><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="cell-output cell-output-display">
+<div>
+<div id="ojs-cell-3-6" data-nodetype="declaration">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<hr>
+
+
+</section></section></main><!-- /main --><script type="ojs-module-contents">
+eyJjb250ZW50cyI6W3sibWV0aG9kTmFtZSI6ImludGVycHJldCIsImNlbGxOYW1lIjoib2pzLWNlbGwtMSIsImlubGluZSI6ZmFsc2UsInNvdXJjZSI6IlxuLy9tZGAjIyMjIyBSZXN1bHRhZG9zIGRhIGNvbnRhZ2VtIGRlIEJvcmRhYFxubWRgXG58IENhbmRpZGF0b3MgICAgICAgICAgICAgICAgICB8IFBvbnR1YcOnw6NvIFRvdGFsIHxcbnwtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tfC0tLS0tLS0tLS0tLS0tLS06fFxuJHtyZXN1bHRzLm1hcChkID0+IGB8ICR7ZC5uYW1lfSB8ICR7ZC50b3RhbC50b0ZpeGVkKDMpfSB8YCkuam9pbignXFxuJyl9XG5gXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXQiLCJjZWxsTmFtZSI6Im9qcy1jZWxsLTIiLCJpbmxpbmUiOmZhbHNlLCJzb3VyY2UiOiJcbi8vIFNsaWRlcnMgcGFyYSBjYWRhIHByZWZlcsOqbmNpYSAoY29tIElucHV0cy5yYW5nZSlcbm1kYCMjIyMjIFBvbnRvc2BcbnZpZXdvZiBmaXJzdFBsYWNlUG9pbnRzID0gSW5wdXRzLnJhbmdlKFswLCA2XSwge3ZhbHVlOiAxLjAwMCwgbGFiZWw6IFwiMcKqIHByZWZlcsOqbmNpYVwiLCBzdGVwOiAwLjAwMX0pXG52aWV3b2Ygc2Vjb25kUGxhY2VQb2ludHMgPSBJbnB1dHMucmFuZ2UoWzAsIDZdLCB7dmFsdWU6IDAuNTAwLCBsYWJlbDogXCIywqogcHJlZmVyw6puY2lhXCIsIHN0ZXA6IDAuMDAxfSlcbnZpZXdvZiB0aGlyZFBsYWNlUG9pbnRzID0gSW5wdXRzLnJhbmdlKFswLCA2XSwge3ZhbHVlOiAwLjMzMywgbGFiZWw6IFwiM8KqIHByZWZlcsOqbmNpYVwiLCBzdGVwOiAwLjAwMX0pXG52aWV3b2YgZm91cnRoUGxhY2VQb2ludHMgPSBJbnB1dHMucmFuZ2UoWzAsIDZdLCB7dmFsdWU6IDAuMjUwLCBsYWJlbDogXCI0wqogcHJlZmVyw6puY2lhXCIsIHN0ZXA6IDAuMDAxfSlcbnZpZXdvZiBmaWZ0aFBsYWNlUG9pbnRzID0gSW5wdXRzLnJhbmdlKFswLCA2XSwge3ZhbHVlOiAwLjIwMCwgbGFiZWw6IFwiNcKqIHByZWZlcsOqbmNpYVwiLCBzdGVwOiAwLjAwMX0pXG52aWV3b2Ygc2l4dGhQbGFjZVBvaW50cyA9IElucHV0cy5yYW5nZShbMCwgNl0sIHt2YWx1ZTogMC4xNjcsIGxhYmVsOiBcIjbCqiBwcmVmZXLDqm5jaWFcIiwgc3RlcDogMC4wMDF9KVxuIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0IiwiY2VsbE5hbWUiOiJvanMtY2VsbC0zIiwiaW5saW5lIjpmYWxzZSwic291cmNlIjoiXG4vLyBDb2xldGFtb3Mgb3MgcG9udG9zIGRlZmluaWRvcyBwZWxvcyBzbGlkZXJzIGVtIHVtYSBsaXN0YVxucG9pbnRzID0gW2ZpcnN0UGxhY2VQb2ludHMsIHNlY29uZFBsYWNlUG9pbnRzLCB0aGlyZFBsYWNlUG9pbnRzLCBmb3VydGhQbGFjZVBvaW50cywgZmlmdGhQbGFjZVBvaW50cywgc2l4dGhQbGFjZVBvaW50c11cblxuLy8gRGFkb3MgZG9zIGNhbmRpZGF0b3MgY29tIG9zIHZvdG9zIHBvciBwcmVmZXLDqm5jaWEgKGJhc2VhZG8gbmEgdGFiZWxhIGZvcm5lY2lkYSlcbmNhbmRpZGF0ZXMgPSBbXG4gIHtuYW1lOiBcIldBUUEsIEJhcm9uIERpdmF2ZXNpXCIsIHZvdGVzOiBbMTAzLCA2NiwgMTE0LCAxMDYsIDI2MCwgMzkzXX0sXG4gIHtuYW1lOiBcIk5BTUFEVUssIFNhbXZpY1wiLCB2b3RlczogWzgsIDE1NCwgMzMzLCAyNDMsIDE4NCwgMTIwXX0sXG4gIHtuYW1lOiBcIkRFVEVOQU1PLCBEZW1zZXZcIiwgdm90ZXM6IFsxMCwgMTEwLCAyOTYsIDM4OCwgMTcyLCA2Nl19LFxuICB7bmFtZTogXCJBUFBJLCBBc3RlcmlvXCIsIHZvdGVzOiBbMzk2LCAxNzUsIDkyLCA1MSwgMTA3LCAyMjFdfSxcbiAge25hbWU6IFwiSFVOVCwgTWFydGluIFBvcmt2XCIsIHZvdGVzOiBbMzE4LCAzMjUsIDg1LCAxMzUsIDEyOCwgNTFdfSxcbiAge25hbWU6IFwiRU1JVSwgV2FuYW5nYW5lZW4gWmFjXCIsIHZvdGVzOiBbMjA3LCAyMTIsIDEyMiwgMTE5LCAxOTEsIDE5MV19LFxuXVxuXG4vLyBGdW7Dp8OjbyBwYXJhIGNhbGN1bGFyIGEgcG9udHVhw6fDo28gQm9yZGFcbmZ1bmN0aW9uIGNhbGN1bGF0ZUJvcmRhKHBvaW50cywgY2FuZGlkYXRlcykge1xuICByZXR1cm4gY2FuZGlkYXRlcy5tYXAoY2FuZGlkYXRlID0+IHtcbiAgICBjb25zdCB0b3RhbCA9IGNhbmRpZGF0ZS52b3Rlcy5yZWR1Y2UoKHN1bSwgY291bnQsIGkpID0+IHN1bSArIGNvdW50ICogcG9pbnRzW2ldLCAwKTtcbiAgICByZXR1cm4ge25hbWU6IGNhbmRpZGF0ZS5uYW1lLCB0b3RhbH07XG4gIH0pLnNvcnQoKGEsIGIpID0+IGIudG90YWwgLSBhLnRvdGFsKTsgLy8gT3JkZW5hciBwb3IgcG9udHVhw6fDo29cbn1cblxuLy8gQ2FsY3VsYW1vcyBvcyByZXN1bHRhZG9zIGNvbSBiYXNlIG5vcyBwb250b3MgYWp1c3TDoXZlaXNcbnJlc3VsdHMgPSBjYWxjdWxhdGVCb3JkYShwb2ludHMsIGNhbmRpZGF0ZXMpXG5cbi8vIE1vc3RyYXIgb3MgcmVzdWx0YWRvcyBjb21vIGxpc3RhXG5tZGAjIyMjIyBQb250dWHDp8OjbyBUb3RhbGBcbi8vcmVzdWx0cy5tYXAoZCA9PiBgJHtkLm5hbWV9OiAke2QudG90YWwudG9GaXhlZCgzKX0gcG9udG9zYClcblxuLy8gR3LDoWZpY28gZGUgYmFycmFzIHZlcnRpY2FsIHBhcmEgZXhpYmlyIG9zIHJlc3VsdGFkb3MgY29tIG9zIHZhbG9yZXMgbm8gdG9wbyBkYXMgYmFycmFzXG5iYXJfcGxvdCA9IFBsb3QucGxvdCh7XG4gIHk6IHtcbiAgICBsYWJlbDogXCJQb250b3NcIixcbiAgICBncmlkOiB0cnVlXG4gIH0sXG4gIHg6IHtcbiAgICBsYWJlbDogXCJDYW5kaWRhdG9zXCIsXG4gICAgZG9tYWluOiByZXN1bHRzLm1hcChkID0+IGQubmFtZSksXG4gICAgdGlja0Zvcm1hdDogZCA9PiBkLnNwbGl0KFwiLFwiKVswXSwgLy8gTW9zdHJhciBzw7MgbyBwcmltZWlybyBub21lIHBhcmEgc2ltcGxpZmljYcOnw6NvXG4gICAgdGlja1NpemU6IDAsIC8vIFJlbW92ZXIgYSBsaW5oYSBkbyB0aWNrXG4gICAgbGFiZWxBbmNob3I6IFwiY2VudGVyXCIsXG4gICAgdGlja1N0eWxlOiB7Zm9udFNpemU6IDE2LCBmb250V2VpZ2h0OiBcImJvbGRcIn0gLy8gQXVtZW50YXIgdGFtYW5obyBkYSBmb250ZSBkb3Mgbm9tZXMgZSBlbSBuZWdyaXRvIC0tIG1hcyBwYXJlY2UgbsOjbyByZXN1bHRhciEhIVxuICB9LFxuICBtYXJrczogW1xuICAgIFBsb3QuYmFyWShyZXN1bHRzLCB7eDogXCJuYW1lXCIsIHk6IFwidG90YWxcIiwgZmlsbDogXCJzdGVlbGJsdWVcIn0pLCAvLyBCYXJyYXMgdmVydGljYWlzXG4gICAgUGxvdC50ZXh0KHJlc3VsdHMsIHt4OiBcIm5hbWVcIiwgeTogXCJ0b3RhbFwiLCB0ZXh0OiBkID0+IGQudG90YWwudG9GaXhlZCgzKSwgZHk6IC0xMCwgZmlsbDogXCJibGFja1wiLCBmb250V2VpZ2h0OiBcImJvbGRcIiwgZm9udFNpemU6IDE2fSksIC8vIFRleHRvIGRhcyBwb250dWHDp8O1ZXMgYSBib2xkIGUgbWFpb3JcbiAgICBQbG90LnJ1bGVZKFswXSkgIC8vIFBhcmEgYSBsaW5oYSB6ZXJvXG4gIF1cbn0pXG4ifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ2ZpcnN0UGxhY2VQb2ludHMnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgnc2Vjb25kUGxhY2VQb2ludHMnKSJ9LHsibWV0aG9kTmFtZSI6ImludGVycHJldFF1aWV0Iiwic291cmNlIjoic2hpbnlJbnB1dCgndGhpcmRQbGFjZVBvaW50cycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdmb3VydGhQbGFjZVBvaW50cycpIn0seyJtZXRob2ROYW1lIjoiaW50ZXJwcmV0UXVpZXQiLCJzb3VyY2UiOiJzaGlueUlucHV0KCdmaWZ0aFBsYWNlUG9pbnRzJykifSx7Im1ldGhvZE5hbWUiOiJpbnRlcnByZXRRdWlldCIsInNvdXJjZSI6InNoaW55SW5wdXQoJ3NpeHRoUGxhY2VQb2ludHMnKSJ9XX0=
+</script><script type="module">
+if (window.location.protocol === "file:") { alert("The OJS runtime does not work with file:// URLs. Please use a web server to view this document."); }
+window._ojs.paths.runtimeToDoc = "../../reflexoes/2024-09-20-Borda-01";
+window._ojs.paths.runtimeToRoot = "../..";
+window._ojs.paths.docToRoot = "../..";
+window._ojs.selfContained = false;
+window._ojs.runtime.interpretFromScriptTags();
+</script><script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copiada");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copiada");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    // For code content inside modals, clipBoardJS needs to be initialized with a container option
+    // TODO: Check when it could be a function (https://github.com/zenorocha/clipboard.js/issues/860)
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp('/' + window.location.host + '/');
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      // TODO in 1.5, we should make sure this works without a callout special case
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"loop":false,"openEffect":"zoom","selector":".lightbox","descPosition":"bottom","closeEffect":"zoom"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

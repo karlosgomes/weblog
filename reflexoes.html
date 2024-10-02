@@ -101,11 +101,23 @@ ul.task-list li input[type="checkbox"] {
     }
   })
   </script>
+<style>html{ scroll-behavior: smooth; }</style>
 <style>
 
       .quarto-title-block .quarto-title-banner {
         background: #170C3A;
       }
+</style>
+<style type="text/css">
+hr.dinkus {
+    width: 40px;
+    margin: 1.5em auto 1.5em;
+    border-top: 5px dotted #454545;
+}
+
+div.column-margin+hr.dinkus {
+    margin: 1em auto 2em;
+}
 </style>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
@@ -138,6 +150,7 @@ window.Quarto = {
 };
 </script>
 
+<link rel="stylesheet" href="theorems.css">
 <meta property="og:title" content="Reflexões/Problemas | Carlos Gomes">
 <meta property="og:image" content="Homem_Guitarra_CG.png">
 <meta property="og:locale" content="pt_PT">
@@ -177,8 +190,17 @@ window.Quarto = {
     <a class="nav-link active" href="./reflexoes.html" aria-current="page"> 
 <span class="menu-text">Reflexões/Problemas</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./software.html"> 
+<span class="menu-text">Software</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="mailto:carlosgomesxx1@gmail.com"> <i class="bi bi-envelope-at" role="img" aria-label="email">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
   <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/karlosgomes/"> <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
@@ -228,7 +250,7 @@ window.Quarto = {
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-    <h5 class="quarto-listing-category-title">Categorias</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Tudo <span class="quarto-category-count">(9)</span></div><div class="category" data-category="Circunferência">Circunferência <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Circunferência inscrita">Circunferência inscrita <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Domínios planos">Domínios planos <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Geogebra">Geogebra <span class="quarto-category-count">(9)</span></div><div class="category" data-category="Geometria">Geometria <span class="quarto-category-count">(6)</span></div><div class="category" data-category="Geometria Analítica">Geometria Analítica <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Hondt">Hondt <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Invariante">Invariante <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Isósceles">Isósceles <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Lei dos cossenos">Lei dos cossenos <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Lugar geométrico">Lugar geométrico <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Nick Drake">Nick Drake <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Saint Laguë">Saint Laguë <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Semelhança de triângulos">Semelhança de triângulos <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Tangente">Tangente <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Teorema de Pitágoras">Teorema de Pitágoras <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Trigonometria">Trigonometria <span class="quarto-category-count">(1)</span></div><div class="category" data-category="python">python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Área">Área <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ângulos">Ângulos <span class="quarto-category-count">(2)</span></div></div></div>
+    <h5 class="quarto-listing-category-title">Categorias</h5><div class="quarto-listing-category category-default"><div class="category" data-category="">Tudo <span class="quarto-category-count">(10)</span></div><div class="category" data-category="Borda">Borda <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Circunferência">Circunferência <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Circunferência inscrita">Circunferência inscrita <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Domínios planos">Domínios planos <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Dowdall Borda">Dowdall Borda <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Geogebra">Geogebra <span class="quarto-category-count">(9)</span></div><div class="category" data-category="Geometria">Geometria <span class="quarto-category-count">(6)</span></div><div class="category" data-category="Geometria Analítica">Geometria Analítica <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Hondt">Hondt <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Invariante">Invariante <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Isósceles">Isósceles <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Lei dos cossenos">Lei dos cossenos <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Lugar geométrico">Lugar geométrico <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Nauru">Nauru <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Nick Drake">Nick Drake <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Saint Laguë">Saint Laguë <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Semelhança de triângulos">Semelhança de triângulos <span class="quarto-category-count">(2)</span></div><div class="category" data-category="Tangente">Tangente <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Teorema de Pitágoras">Teorema de Pitágoras <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Trigonometria">Trigonometria <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Vetor eleitoral">Vetor eleitoral <span class="quarto-category-count">(1)</span></div><div class="category" data-category="python">python <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Área">Área <span class="quarto-category-count">(1)</span></div><div class="category" data-category="Ângulos">Ângulos <span class="quarto-category-count">(2)</span></div></div></div>
 <!-- main -->
 <main class="content quarto-banner-title-block" id="quarto-document-content">
 
@@ -242,7 +264,49 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-default" id="listing-listing">
 <div class="list quarto-listing-default">
-<div class="quarto-post image-right" data-index="0" data-categories="Geometria,Semelhança de triângulos,Ângulos,Lugar geométrico,Geogebra,Nick Drake" data-listing-date-sort="1721516400000" data-listing-file-modified-sort="1725722388829" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="12">
+<div class="quarto-post image-right" data-index="0" data-categories="Borda,Vetor eleitoral,Dowdall Borda,Nauru" data-listing-date-sort="1727823600000" data-listing-file-modified-sort="1727889974212" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="9" data-listing-word-count-sort="1682">
+<div class="thumbnail">
+<p><a href="./reflexoes/2024-09-20-Borda-01/index.html" class="no-external"></a></p><a href="./reflexoes/2024-09-20-Borda-01/index.html" class="no-external">
+<p class="card-img-top"><img src="reflexoes/2024-09-20-Borda-01/boletim-preferencial.png"  class="thumbnail-image card-img"/></p>
+</a><p><a href="./reflexoes/2024-09-20-Borda-01/index.html" class="no-external"></a></p>
+</div>
+<div class="body">
+<h3 class="no-anchor listing-title">
+<a href="./reflexoes/2024-09-20-Borda-01/index.html" class="no-external">Contagens de Borda</a>
+</h3>
+<div class="listing-subtitle">
+<a href="./reflexoes/2024-09-20-Borda-01/index.html" class="no-external"></a>
+</div>
+<div class="listing-categories">
+<div class="listing-category" onclick="window.quartoListingCategory('Borda'); return false;">
+Borda
+</div>
+<div class="listing-category" onclick="window.quartoListingCategory('Vetor eleitoral'); return false;">
+Vetor eleitoral
+</div>
+<div class="listing-category" onclick="window.quartoListingCategory('Dowdall Borda'); return false;">
+Dowdall Borda
+</div>
+<div class="listing-category" onclick="window.quartoListingCategory('Nauru'); return false;">
+Nauru
+</div>
+</div>
+<div class="listing-description">
+<a href="./reflexoes/2024-09-20-Borda-01/index.html" class="no-external">Em sistemas democráticos, a escolha de um método eleitoral adequado é crucial para garantir uma representação justa das preferências dos eleitores. Entre os diversos…<code></code><br><br></a>
+</div>
+</div>
+<div class="metadata">
+<a href="./reflexoes/2024-09-20-Borda-01/index.html" class="no-external">
+<div class="listing-date">
+2 de out. de 2024
+</div>
+<div class="listing-author">
+Carlos Gomes
+</div>
+</a>
+</div>
+</div>
+<div class="quarto-post image-right" data-index="1" data-categories="Geometria,Semelhança de triângulos,Ângulos,Lugar geométrico,Geogebra,Nick Drake" data-listing-date-sort="1721516400000" data-listing-file-modified-sort="1725722388829" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="12">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-07-21-Geometria-032/index.html" class="no-external"></a></p><a href="./reflexoes/2024-07-21-Geometria-032/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-07-21-Geometria-032/GEOMETRIA_032.jpg"  class="thumbnail-image card-img"/></p>
@@ -297,7 +361,7 @@ Carlos Gomes
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="1" data-categories="Trigonometria,Geogebra,Nick Drake" data-listing-date-sort="1719097200000" data-listing-file-modified-sort="1725723490467" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
+<div class="quarto-post image-right" data-index="2" data-categories="Trigonometria,Geogebra,Nick Drake" data-listing-date-sort="1719097200000" data-listing-file-modified-sort="1725723490467" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-06-23-Trigonometria-06/index.html" class="no-external"></a></p><a href="./reflexoes/2024-06-23-Trigonometria-06/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-06-23-Trigonometria-06/trigonometria_06.jpg"  class="thumbnail-image card-img"/></p>
@@ -343,7 +407,7 @@ Carlos Gomes
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="2" data-categories="Geometria,Circunferência,Ângulos,Geogebra" data-listing-date-sort="1717974000000" data-listing-file-modified-sort="1725721896468" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
+<div class="quarto-post image-right" data-index="3" data-categories="Geometria,Circunferência,Ângulos,Geogebra" data-listing-date-sort="1717974000000" data-listing-file-modified-sort="1725721896468" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-06-10-Geometria-029/index.html" class="no-external"></a></p><a href="./reflexoes/2024-06-10-Geometria-029/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-06-10-Geometria-029/GEOMETRIA_029.jpg"  class="thumbnail-image card-img"/></p>
@@ -392,7 +456,7 @@ Carlos Gomes
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="3" data-categories="Hondt,Saint Laguë,python,Geogebra" data-listing-date-sort="1717023600000" data-listing-file-modified-sort="1725668281226" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="488">
+<div class="quarto-post image-right" data-index="4" data-categories="Hondt,Saint Laguë,python,Geogebra" data-listing-date-sort="1717023600000" data-listing-file-modified-sort="1726699959238" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="3" data-listing-word-count-sort="538">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-05-30-Hondt-VS-StLague/index.html" class="no-external"></a></p><a href="./reflexoes/2024-05-30-Hondt-VS-StLague/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-05-30-Hondt-VS-StLague/HondtVsStLague.png"  class="thumbnail-image card-img"/></p>
@@ -434,7 +498,7 @@ Carlos Gomes
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="4" data-categories="Geometria,Semelhança de triângulos,Lei dos cossenos,Domínios planos,Geogebra" data-listing-date-sort="1716937200000" data-listing-file-modified-sort="1725722757793" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="213">
+<div class="quarto-post image-right" data-index="5" data-categories="Geometria,Semelhança de triângulos,Lei dos cossenos,Domínios planos,Geogebra" data-listing-date-sort="1716937200000" data-listing-file-modified-sort="1725722757793" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="2" data-listing-word-count-sort="213">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-05-29-Geometria-027/index.html" class="no-external"></a></p><a href="./reflexoes/2024-05-29-Geometria-027/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-05-29-Geometria-027/GEOMETRIA_027.jpg"  class="thumbnail-image card-img"/></p>
@@ -479,7 +543,7 @@ Carlos Gomes
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="5" data-categories="Teorema de Pitágoras,Circunferência inscrita,Área,Geogebra" data-listing-date-sort="1713049200000" data-listing-file-modified-sort="1725722205744" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
+<div class="quarto-post image-right" data-index="6" data-categories="Teorema de Pitágoras,Circunferência inscrita,Área,Geogebra" data-listing-date-sort="1713049200000" data-listing-file-modified-sort="1725722205744" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-04-14-Geometria-025/index.html" class="no-external"></a></p><a href="./reflexoes/2024-04-14-Geometria-025/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-04-14-Geometria-025/GEOMETRIA_025.jpg"  class="thumbnail-image card-img"/></p>
@@ -528,7 +592,7 @@ Carlos Gomes
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="6" data-categories="Geometria,Geometria Analítica,Tangente,Circunferência,Geogebra" data-listing-date-sort="1713049200000" data-listing-file-modified-sort="1725705930249" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
+<div class="quarto-post image-right" data-index="7" data-categories="Geometria,Geometria Analítica,Tangente,Circunferência,Geogebra" data-listing-date-sort="1713049200000" data-listing-file-modified-sort="1725705930249" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-05-11-Geometria-026/index.html" class="no-external"></a></p><a href="./reflexoes/2024-05-11-Geometria-026/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-05-11-Geometria-026/GEOMETRIA_026.jpg"  class="thumbnail-image card-img"/></p>
@@ -580,7 +644,7 @@ Carlos Gomes
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="7" data-categories="Geometria,Isósceles,Geogebra" data-listing-date-sort="1711843200000" data-listing-file-modified-sort="1725667160535" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
+<div class="quarto-post image-right" data-index="8" data-categories="Geometria,Isósceles,Geogebra" data-listing-date-sort="1711843200000" data-listing-file-modified-sort="1725667160535" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="13">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-03-31-Geometria-024/index.html" class="no-external"></a></p><a href="./reflexoes/2024-03-31-Geometria-024/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-03-31-Geometria-024/GEOMETRIA_024.jpg"  class="thumbnail-image card-img"/></p>
@@ -626,7 +690,7 @@ Carlos Gomes
 </a>
 </div>
 </div>
-<div class="quarto-post image-right" data-index="8" data-categories="Geometria,Invariante,Geogebra" data-listing-date-sort="1711238400000" data-listing-file-modified-sort="1725705909381" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="15">
+<div class="quarto-post image-right" data-index="9" data-categories="Geometria,Invariante,Geogebra" data-listing-date-sort="1711238400000" data-listing-file-modified-sort="1725705909381" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="1" data-listing-word-count-sort="15">
 <div class="thumbnail">
 <p><a href="./reflexoes/2024-03-24-Geometria-023/index.html" class="no-external"></a></p><a href="./reflexoes/2024-03-24-Geometria-023/index.html" class="no-external">
 <p class="card-img-top"><img src="reflexoes/2024-03-24-Geometria-023/GEOMETRIA_023.jpg"  class="thumbnail-image card-img"/></p>
@@ -1246,4 +1310,5 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 
 
 
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
 </body></html>

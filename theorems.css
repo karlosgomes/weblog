@@ -1,0 +1,70 @@
+.teorema {
+    display: block;
+    margin: 12px 0;
+    font-style: italic;
+}
+.teorema:before {
+    content: "Teorema.";
+    font-weight: bold;
+    font-style: normal;
+}
+
+.lema {
+    display: block;
+    margin: 12px 0;
+    font-style: italic;
+}
+.lema:before {
+    content: "Lema.";
+    font-weight: bold;
+    font-style: normal;
+}
+
+.prova {
+    display: block;
+    margin: 12px 0;
+    font-style: normal;
+}
+.prova:before {
+    content: "Demonstração.";
+    font-style: italic;
+}
+.prova:after {
+    content: "\25FC";
+    float:right;
+}
+
+.definicao {
+    display: block;
+    margin: 12px 0;
+    font-style: italic;
+}
+.definicao:before {
+    content: "Definição.";
+    font-weight: bold;
+    font-style: normal;
+}
+
+.exemplo {
+    display: block;
+    margin: 12px 0;
+    font-style: normal;
+}
+.exemplo:before {
+    content: "Exemplo.";
+    font-weight: bold;
+    font-style: normal;
+}
+
+.exemplos {
+    display: block;
+    margin: 12px 0;
+    font-style: normal;
+}
+.exemplos:before {
+    content: "Exemplos.";
+    font-weight: bold;
+    font-style: normal;
+}
+
+/*  If you prefer an open Halmos/QED symbol versus the closed symbol, use \25FB in place of \25FC. */
