@@ -1,17 +1,9 @@
 [
   {
-    "listing": "/reflexoes.html",
+    "listing": "/software.html",
     "items": [
-      "/reflexoes/2024-09-20-Borda-01/index.html",
-      "/reflexoes/2024-07-21-Geometria-032/index.html",
-      "/reflexoes/2024-06-23-Trigonometria-06/index.html",
-      "/reflexoes/2024-06-10-Geometria-029/index.html",
-      "/reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
-      "/reflexoes/2024-05-29-Geometria-027/index.html",
-      "/reflexoes/2024-04-14-Geometria-025/index.html",
-      "/reflexoes/2024-05-11-Geometria-026/index.html",
-      "/reflexoes/2024-03-31-Geometria-024/index.html",
-      "/reflexoes/2024-03-24-Geometria-023/index.html"
+      "/software/2024-09-22-teoria-grafos/index.html",
+      "/software/2024-09-12-calculadora_epsilon/index.html"
     ]
   },
   {
@@ -22,10 +14,19 @@
     ]
   },
   {
-    "listing": "/software.html",
+    "listing": "/reflexoes.html",
     "items": [
-      "/software/2024-09-22-teoria-grafos/index.html",
-      "/software/2024-09-12-calculadora_epsilon/index.html"
+      "/reflexoes/2024-10-15-Fisher-Chess/index.html",
+      "/reflexoes/2024-09-20-Borda-01/index.html",
+      "/reflexoes/2024-07-21-Geometria-032/index.html",
+      "/reflexoes/2024-06-23-Trigonometria-06/index.html",
+      "/reflexoes/2024-06-10-Geometria-029/index.html",
+      "/reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
+      "/reflexoes/2024-05-29-Geometria-027/index.html",
+      "/reflexoes/2024-04-14-Geometria-025/index.html",
+      "/reflexoes/2024-05-11-Geometria-026/index.html",
+      "/reflexoes/2024-03-31-Geometria-024/index.html",
+      "/reflexoes/2024-03-24-Geometria-023/index.html"
     ]
   }
 ]

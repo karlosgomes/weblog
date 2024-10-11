@@ -28,256 +28,18 @@
     "text": "A contagem de Borda em Nauru\nA República de Nauru é provavelmente o Estado independente mais remoto do mundo, uma porção de coral erguido numa vasta e vazia extensão do Oceano Pacífico central. Situada a Sul do equador, é constituída por uma única massa de terra, a ilha de Nauru, um afloramento de baixa altitude com apenas \\(21\\,km^2\\) e uma população total de 9692 pessoas (censo de 2018) de origem predominantemente polinésia.\n\n\n\n\n\n\nFigura 3: República de Nauru\n\n\n\n\n\n\n\n\n\nCom uma história colonial invulgar, Nauru foi governada por três potências coloniais diferentes: Alemanha, Grã-Bretanha e Austrália. A 31 de janeiro de 1968, Nauru tornou-se um Estado independente, tornando-se assim um dos primeiros Estados insulares do Pacífico a conquistar a independência.\nO sistema eleitoral adotado em 1971, uma forma de contagem de Borda, conhecida como contagem de Dowdall Borda, utiliza uma forma única de voto preferencial. Este sistema substituiu o sistema de voto alternativo herdado da Austrália aquando da independência. Os eleitores devem indicar uma ordem de preferência por todos os candidatos no seu boletim de voto. Durante a contagem dos votos, é atribuído a cada preferência um valor correspondente à sua fração de voto. Veja o Guia de Votação de 2022.\nO sistema Dowdall Borda nauruano é ligeiramente mais maioritário do que um sistema Borda puro, uma vez que atribui menos peso às preferências secundárias e inferiores, pois parte do princípio de que os eleitores se preocupam mais com as suas preferências de ordem superior do que com as inferiores, embora estas tenham um impacto nos resultados.\n\n\n\n\n\nFigura 4: Comparativo das pontuações nas contagens de Borda e Dowdall Borda de Nauru.\nImagem retirada do Relatório de 2022, pág. 13.\n\n\nExemplo real em Nauru (círculo de Boe)\nVeja-se a ata dos resultados no círculo eleitoral de Boe nas eleições de 2022:\n\nPor defeito, na aplicação abaixo a pontuação é a definida pelo método Dowdall Borda usada em Nauru. Pode ajustar os pontos das preferências de cada candidato na barra lateral e ver como isso afeta a classificação final. A simulação com a contagem “clássica” de Borda \\(\\left(6,5,4,3,2,1\\right)\\) é particularmente interessante, pelas razões mencionadas na Figura 4 e toda a discussão anterior. Experimente também vectores eleitorais equivalentes ao de Borda clássico para verificar que a ordenação final se mantém.\nLaboratório…\n\n\n\n\n\n//md`##### Resultados da contagem de Borda`\nmd`\n| Candidatos                  | Pontuação Total |\n|----------------------------|----------------:|\n${results.map(d =&gt; `| ${d.name} | ${d.total.toFixed(3)} |`).join('\\n')}\n`\n\n\n\n\n\n\n\n\n\nmd`##### Pontos`\n\n\n\n\n\n\n\nviewof firstPlacePoints = Inputs.range([0, 6], {value: 1.000, label: \"1ª preferência\", step: 0.001})\nviewof secondPlacePoints = Inputs.range([0, 6], {value: 0.500, label: \"2ª preferência\", step: 0.001})\nviewof thirdPlacePoints = Inputs.range([0, 6], {value: 0.333, label: \"3ª preferência\", step: 0.001})\nviewof fourthPlacePoints = Inputs.range([0, 6], {value: 0.250, label: \"4ª preferência\", step: 0.001})\nviewof fifthPlacePoints = Inputs.range([0, 6], {value: 0.200, label: \"5ª preferência\", step: 0.001})\nviewof sixthPlacePoints = Inputs.range([0, 6], {value: 0.167, label: \"6ª preferência\", step: 0.001})\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\npoints = [firstPlacePoints, secondPlacePoints, thirdPlacePoints, fourthPlacePoints, fifthPlacePoints, sixthPlacePoints]\n\n// Dados dos candidatos com os votos por preferência (baseado na tabela fornecida)\ncandidates = [\n  {name: \"WAQA, Baron Divavesi\", votes: [103, 66, 114, 106, 260, 393]},\n  {name: \"NAMADUK, Samvic\", votes: [8, 154, 333, 243, 184, 120]},\n  {name: \"DETENAMO, Demsev\", votes: [10, 110, 296, 388, 172, 66]},\n  {name: \"APPI, Asterio\", votes: [396, 175, 92, 51, 107, 221]},\n  {name: \"HUNT, Martin Porkv\", votes: [318, 325, 85, 135, 128, 51]},\n  {name: \"EMIU, Wananganeen Zac\", votes: [207, 212, 122, 119, 191, 191]},\n]\n\n// Função para calcular a pontuação Borda\nfunction calculateBorda(points, candidates) {\n  return candidates.map(candidate =&gt; {\n    const total = candidate.votes.reduce((sum, count, i) =&gt; sum + count * points[i], 0);\n    return {name: candidate.name, total};\n  }).sort((a, b) =&gt; b.total - a.total); // Ordenar por pontuação\n}\n\n// Calculamos os resultados com base nos pontos ajustáveis\nresults = calculateBorda(points, candidates)\n\n// Mostrar os resultados como lista\nmd`##### Pontuação Total`\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nbar_plot = Plot.plot({\n  y: {\n    label: \"Pontos\",\n    grid: true\n  },\n  x: {\n    label: \"Candidatos\",\n    domain: results.map(d =&gt; d.name),\n    tickFormat: d =&gt; d.split(\",\")[0], // Mostrar só o primeiro nome para simplificação\n    tickSize: 0, // Remover a linha do tick\n    labelAnchor: \"center\",\n    tickStyle: {fontSize: 16, fontWeight: \"bold\"} // Aumentar tamanho da fonte dos nomes e em negrito -- mas parece não resultar!!!\n  },\n  marks: [\n    Plot.barY(results, {x: \"name\", y: \"total\", fill: \"steelblue\"}), // Barras verticais\n    Plot.text(results, {x: \"name\", y: \"total\", text: d =&gt; d.total.toFixed(3), dy: -10, fill: \"black\", fontWeight: \"bold\", fontSize: 16}), // Texto das pontuações a bold e maior\n    Plot.ruleY([0])  // Para a linha zero\n  ]\n})"
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Carlos Gomes",
-    "section": "",
-    "text": "O Papalagui é, regra geral, um ser vivo dominado por uma perpétua luta entre os seus sentidos e o seu espírito, um ser humano dividido em dois.\nTuiavii de Tiavéa, O Papalagui, Antígona, p. 113 (1989)."
-  },
-  {
-    "objectID": "index.html#formação",
-    "href": "index.html#formação",
-    "title": "Carlos Gomes",
-    "section": "Formação",
-    "text": "Formação\nUniversidade do Minho | Braga\nEscola Secundária Francisco de Holanda | Guimarães"
-  },
-  {
-    "objectID": "index.html#breve-biografia",
-    "href": "index.html#breve-biografia",
-    "title": "Carlos Gomes",
-    "section": "Breve biografia",
-    "text": "Breve biografia\nNasci em Guimarães e vivo em Amarante.\nProfessor de Matemática na Escola Secundária de Amarante desde 2000."
-  },
-  {
-    "objectID": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
-    "href": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
-    "title": "A Geometria da Regressão Linear",
-    "section": "",
-    "text": "Artigo publicado na Gazeta de Matemática da SPM e na Revista de Ciência Elementar da Casa das Ciências (Fundação Belmiro de Azevedo). Os estilos usados pelas equipas editoriais não me agradam particularmente. Assim, disponibilizo abaixo o pdf obtido do código \\(\\LaTeX{}\\) original."
-  },
-  {
-    "objectID": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#o-problema",
-    "href": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#o-problema",
-    "title": "Geometria 032",
-    "section": "O Problema",
-    "text": "O Problema"
-  },
-  {
-    "objectID": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#proposta-de-resolução",
-    "href": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#proposta-de-resolução",
-    "title": "Geometria 032",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-07-21-Geometria-032/index.html#proposta-de-resolução",
-    "href": "reflexoes/2024-07-21-Geometria-032/index.html#proposta-de-resolução",
-    "title": "Geometria 032",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#o-problema",
-    "href": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#o-problema",
-    "title": "Geometria 029",
-    "section": "O Problema",
-    "text": "O Problema"
-  },
-  {
-    "objectID": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#proposta-de-resolução",
-    "href": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#proposta-de-resolução",
-    "title": "Geometria 029",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-06-10-Geometria-029/index.html#proposta-de-resolução",
-    "href": "reflexoes/2024-06-10-Geometria-029/index.html#proposta-de-resolução",
-    "title": "Geometria 029",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#o-problema",
-    "href": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#o-problema",
-    "title": "Geometria 026",
-    "section": "O Problema",
-    "text": "O Problema"
-  },
-  {
-    "objectID": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#proposta-de-resolução",
-    "href": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#proposta-de-resolução",
-    "title": "Geometria 026",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-05-11-Geometria-026/index.html#proposta-de-resolução",
-    "href": "reflexoes/2024-05-11-Geometria-026/index.html#proposta-de-resolução",
-    "title": "Geometria 026",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-03-31-Geometria-024/index.html#proposta-de-resolução",
-    "href": "reflexoes/2024-03-31-Geometria-024/index.html#proposta-de-resolução",
-    "title": "Geometria 024",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "software/2024-09-22-teoria-grafos/index.html",
-    "href": "software/2024-09-22-teoria-grafos/index.html",
-    "title": "D3 Graph Theory",
-    "section": "",
-    "text": "Figura 1: Baseado na tecnologia D3.js, D3 Graph Theory é uma excelente ferramenta para iniciar o estudo da Teoria de Grafos.\n\n\n\nO D3 Graph Theory é um projeto destinado a todos os que querem aprender Teoria de Grafos, baseado na tecnologia D3.js. Fornece uma introdução rápida e interactiva ao tema. Os recursos visuais utilizados no projecto fazem dele uma ferramenta de aprendizagem eficaz. E sim, é um projecto de código aberto. Veja o código fonte no GitHub."
-  },
-  {
-    "objectID": "software/2024-09-22-teoria-grafos/index.html#epsilon",
-    "href": "software/2024-09-22-teoria-grafos/index.html#epsilon",
-    "title": "D3 Graph Theory",
-    "section": "",
-    "text": "Figura 1: Baseado na tecnologia D3.js, D3 Graph Theory é uma excelente ferramenta para iniciar o estudo da Teoria de Grafos.\n\n\n\nO D3 Graph Theory é um projeto destinado a todos os que querem aprender Teoria de Grafos, baseado na tecnologia D3.js. Fornece uma introdução rápida e interactiva ao tema. Os recursos visuais utilizados no projecto fazem dele uma ferramenta de aprendizagem eficaz. E sim, é um projecto de código aberto. Veja o código fonte no GitHub."
-  },
-  {
-    "objectID": "reflexoes.html",
-    "href": "reflexoes.html",
-    "title": "Reflexões/Problemas",
-    "section": "",
-    "text": "Contagens de Borda\n\n\n\n\n\n\nBorda\n\n\nVetor eleitoral\n\n\nDowdall Borda\n\n\nNauru\n\n\n\n\n\n\n\n\n\n2 de out. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 032\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nÂngulos\n\n\nLugar geométrico\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n21 de jul. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nTrigonometria 06\n\n\n\n\n\n\nTrigonometria\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n23 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 029\n\n\n\n\n\n\nGeometria\n\n\nCircunferência\n\n\nÂngulos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n10 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nHondt Vs. Saint Laguë\n\n\n\n\n\n\nHondt\n\n\nSaint Laguë\n\n\npython\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n30 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 027\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nLei dos cossenos\n\n\nDomínios planos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n29 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 025\n\n\n\n\n\n\nTeorema de Pitágoras\n\n\nCircunferência inscrita\n\n\nÁrea\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 026\n\n\n\n\n\n\nGeometria\n\n\nGeometria Analítica\n\n\nTangente\n\n\nCircunferência\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 024\n\n\n\n\n\n\nGeometria\n\n\nIsósceles\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n31 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 023\n\n\n\n\n\n\nGeometria\n\n\nInvariante\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n24 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\nNenhum item correspondente"
-  },
-  {
-    "objectID": "artigos.html",
-    "href": "artigos.html",
-    "title": "Artigos",
-    "section": "",
-    "text": "O Problema *16 Revisitado\n\n\n\n\n\n\n\n\n\n\n\n14 de jul. de 2024\n\n\n\n\n\n\n\n\n\n\n\n\nA Geometria da Regressão Linear\n\n\n\n\n\n\n\n\n\n\n\n14 de mar. de 2020\n\n\n\n\n\n\nNenhum item correspondente"
-  },
-  {
-    "objectID": "software.html",
-    "href": "software.html",
-    "title": "Software",
-    "section": "",
-    "text": "D3 Graph Theory\n\n\n\n\n\n\nGrafos\n\n\nD3js\n\n\n\n\n\n\n\n\n\n22 de set. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nEpsilon: Sistema Operativo de Calculadora Gráfica\n\n\n\n\n\n\nCalculadora gráfica\n\n\npython\n\n\n\n\n\n\n\n\n\n12 de set. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\nNenhum item correspondente"
-  },
-  {
-    "objectID": "reflexoes/2024-03-24-Geometria-023/index.html#proposta-de-resolução",
-    "href": "reflexoes/2024-03-24-Geometria-023/index.html#proposta-de-resolução",
-    "title": "Geometria 023",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#o-problema",
-    "href": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#o-problema",
-    "title": "Geometria 023",
-    "section": "O Problema",
-    "text": "O Problema"
-  },
-  {
-    "objectID": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#proposta-de-resolução",
-    "href": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#proposta-de-resolução",
-    "title": "Geometria 023",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-04-14-Geometria-025/index.html#proposta-de-resolução",
-    "href": "reflexoes/2024-04-14-Geometria-025/index.html#proposta-de-resolução",
-    "title": "Geometria 025",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#o-problema",
-    "href": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#o-problema",
-    "title": "Geometria 025",
-    "section": "O Problema",
-    "text": "O Problema"
-  },
-  {
-    "objectID": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#proposta-de-resolução",
-    "href": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#proposta-de-resolução",
-    "title": "Geometria 025",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-1",
-    "href": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-1",
-    "title": "Geometria 027",
-    "section": "Proposta de resolução 1",
-    "text": "Proposta de resolução 1\n\n\n\n\n\nSejam \\(a\\) o lado do quadrado \\(DEFG\\) e \\(b\\) o lado do quadrado \\(ABCD\\). As diferentes posições do quadrado menor podem ser vistas como o resultado de rotações de amplitude \\(\\theta\\) em torno do ponto \\(D\\). Acima temos duas rotações distintas que resultam em diferentes comprimentos para \\(\\overline{AG}\\) e \\(\\overline{BF}\\). No entanto, a razão entre estes é sempre constante para qualquer rotação \\(\\theta\\).\nVejamos:\n\nem \\(\\Delta BFD\\), \\(\\overline{BD}=\\sqrt{2}\\;b\\) e \\(\\overline{FD}=\\sqrt{2}\\;a\\);\nem \\(\\Delta AGD\\), \\(\\overline{AD}\\;b\\) e \\(\\overline{GD}\\;a\\);\n\\(\\measuredangle{BDF}=\\measuredangle{ADG}=\\theta = \\measuredangle{CDE}\\).\n\nAssim, os triângulos \\(BFD\\) e \\(AGD\\) são semelhantes de razão \\(\\sqrt{2}\\) (caso LAL) e \\(\\overline{BF}=\\sqrt{2}\\cdot\\overline{AG}=6\\)."
-  },
-  {
-    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-2",
-    "href": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-2",
-    "title": "Geometria 027",
-    "section": "Proposta de Resolução 2",
-    "text": "Proposta de Resolução 2\n\n\n\n\n\nSejam \\(a\\) o lado do quadrado \\(DEFG\\) e \\(b\\) o lado do quadrado \\(ABCD\\). As diferentes posições do quadrado menor podem ser vistas como o resultado de rotações de amplitude \\(\\theta\\) em torno do ponto \\(D\\).\nA rotação do quadrado \\(DEFG\\) em torno do ponto \\(D\\) permite concluir que os ângulos \\(BDF\\) e \\(ADG\\) são sempre iguais (e iguais ao ângulo \\(CDE\\)). Pela Lei dos cossenos no \\(\\Delta BDF\\),\n\\[{{\\overline{BF}}^2 = {\\left(\\sqrt{2}b\\right)}² + {\\left(\\sqrt{2}a\\right)}^2 - 2(\\sqrt{2}b)(\\sqrt{2}a)\\cos(\\theta)=2\\underbrace{\\left(b² + a² -2ab\\cos(\\theta)\\right)}_{\\text{Lei dos cossenos em {$\\scriptsize\\Delta ADG$}}}=2\\,\\overline{AG}^2.}\\]\nAssim, \\(\\overline{BF}=\\sqrt{2}\\cdot\\overline{AG}=6\\)."
-  },
-  {
-    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#mais-para-investigar",
-    "href": "reflexoes/2024-05-29-Geometria-027/index.html#mais-para-investigar",
-    "title": "Geometria 027",
-    "section": "Mais para investigar…",
-    "text": "Mais para investigar…"
-  },
-  {
-    "objectID": "reflexoes/2024-06-23-Trigonometria-06/index.html#proposta-de-resolução",
-    "href": "reflexoes/2024-06-23-Trigonometria-06/index.html#proposta-de-resolução",
-    "title": "Trigonometria 06",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#o-problema",
-    "href": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#o-problema",
-    "title": "Trigonometria 06",
-    "section": "O Problema",
-    "text": "O Problema"
-  },
-  {
-    "objectID": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#proposta-de-resolução",
-    "href": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#proposta-de-resolução",
-    "title": "Trigonometria 06",
-    "section": "Proposta de resolução",
-    "text": "Proposta de resolução"
-  },
-  {
-    "objectID": "software/2024-09-12-calculadora_epsilon/index.html",
-    "href": "software/2024-09-12-calculadora_epsilon/index.html",
-    "title": "Epsilon: Sistema Operativo de Calculadora Gráfica",
-    "section": "",
-    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui oito aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda aceder ao código fonte e participar no seu desenvolvimento em github.com/numworks/epsilon."
-  },
-  {
-    "objectID": "software/2024-09-12-calculadora_epsilon/index.html#epsilon",
-    "href": "software/2024-09-12-calculadora_epsilon/index.html#epsilon",
-    "title": "Epsilon: Sistema Operativo de Calculadora Gráfica",
-    "section": "",
-    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui oito aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda aceder ao código fonte e participar no seu desenvolvimento em github.com/numworks/epsilon."
-  },
-  {
-    "objectID": "artigos/O_Problema_16_Revisitado-2024/index.html",
-    "href": "artigos/O_Problema_16_Revisitado-2024/index.html",
-    "title": "O Problema *16 Revisitado",
-    "section": "",
-    "text": "Artigo publicado na Gazeta de Matemática da SPM e na Revista de Ciência Elementar da Casa das Ciências (Fundação Belmiro de Azevedo). Os estilos usados pelas equipas editoriais não me agradam particularmente. Assim, disponibilizo abaixo o pdf obtido do código \\(\\LaTeX{}\\) original."
-  },
-  {
     "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
     "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html",
     "title": "Hondt Vs. Saint Laguë",
     "section": "",
-    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
+    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
   },
   {
     "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#eleições-regionais---madeira-2024",
     "href": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#eleições-regionais---madeira-2024",
     "title": "Hondt Vs. Saint Laguë",
     "section": "",
-    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
+    "text": "Figura 1: Resultados Eleições Regionais - Madeira 26 maio 2024\n\n\n\nVeja na calculadora abaixo como teria sido a distribuição dos mandatos nas eleições regionais da Madeira (2024) caso a lei eleitoral contemplasse o método de St. Laguë. Os dados já se encontram inseridos."
   },
   {
     "objectID": "reflexoes/2024-05-30-Hondt-VS-StLague/index.html#calculadora",
@@ -306,5 +68,320 @@
     "title": "Hondt Vs. Saint Laguë",
     "section": "PyGgb",
     "text": "PyGgb\nO PyGgb é um ambiente online no qual pode programar em Python e ver os seus resultados na tela do GeoGebra. O PyGgb está atualmente em versão beta. Pode reportar bugs, fazer pedidos de funcionalidades e partilhar programas que tenha feito em /r/pyggb.\nVeja um exemplo de aplicação com os métodos referidos acima. Faça Zoom na tela de saída do PyGgb para poder visualizar o gráfico dos resultados. Pode copiar e colar as listas e o número de votos, separados por espaços, para as caixas de entrada."
+  },
+  {
+    "objectID": "artigos/O_Problema_16_Revisitado-2024/index.html",
+    "href": "artigos/O_Problema_16_Revisitado-2024/index.html",
+    "title": "O Problema *16 Revisitado",
+    "section": "",
+    "text": "Artigo publicado na Gazeta de Matemática da SPM e na Revista de Ciência Elementar da Casa das Ciências (Fundação Belmiro de Azevedo). Os estilos usados pelas equipas editoriais não me agradam particularmente. Assim, disponibilizo abaixo o pdf obtido do código \\(\\LaTeX{}\\) original."
+  },
+  {
+    "objectID": "software/2024-09-12-calculadora_epsilon/index.html",
+    "href": "software/2024-09-12-calculadora_epsilon/index.html",
+    "title": "Epsilon: Sistema Operativo de Calculadora Gráfica",
+    "section": "",
+    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui oito aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda aceder ao código fonte e participar no seu desenvolvimento em github.com/numworks/epsilon."
+  },
+  {
+    "objectID": "software/2024-09-12-calculadora_epsilon/index.html#epsilon",
+    "href": "software/2024-09-12-calculadora_epsilon/index.html#epsilon",
+    "title": "Epsilon: Sistema Operativo de Calculadora Gráfica",
+    "section": "",
+    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui oito aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda aceder ao código fonte e participar no seu desenvolvimento em github.com/numworks/epsilon."
+  },
+  {
+    "objectID": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#o-problema",
+    "href": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#o-problema",
+    "title": "Trigonometria 06",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#proposta-de-resolução",
+    "title": "Trigonometria 06",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-06-23-Trigonometria-06/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-06-23-Trigonometria-06/index.html#proposta-de-resolução",
+    "title": "Trigonometria 06",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-1",
+    "href": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-1",
+    "title": "Geometria 027",
+    "section": "Proposta de resolução 1",
+    "text": "Proposta de resolução 1\n\n\n\n\n\nSejam \\(a\\) o lado do quadrado \\(DEFG\\) e \\(b\\) o lado do quadrado \\(ABCD\\). As diferentes posições do quadrado menor podem ser vistas como o resultado de rotações de amplitude \\(\\theta\\) em torno do ponto \\(D\\). Acima temos duas rotações distintas que resultam em diferentes comprimentos para \\(\\overline{AG}\\) e \\(\\overline{BF}\\). No entanto, a razão entre estes é sempre constante para qualquer rotação \\(\\theta\\).\nVejamos:\n\nem \\(\\Delta BFD\\), \\(\\overline{BD}=\\sqrt{2}\\;b\\) e \\(\\overline{FD}=\\sqrt{2}\\;a\\);\nem \\(\\Delta AGD\\), \\(\\overline{AD}\\;b\\) e \\(\\overline{GD}\\;a\\);\n\\(\\measuredangle{BDF}=\\measuredangle{ADG}=\\theta = \\measuredangle{CDE}\\).\n\nAssim, os triângulos \\(BFD\\) e \\(AGD\\) são semelhantes de razão \\(\\sqrt{2}\\) (caso LAL) e \\(\\overline{BF}=\\sqrt{2}\\cdot\\overline{AG}=6\\)."
+  },
+  {
+    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-2",
+    "href": "reflexoes/2024-05-29-Geometria-027/index.html#proposta-de-resolução-2",
+    "title": "Geometria 027",
+    "section": "Proposta de Resolução 2",
+    "text": "Proposta de Resolução 2\n\n\n\n\n\nSejam \\(a\\) o lado do quadrado \\(DEFG\\) e \\(b\\) o lado do quadrado \\(ABCD\\). As diferentes posições do quadrado menor podem ser vistas como o resultado de rotações de amplitude \\(\\theta\\) em torno do ponto \\(D\\).\nA rotação do quadrado \\(DEFG\\) em torno do ponto \\(D\\) permite concluir que os ângulos \\(BDF\\) e \\(ADG\\) são sempre iguais (e iguais ao ângulo \\(CDE\\)). Pela Lei dos cossenos no \\(\\Delta BDF\\),\n\\[{{\\overline{BF}}^2 = {\\left(\\sqrt{2}b\\right)}² + {\\left(\\sqrt{2}a\\right)}^2 - 2(\\sqrt{2}b)(\\sqrt{2}a)\\cos(\\theta)=2\\underbrace{\\left(b² + a² -2ab\\cos(\\theta)\\right)}_{\\text{Lei dos cossenos em {$\\scriptsize\\Delta ADG$}}}=2\\,\\overline{AG}^2.}\\]\nAssim, \\(\\overline{BF}=\\sqrt{2}\\cdot\\overline{AG}=6\\)."
+  },
+  {
+    "objectID": "reflexoes/2024-05-29-Geometria-027/index.html#mais-para-investigar",
+    "href": "reflexoes/2024-05-29-Geometria-027/index.html#mais-para-investigar",
+    "title": "Geometria 027",
+    "section": "Mais para investigar…",
+    "text": "Mais para investigar…"
+  },
+  {
+    "objectID": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#o-problema",
+    "href": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#o-problema",
+    "title": "Geometria 025",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-04-14-Geometria-025/Geometria-025-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 025",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-04-14-Geometria-025/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-04-14-Geometria-025/index.html#proposta-de-resolução",
+    "title": "Geometria 025",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#o-problema",
+    "href": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#o-problema",
+    "title": "Geometria 023",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-03-24-Geometria-023/Geometria-023-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 023",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-03-24-Geometria-023/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-03-24-Geometria-023/index.html#proposta-de-resolução",
+    "title": "Geometria 023",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "software.html",
+    "href": "software.html",
+    "title": "Software",
+    "section": "",
+    "text": "D3 Graph Theory\n\n\n\n\n\n\nGrafos\n\n\nD3js\n\n\n\n\n\n\n\n\n\n22 de set. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nEpsilon: Sistema Operativo de Calculadora Gráfica\n\n\n\n\n\n\nCalculadora gráfica\n\n\npython\n\n\n\n\n\n\n\n\n\n12 de set. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\nNenhum item correspondente"
+  },
+  {
+    "objectID": "artigos.html",
+    "href": "artigos.html",
+    "title": "Artigos",
+    "section": "",
+    "text": "O Problema *16 Revisitado\n\n\n\n\n\n\n\n\n\n\n\n14 de jul. de 2024\n\n\n\n\n\n\n\n\n\n\n\n\nA Geometria da Regressão Linear\n\n\n\n\n\n\n\n\n\n\n\n14 de mar. de 2020\n\n\n\n\n\n\nNenhum item correspondente"
+  },
+  {
+    "objectID": "reflexoes.html",
+    "href": "reflexoes.html",
+    "title": "Reflexões/Problemas",
+    "section": "",
+    "text": "O Xadrez Aleatório de Fischer\n\n\n\n\n\n\nXadrez\n\n\nCombinatória\n\n\npython\n\n\nChess960\n\n\nFischerandom\n\n\n\n\n\n\n\n\n\n15 de out. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nContagens de Borda\n\n\n\n\n\n\nBorda\n\n\nVetor eleitoral\n\n\nDowdall Borda\n\n\nNauru\n\n\n\n\n\n\n\n\n\n2 de out. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 032\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nÂngulos\n\n\nLugar geométrico\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n21 de jul. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nTrigonometria 06\n\n\n\n\n\n\nTrigonometria\n\n\nGeogebra\n\n\nNick Drake\n\n\n\n\n\n\n\n\n\n23 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 029\n\n\n\n\n\n\nGeometria\n\n\nCircunferência\n\n\nÂngulos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n10 de jun. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nHondt Vs. Saint Laguë\n\n\n\n\n\n\nHondt\n\n\nSaint Laguë\n\n\npython\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n30 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 027\n\n\n\n\n\n\nGeometria\n\n\nSemelhança de triângulos\n\n\nLei dos cossenos\n\n\nDomínios planos\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n29 de mai. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 025\n\n\n\n\n\n\nTeorema de Pitágoras\n\n\nCircunferência inscrita\n\n\nÁrea\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 026\n\n\n\n\n\n\nGeometria\n\n\nGeometria Analítica\n\n\nTangente\n\n\nCircunferência\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n14 de abr. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 024\n\n\n\n\n\n\nGeometria\n\n\nIsósceles\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n31 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\n\n\n\n\n\n\nGeometria 023\n\n\n\n\n\n\nGeometria\n\n\nInvariante\n\n\nGeogebra\n\n\n\n\n\n\n\n\n\n24 de mar. de 2024\n\n\nCarlos Gomes\n\n\n\n\n\n\nNenhum item correspondente"
+  },
+  {
+    "objectID": "software/2024-09-22-teoria-grafos/index.html",
+    "href": "software/2024-09-22-teoria-grafos/index.html",
+    "title": "D3 Graph Theory",
+    "section": "",
+    "text": "Figura 1: Baseado na tecnologia D3.js, D3 Graph Theory é uma excelente ferramenta para iniciar o estudo da Teoria de Grafos.\n\n\n\nO D3 Graph Theory é um projeto destinado a todos os que querem aprender Teoria de Grafos, baseado na tecnologia D3.js. Fornece uma introdução rápida e interactiva ao tema. Os recursos visuais utilizados no projecto fazem dele uma ferramenta de aprendizagem eficaz. E sim, é um projecto de código aberto. Veja o código fonte no GitHub."
+  },
+  {
+    "objectID": "software/2024-09-22-teoria-grafos/index.html#epsilon",
+    "href": "software/2024-09-22-teoria-grafos/index.html#epsilon",
+    "title": "D3 Graph Theory",
+    "section": "",
+    "text": "Figura 1: Baseado na tecnologia D3.js, D3 Graph Theory é uma excelente ferramenta para iniciar o estudo da Teoria de Grafos.\n\n\n\nO D3 Graph Theory é um projeto destinado a todos os que querem aprender Teoria de Grafos, baseado na tecnologia D3.js. Fornece uma introdução rápida e interactiva ao tema. Os recursos visuais utilizados no projecto fazem dele uma ferramenta de aprendizagem eficaz. E sim, é um projecto de código aberto. Veja o código fonte no GitHub."
+  },
+  {
+    "objectID": "reflexoes/2024-03-31-Geometria-024/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-03-31-Geometria-024/index.html#proposta-de-resolução",
+    "title": "Geometria 024",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-05-11-Geometria-026/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-05-11-Geometria-026/index.html#proposta-de-resolução",
+    "title": "Geometria 026",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#o-problema",
+    "href": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#o-problema",
+    "title": "Geometria 026",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-05-11-Geometria-026/Geometria-026-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 026",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-06-10-Geometria-029/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-06-10-Geometria-029/index.html#proposta-de-resolução",
+    "title": "Geometria 029",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#o-problema",
+    "href": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#o-problema",
+    "title": "Geometria 029",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-06-10-Geometria-029/Geometria-029-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 029",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-07-21-Geometria-032/index.html#proposta-de-resolução",
+    "href": "reflexoes/2024-07-21-Geometria-032/index.html#proposta-de-resolução",
+    "title": "Geometria 032",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#o-problema",
+    "href": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#o-problema",
+    "title": "Geometria 032",
+    "section": "O Problema",
+    "text": "O Problema"
+  },
+  {
+    "objectID": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#proposta-de-resolução",
+    "href": "reflexoes/2024-07-21-Geometria-032/Geometria-032-revealjs.html#proposta-de-resolução",
+    "title": "Geometria 032",
+    "section": "Proposta de resolução",
+    "text": "Proposta de resolução"
+  },
+  {
+    "objectID": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
+    "href": "artigos/A_Geometria_da_Regressao_Linear-2020/index.html",
+    "title": "A Geometria da Regressão Linear",
+    "section": "",
+    "text": "Artigo publicado na Gazeta de Matemática da SPM e na Revista de Ciência Elementar da Casa das Ciências (Fundação Belmiro de Azevedo). Os estilos usados pelas equipas editoriais não me agradam particularmente. Assim, disponibilizo abaixo o pdf obtido do código \\(\\LaTeX{}\\) original."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Carlos Gomes",
+    "section": "",
+    "text": "O Papalagui é, regra geral, um ser vivo dominado por uma perpétua luta entre os seus sentidos e o seu espírito, um ser humano dividido em dois.\nTuiavii de Tiavéa, O Papalagui, Antígona, p. 113 (1989)."
+  },
+  {
+    "objectID": "index.html#formação",
+    "href": "index.html#formação",
+    "title": "Carlos Gomes",
+    "section": "Formação",
+    "text": "Formação\nUniversidade do Minho | Braga\nEscola Secundária Francisco de Holanda | Guimarães"
+  },
+  {
+    "objectID": "index.html#breve-biografia",
+    "href": "index.html#breve-biografia",
+    "title": "Carlos Gomes",
+    "section": "Breve biografia",
+    "text": "Breve biografia\nNasci em Guimarães e vivo em Amarante.\nProfessor de Matemática na Escola Secundária de Amarante desde 2000."
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "",
+    "text": "Figura 1: A brief history of chess – Alex Gendler (TED-Ed)"
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#uma-breve-história-do-xadrez",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#uma-breve-história-do-xadrez",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "",
+    "text": "Figura 1: A brief history of chess – Alex Gendler (TED-Ed)"
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#bobby-fischer-em-modo-aleatório",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#bobby-fischer-em-modo-aleatório",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Bobby Fischer em modo aleatório",
+    "text": "Bobby Fischer em modo aleatório\n\\(\\text{\\Large B}\\)obby Fischer propôs, em 1992, uma variante do xadrez que passou a ser conhecida, entre outras, por xadrez Fischerandom ou Chess960. Para evitar o excesso de teoria nas aberturas, eliminar a influência do trabalho em equipa e dos jogadores “livrescos”, reduzir o número de empates e garantir que a verdadeira habilidade seja o fator decisivo no tabuleiro, já há muito tempo que se pensava em reformar as regras do xadrez clássico. Desde o final do século XVIII, surgiram várias ideias, e houve até algumas partidas experimentais em 1842, 1846, 1851, 1868 e 1869.\n\n\n\n\n\n\n\n\nFigura 2: Bobby Fischer\n\n\n\n\n\n\n\n\n\n\nFigura 3: Uma das variantes de Capablanca\n\n\n\n\nNos seus dias de glória, Capablanca, também pensou em formas de “evitar o xadrez da morte por empates”. De maneira relativamente simples, sugeriu uma variação com xadrez randomizado, onde bispos e cavalos trocavam de posição, forçando os jogadores a enfrentar novos desafios logo na abertura. Outras ideias incluíam aumentar o tabuleiro para cem casas ou até introduzir novas peças, como a combinação de torre e cavalo, ou bispo e cavalo. No entanto, a grande falha dessas invenções era que elas acabavam por perder a forte conexão com o jogo clássico, que já era excelente na sua forma tradicional.\n\nCapablanca-Maroczy, 1929\n\nTabuleiro duploPosição após jogada 58.Nxg1\n\n\n\n\n\n\n\n\n\n\n\nPrimeiras tentativas\nA concentração de Fischer neste problema foi muito profunda. Durante a sua estadia em Saint Stefan, em 1992, ele recomendou baralhar todas as peças na última fila antes do início de cada partida. Fischer ficou satisfeito ao descobrir que o número de posições iniciais era muito grande. No entanto, percebeu rapidamente que acabar com dois bispos de cores distintas causava uma impressão desagradável, criando oportunidades limitadas e desequilibradas no tabuleiro. Também ficou claro que limitar o direito ao roque significaria um retrocesso para o xadrez e, se a mistura de peças na última linha tornasse o roque impossível para ambos os lados, isso causaria danos à estratégia de jogo. O resultado das constantes meditações de Fischer sobre como revitalizar o xadrez, ameaçado pela exaustão dos seus recursos criativos, foi a formulação, em setembro de 1993, das regras do Xadrez Fischerandom.\nAs regras do xadrez Fischerandom cumprem simultaneamente dois objetivos: preservam a natureza dinâmica do jogo, mantendo os bispos em cores opostas para cada jogador e o direito de roque para ambos os lados. Além disso, introduzem um elemento surpresa: com 960 possíveis posições iniciais o Fischerandom elimina (ou minimiza?) o “trabalho de livro” e a ajuda de uma equipa, incluindo computadores, transformando assim o entendimento do jogo num fator decisivo e competitivo1.\n1 Shall We Play Fischerandom Chess? – Svetozar Gligorić, 2002, pág. 40.\n\n\n\n\n\n\n\nContagens\n\n\n\n\n\n\nPorquê 960?\n\n\n\n\n\n\nRegrasContagem (a)Contagem (b)Contagem (c)Contagem (d)\n\n\nNo Chess960, a configuração das peças Brancas na linha 1 do tabuleiro são sorteadas aleatoriamente minutos antes do início da partida. Na linha 8, as peças Pretas ficam distribuídas de modo simétrico às Brancas (como acontece com o xadrez clássico). Como é óbvio, uma possível configuração das peças no Chess960 é a que se utiliza no xadrez clássico! Esta distribuição aleatória das peças é a única alteração em relação ao xadrez clássico! Apesar das diferentes posições de partida, as regras normais do roque continuam a aplicar-se e as suas posições, após o roque, serão como no xadrez clássico. Em suma, cada configuração resultante do sorteio só é válida se obedecer às restrições:\n\nOs bispos (B ♗) devem estar em casas de cores diferentes.\nO rei (K ♔) deve estar entre as duas torres (R ♖).\n\nAssim que a partida começa, o Chess960 é simplesmente xadrez.\n\n\n\nColocar os bispos (B ♗ ♗)\n\nUm bispo tem de estar numa casa branca e o outro numa casa preta.\nHá 4 opções para o bispo numa casa branca e 4 opções para o bispo numa casa preta, o que dá um total de \\(4\\times 4 = 16\\) maneiras de posicionar os bispos.\n\n\n\n\n\n\n\n\nColocar o rei (K ♕) e as torres (R ♖ ♖)\n\nO rei tem de estar entre as duas torres.\nEscolhemos 3 das 6 casas restantes (as casas que sobraram após posicionar os bispos) para o rei e as duas torres. Existem \\(\\dbinom{6}{3} = 20\\) formas de escolher essas 3 casas, mas como o rei tem de estar entre as duas torres, a ordem dessas 3 peças já fica determinada. Então, há exatamente 20 maneiras de posicionar o rei e as duas torres.\n\n\n\n\n\n\n\n\nColocar os cavalos (N ♘ ♘) e a raínha (Q ♕)\n\nEstas 3 peças podem ser colocadas de qualquer maneira nas 3 casas livres, ou seja, há \\(3\\) maneiras distintas de posicionar os cavalos e a raínha \\(\\left(\\dfrac{3!}{2!}\\right)\\).\n\n\n\n\n\n\n\\(\\text{\\bf{\\large Total de posições}} = 16\\times 20\\times 3 = 960.\\)\n\n\n\n\n\n\n\n\n\nColocar os bispos (B ♗ ♗)\n\nUm bispo tem de estar numa casa branca e o outro numa casa preta.\nHá 4 opções para o bispo numa casa branca e 4 opções para o bispo numa casa preta, o que dá um total de \\(4\\times 4 = 16\\) maneiras de posicionar os bispos.\n\n\n\n\n\n\n\n\nColocar os cavalos (N ♘ ♘) e a raínha (Q ♕)\n\nSeleccionamos 3 dessas 6 casas de \\(\\dbinom{6}{3}\\) maneiras diferentes e posicionamos as 3 peças nas 3 casas selecionada de \\(3\\) maneiras distintas. Assim, temos \\(\\dbinom{6}{3}\\times 3 = 60\\) maneiras de colocar os cavalos e a Dama.\n\n\n\n\n\n\n\n\nColocar o rei (K ♕) e as torres (R ♖ ♖)\n\nRestam 3 casas livres para as torres e o rei, e este tem de ficar entre aquelas. Logo, as suas posições já estão determinadas e existe apenas 1 maneira de o fazer!\n\n\n\n\n\n\n\\(\\text{\\bf{\\large Total de posições}} = 16\\times 60\\times 1 = 960.\\)\n\n\n\n\n\n\n\n\n\nHá sempre outras formas de contar… 😬\n\nHá 4 opções para o bispo numa casa branca e 4 opções para o bispo numa casa preta;\nRestam 6 casas para os dois cavalos (N) e a raínha (Q) (esquecendo por ora as restantes). A situação é a mesma de contar o número de anagramas da “palavra” N N Q X X X (X indica que a casa está desocupada). Assim, temos \\(\\dfrac{6!}{3!\\times 2!\\times 1!} = 60\\) maneiras de posicionar os cavalos e a raínha.\nRestam 3 casas para o rei (K) e as torres (R). Como o rei tem de ficar entre as torres, a sua posição já está determinada e há apenas 1 maneira de o fazer.\n\n\\(\\text{\\bf{\\large Total de posições}} = 16\\times 60\\times 1 = 960.\\)\n\n\n\n\nAlguma Força Bruta…\n\n\n\n\n\n\nAviso\n\n\n\nO computador pode ficar, com facilidade, sem capacidade de resposta por esgotamento de recursos!\n\n\n\n\nMostrar código (talvez não seja o melhor… 😬 😬 😬 )\n\"\"\"\nCreated on Fri Jan 20 19:03:10 2024\n@author: carlos gomes\n\"\"\"\nfrom matplotlib import pyplot as plt\nfrom random import *\nfrom matplotlib.backends.backend_pdf import PdfPages\nfrom fpdf import FPDF\n\ncasos = []\niteracoes = 0\niteracoes_list = []\nN_casos = []\n#-------------------------------------\ndef par(x):\n    if x%2==0:\n        return 1\n    else:\n        return 0\n#-----------------------------------------\nwhile True:\n    linha_1 = [i for i in range(0,8)]\n    casos_unica = []\n    \n    ## decidir posicao dos Bispos (B)\n    opcoes_Bp = [i for i in linha_1 if par(i)==1]\n    opcoes_Bb = [i for i in linha_1 if par(i)==0]\n\n    Bispo_p = choice(opcoes_Bp)\n    Bispo_b = choice(opcoes_Bb)\n\n    linha_1[Bispo_p] = \"B\"\n    linha_1[Bispo_b] = \"B\"\n    #-------------------------------\n\n    ## decidir posicao da Dama (Q)\n    opcoes_dama = [i for i in linha_1 if i != \"B\"]\n    dama = choice(opcoes_dama)\n    linha_1[dama] = \"Q\"\n    #---------------------------------\n\n    ## decidir posicao dos cavalos (N)\n    opcoes_cavalos = [i for i in linha_1 if i!=\"B\" and i!=\"Q\"]\n    #print(opcoes_cavalos)\n\n    opcoes_cavalo_1 = [i for i in linha_1 if i!=\"B\" and i!=\"Q\"]\n    cavalo_1 = choice(opcoes_cavalo_1)\n    linha_1[cavalo_1] = \"N\"\n    opcoes_cavalo_2 = [i for i in linha_1 if i!=\"B\" and i!=\"Q\" and i!=\"N\"]\n    cavalo_2 = choice(opcoes_cavalo_2)\n    linha_1[cavalo_2] = \"N\"\n    #------------------------------------\n\n    #decidir posicao do Rei (K)\n    opcao_rei = [i for i in linha_1 if i!=\"B\" and i!=\"Q\" and i!=\"N\"]\n    linha_1[opcao_rei[1]] = \"K\"\n    #-----------------------\n\n    ## decidir posicao das Torres (R)\n    opcoes_torres = [i for i in linha_1 if i!=\"B\" and i!=\"Q\" and i!=\"N\" and i!=\"K\"]\n    linha_1[opcoes_torres[0]] = \"R\"\n    linha_1[opcoes_torres[1]] = \"R\"\n    #----------------------\n    casos.append(\"\".join(map(str, linha_1)))\n    iteracoes += 1\n    iteracoes_list.append(iteracoes)\n\n    ##Devolve uma lista unica de casos-------------------\n    for x in casos:\n        if x not in casos_unica:\n            casos_unica.append(x)\n    #------------------------------------------------------\n    N_casos.append(len(casos_unica))\n    print(len(casos_unica))\n    if len(casos_unica) == 960: # tinha de terminar de alguma maneira...\n        break\n\nprint(casos_unica)\nprint(len(casos_unica))\n\nplt.plot(iteracoes_list,N_casos)\nplt.xlabel(\"Iterações (n)\")\nplt.ylabel(\"Novas configurações (acumulado)\")\nplt.show()\n\n# texto para pdf ------------------------------\n\nfrom fpdf import FPDF\npdf = FPDF()  \n# adicionar página\npdf.add_page()\n# estilo\npdf.set_font(\"Arial\", size = 15)\n# inserir texto no pdf\nfor x in casos_unica:\n    pdf.cell(200, 10, txt = x, ln = 1, align = 'C')\n# guardar pdf\npdf.output(\"chess960-configuracoes.pdf\")  \n\n\n\nResultado\nchess960-configuracoes.pdf (se virem alguma configuração repetida, por favor, avisem-me! 😬)\n\n\n\n\n\nGráfico e pdf obtidos na versão Python 3.9.13 com as bibliotecas fpdf e matplotlib.\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigura 4: Duas configurações corretas de chess960 obtidas com o pacote xskak para \\(\\LaTeX{}\\)."
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#análise-estatística-a-traduzir-do-livro-de-gligorić",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#análise-estatística-a-traduzir-do-livro-de-gligorić",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Análise estatística a traduzir do livro de Gligorić…",
+    "text": "Análise estatística a traduzir do livro de Gligorić…\nQuantas vezes um competidor de Xadrez Fischerandom teria a oportunidade de jogar uma partida de xadrez clássico, tendo em conta que a posição inicial poderia teoricamente ser selecionada pelo misturador de peças? Sabemos que Lasker ou Capablanca (e até o campeão mundial vivo, Fischer) jogaram menos de mil partidas de torneio ao longo das suas carreiras no xadrez, o que significa que, dependendo da frequência de participação em competições profissionais, a probabilidade é que os competidores de Xadrez Fischerandom joguem uma partida de xadrez clássico uma, duas, talvez três ou quatro vezes durante as suas vidas — ou nunca!\nUm entusiasta inteligente do xadrez tentou corrigir estes cálculos ao afirmar que as 960 posições iniciais possíveis representam, na verdade, 480 posições iniciais, se levarmos em conta que a simetria horizontal das alas invertidas significa praticamente a mesma coisa. No entanto, tal conclusão, no Xadrez Fischerandom, é completamente errada. Suponhamos que o misturador de peças acaba por escolher o alinhamento do xadrez clássico, mas com uma ligeira diferença: reis e rainhas colocados em casas trocadas, ou seja, a rainha branca em e1 e o rei em d1, e a rainha preta em e8 e o rei em d8. Isso não seria a abertura Ruy Lopez, se o primeiro lance…\n\nDefesa em causa própria…\nNo icónico vídeo que se segue, Bobby Fischer explica por que razão a sua variante lhe parece mais viável do que, por exemplo, a variante de Capablanca, que introduz peças adicionais num tabuleiro de dimensões maiores.\n\n\n\n\n\n\nFigura 5: Viagem de Tóquio para Reykjavík onde R. Fischer mostra ser um homem inteligente, sóbrio, atualizado e de grande humanidade, ao contrário do que os interesses políticos especularam durante anos."
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#misturador-de-peças-como-um-novo-item",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#misturador-de-peças-como-um-novo-item",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Misturador de peças — como um novo item",
+    "text": "Misturador de peças — como um novo item\nO xadrez aleatório de qualquer tipo no passado sofria de dois defeitos principais. Em primeiro lugar, a sua principal desvantagem era a incapacidade de manter uma ligação suficientemente estreita com o xadrez clássico. Em segundo lugar, trazia a desvantagem prática de exigir algum tempo e trabalho manual antes de cada jogo para decidir a posição inicial no tabuleiro de xadrez, enquanto que a prática de jogar xadrez clássico não criava quaisquer problemas deste tipo.\nÉ por isso que, já em 1992, Fischer mencionou a possibilidade e a necessidade de colocar em funcionamento um “misturador de peças” informatizado. Isso significava que os jogadores, ou o árbitro, não tinham de fazer nada além de pressionar um botão e uma das 960 posições aleatórias, idênticas para ambos os lados, apareceria automaticamente no ecrã duplo. Um novo toque no botão geraria outra posição inicial no ecrã, e assim sucessivamente, para sempre.\nEm 1994, Fischer explicou as suas ideias sobre isto a um especialista, o Sr. Aleksandar Mihailovic, B.E., que preparou o programa e fez um protótipo para o misturador de peças, respeitando as rigorosas exigências de Fischer de que o dispositivo nunca poderia cometer um erro, que os bispos tinham de estar em cores opostas, e que as torres tinham de estar separadas em cada caso pelo seu rei, em algum lugar da última linha. Isto significava que cada bispo tinha a escolha de apenas quatro casas da mesma cor na última linha, e que o rei e uma das torres também tinham a escolha de, no máximo, seis casas. Estas limitações na seleção da posição inicial foram de importância revolucionária no xadrez.\n\n\n\n\n\n\nComeçar uma partida de Chess960\n\n\n\n\n\n\n\n\n    \n    \n    Tabuleiro de Chess960 Completo\n    \n\n\n\n\n    Gerar novo tabuleiro\n     \n\n\n\n\n\n\n\n\n\n\n\nDefesa em causa própria…\nNo icónico vídeo que se segue, Bobby Fischer explica por que razão a sua variante lhe parece mais viável do que, por exemplo, a variante de Capablanca, que introduz peças adicionais num tabuleiro de dimensões maiores.\n\n\n\n\n\n\nFigura 5: Viagem de Tóquio para Reykjavík onde R. Fischer mostra ser um homem inteligente, sóbrio, atualizado e de grande humanidade, ao contrário do que os interesses políticos especularam durante anos."
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#gerador-de-tabuleiros-chess960",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#gerador-de-tabuleiros-chess960",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Gerador de tabuleiros Chess960",
+    "text": "Gerador de tabuleiros Chess960\nO xadrez aleatório, tal como era praticado no passado, apresentava dois problemas principais. Primeiro, não conseguia manter uma ligação suficientemente forte com o xadrez clássico. Segundo, havia o inconveniente prático de ser necessário gastar algum tempo e esforço manual antes de cada partida para decidir a posição inicial no tabuleiro, algo que não acontece no xadrez tradicional.\nFoi por isso que, já em 1992, Fischer falou sobre a possibilidade e a necessidade de implementar um misturador de peças automático. A ideia era simples: os jogadores, ou o árbitro, só teriam de carregar num botão, e uma das 960 posições aleatórias possíveis, idênticas para ambos os lados, apareceria automaticamente num ecrã duplo. Com outro clique no botão, uma nova posição surgiria, e assim por diante, infinitamente.\nEm 1994, Fischer partilhou estas ideias com o engenheiro Aleksandar Mihailovic, que desenvolveu o programa e criou um protótipo do misturador de peças, obedecendo aos requisitos rigorosos de Fischer. As regras eram claras: o dispositivo não podia cometer erros; os bispos tinham de estar sempre em casas de cores opostas, e as torres tinham de estar separadas pelo rei, em algum ponto da última linha. Estas limitações na escolha da posição inicial foram vistas como uma inovação revolucionária no mundo do xadrez, que iriam manter vivos os bons princípios do xadrez de outros tempos, agora numa versão randomizada. [Svetozar Gligorić, 2002, pp. 78-83]\n\n\n\n\n\n\nMisturador de peças Chess960\n\n\n\n\n\n\n\n\n    \n    \n    Tabuleiro de Chess960 Completo\n    \n    \n\n\n\n\n    Gerar novo tabuleiro\n     \n\n\n\n\n\n\n\n\n\n\nEm sua defesa e à sua memória…\nNo icónico vídeo que se segue, Bobby Fischer explica por que razão a sua variante lhe parece mais viável do que, por exemplo, a variante de Capablanca, que introduz peças adicionais num tabuleiro de dimensões maiores.\n\n\n\n\n\n\nFigura 5: Viagem de Tóquio para Reykjavík onde R. Fischer mostra ser um homem inteligente, sóbrio, atualizado e de grande humanidade, ao contrário do que os interesses políticos especularam durante anos.\n\n\n\n\n\n\n\n\n\n\nDedicatória\n\n\n\n\n\nDedico este texto ao meu amigo Pedro Caldeira com quem tenho passado óptimos momentos a jogar Chess960 🥱 😴 e muito mais… 🎸🎸"
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#tabuleiro-duplo",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#tabuleiro-duplo",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Tabuleiro (duplo)",
+    "text": "Tabuleiro (duplo)"
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#posição-após-58.nxg1",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#posição-após-58.nxg1",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Posição após 58.Nxg1",
+    "text": "Posição após 58.Nxg1"
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#primeiras-tentativas",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#primeiras-tentativas",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Primeiras tentativas",
+    "text": "Primeiras tentativas\nA concentração de Fischer neste problema foi muito profunda. Durante a sua estadia em Saint Stefan, em 1992, ele recomendou baralhar todas as peças na última fila antes do início de cada partida. Fischer ficou satisfeito ao descobrir que o número de posições iniciais era muito grande. No entanto, percebeu rapidamente que acabar com dois bispos de cores distintas causava uma impressão desagradável, criando oportunidades limitadas e desequilibradas no tabuleiro. Também ficou claro que limitar o direito ao roque significaria um retrocesso para o xadrez e, se a mistura de peças na última linha tornasse o roque impossível para ambos os lados, isso causaria danos à estratégia de jogo. O resultado das constantes meditações de Fischer sobre como revitalizar o xadrez, ameaçado pela exaustão dos seus recursos criativos, foi a formulação, em setembro de 1993, das regras do Xadrez Fischerandom.\nAs regras do xadrez Fischerandom cumprem simultaneamente dois objetivos: preservam a natureza dinâmica do jogo, mantendo os bispos em cores opostas para cada jogador e o direito de roque para ambos os lados. Além disso, introduzem um elemento surpresa: com 960 possíveis posições iniciais o Fischerandom elimina (ou minimiza?) o “trabalho de livro” e a ajuda de uma equipa, incluindo computadores, transformando assim o entendimento do jogo num fator decisivo e competitivo1.\n1 Shall We Play Fischerandom Chess? – Svetozar Gligorić, 2002, pág. 40.\n\n\n\n\n\n\nContagens\n\n\n\n\n\n\nPorquê 960?\n\n\n\n\n\n\nRegrasContagem (a)Contagem (b)Contagem (c)Contagem (d)\n\n\nNo Chess960, a configuração das peças Brancas na linha 1 do tabuleiro são sorteadas aleatoriamente minutos antes do início da partida. Na linha 8, as peças Pretas ficam distribuídas de modo simétrico às Brancas (como acontece com o xadrez clássico). Como é óbvio, uma possível configuração das peças no Chess960 é a que se utiliza no xadrez clássico! Esta distribuição aleatória das peças é a única alteração em relação ao xadrez clássico! Apesar das diferentes posições de partida, as regras normais do roque continuam a aplicar-se e as suas posições, após o roque, serão como no xadrez clássico. Em suma, cada configuração resultante do sorteio só é válida se obedecer às restrições:\n\nOs bispos (B ♗) devem estar em casas de cores diferentes.\nO rei (K ♔) deve estar entre as duas torres (R ♖).\n\nAssim que a partida começa, o Chess960 é simplesmente xadrez.\n\n\n\nColocar os bispos (B ♗ ♗)\n\nUm bispo tem de estar numa casa branca e o outro numa casa preta.\nHá 4 opções para o bispo numa casa branca e 4 opções para o bispo numa casa preta, o que dá um total de \\(4\\times 4 = 16\\) maneiras de posicionar os bispos.\n\n\n\n\n\n\n\n\nColocar o rei (K ♕) e as torres (R ♖ ♖)\n\nO rei tem de estar entre as duas torres.\nEscolhemos 3 das 6 casas restantes (as casas que sobraram após posicionar os bispos) para o rei e as duas torres. Existem \\(\\dbinom{6}{3} = 20\\) formas de escolher essas 3 casas, mas como o rei tem de estar entre as duas torres, a ordem dessas 3 peças já fica determinada. Então, há exatamente 20 maneiras de posicionar o rei e as duas torres.\n\n\n\n\n\n\n\n\nColocar os cavalos (N ♘ ♘) e a raínha (Q ♕)\n\nEstas 3 peças podem ser colocadas de qualquer maneira nas 3 casas livres, ou seja, há \\(3\\) maneiras distintas de posicionar os cavalos e a raínha \\(\\left(\\dfrac{3!}{2!}\\right)\\).\n\n\n\n\n\n\n\\(\\text{\\bf{\\large Total de posições}} = 16\\times 20\\times 3 = 960.\\)\n\n\n\n\n\n\n\n\n\nColocar os bispos (B ♗ ♗)\n\nUm bispo tem de estar numa casa branca e o outro numa casa preta.\nHá 4 opções para o bispo numa casa branca e 4 opções para o bispo numa casa preta, o que dá um total de \\(4\\times 4 = 16\\) maneiras de posicionar os bispos.\n\n\n\n\n\n\n\n\nColocar os cavalos (N ♘ ♘) e a raínha (Q ♕)\n\nSeleccionamos 3 dessas 6 casas de \\(\\dbinom{6}{3}\\) maneiras diferentes e posicionamos as 3 peças nas 3 casas selecionada de \\(3\\) maneiras distintas. Assim, temos \\(\\dbinom{6}{3}\\times 3 = 60\\) maneiras de colocar os cavalos e a Dama.\n\n\n\n\n\n\n\n\nColocar o rei (K ♕) e as torres (R ♖ ♖)\n\nRestam 3 casas livres para as torres e o rei, e este tem de ficar entre aquelas. Logo, as suas posições já estão determinadas e existe apenas 1 maneira de o fazer!\n\n\n\n\n\n\n\\(\\text{\\bf{\\large Total de posições}} = 16\\times 60\\times 1 = 960.\\)\n\n\n\n\n\n\n\n\n\nHá sempre outras formas de contar… 😬\n\nHá 4 opções para o bispo numa casa branca e 4 opções para o bispo numa casa preta;\nRestam 6 casas para os dois cavalos (N) e a raínha (Q) (esquecendo por ora as restantes). A situação é a mesma de contar o número de anagramas da “palavra” N N Q X X X (X indica que a casa está desocupada). Assim, temos \\(\\dfrac{6!}{3!\\times 2!\\times 1!} = 60\\) maneiras de posicionar os cavalos e a raínha.\nRestam 3 casas para o rei (K) e as torres (R). Como o rei tem de ficar entre as torres, a sua posição já está determinada e há apenas 1 maneira de o fazer.\n\n\\(\\text{\\bf{\\large Total de posições}} = 16\\times 60\\times 1 = 960.\\)\n\n\n\n\nAlguma Força Bruta…\n\n\n\n\n\n\nAviso\n\n\n\nO computador pode ficar, com facilidade, sem capacidade de resposta por esgotamento de recursos!\n\n\n\n\nMostrar código (talvez não seja o melhor… 😬 😬 😬 )\n\"\"\"\nCreated on Fri Jan 20 19:03:10 2024\n@author: carlos gomes\n\"\"\"\nfrom matplotlib import pyplot as plt\nfrom random import *\nfrom matplotlib.backends.backend_pdf import PdfPages\nfrom fpdf import FPDF\n\ncasos = []\niteracoes = 0\niteracoes_list = []\nN_casos = []\n#-------------------------------------\ndef par(x):\n    if x%2==0:\n        return 1\n    else:\n        return 0\n#-----------------------------------------\nwhile True:\n    linha_1 = [i for i in range(0,8)]\n    casos_unica = []\n    \n    ## decidir posicao dos Bispos (B)\n    opcoes_Bp = [i for i in linha_1 if par(i)==1]\n    opcoes_Bb = [i for i in linha_1 if par(i)==0]\n\n    Bispo_p = choice(opcoes_Bp)\n    Bispo_b = choice(opcoes_Bb)\n\n    linha_1[Bispo_p] = \"B\"\n    linha_1[Bispo_b] = \"B\"\n    #-------------------------------\n\n    ## decidir posicao da Dama (Q)\n    opcoes_dama = [i for i in linha_1 if i != \"B\"]\n    dama = choice(opcoes_dama)\n    linha_1[dama] = \"Q\"\n    #---------------------------------\n\n    ## decidir posicao dos cavalos (N)\n    opcoes_cavalos = [i for i in linha_1 if i!=\"B\" and i!=\"Q\"]\n    #print(opcoes_cavalos)\n\n    opcoes_cavalo_1 = [i for i in linha_1 if i!=\"B\" and i!=\"Q\"]\n    cavalo_1 = choice(opcoes_cavalo_1)\n    linha_1[cavalo_1] = \"N\"\n    opcoes_cavalo_2 = [i for i in linha_1 if i!=\"B\" and i!=\"Q\" and i!=\"N\"]\n    cavalo_2 = choice(opcoes_cavalo_2)\n    linha_1[cavalo_2] = \"N\"\n    #------------------------------------\n\n    #decidir posicao do Rei (K)\n    opcao_rei = [i for i in linha_1 if i!=\"B\" and i!=\"Q\" and i!=\"N\"]\n    linha_1[opcao_rei[1]] = \"K\"\n    #-----------------------\n\n    ## decidir posicao das Torres (R)\n    opcoes_torres = [i for i in linha_1 if i!=\"B\" and i!=\"Q\" and i!=\"N\" and i!=\"K\"]\n    linha_1[opcoes_torres[0]] = \"R\"\n    linha_1[opcoes_torres[1]] = \"R\"\n    #----------------------\n    casos.append(\"\".join(map(str, linha_1)))\n    iteracoes += 1\n    iteracoes_list.append(iteracoes)\n\n    ##Devolve uma lista unica de casos-------------------\n    for x in casos:\n        if x not in casos_unica:\n            casos_unica.append(x)\n    #------------------------------------------------------\n    N_casos.append(len(casos_unica))\n    print(len(casos_unica))\n    if len(casos_unica) == 960: # tinha de terminar de alguma maneira...\n        break\n\nprint(casos_unica)\nprint(len(casos_unica))\n\nplt.plot(iteracoes_list,N_casos)\nplt.xlabel(\"Iterações (n)\")\nplt.ylabel(\"Novas configurações (acumulado)\")\nplt.show()\n\n# texto para pdf ------------------------------\n\nfrom fpdf import FPDF\npdf = FPDF()  \n# adicionar página\npdf.add_page()\n# estilo\npdf.set_font(\"Arial\", size = 15)\n# inserir texto no pdf\nfor x in casos_unica:\n    pdf.cell(200, 10, txt = x, ln = 1, align = 'C')\n# guardar pdf\npdf.output(\"chess960-configuracoes.pdf\")  \n\n\n\nResultado\nLista pdf e gráfico obtidos na versão Python 3.9.13 com as bibliotecas fpdf e matplotlib.\nchess960-configuracoes.pdf (se virem alguma configuração repetida, por favor, avisem-me! 😬)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\nFigura 4: Duas configurações corretas de chess960 obtidas com o pacote xskak para \\(\\LaTeX{}\\)."
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#em-sua-defesa-e-à-sua-memória",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#em-sua-defesa-e-à-sua-memória",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Em sua defesa e à sua memória…",
+    "text": "Em sua defesa e à sua memória…\nNo icónico vídeo que se segue, Bobby Fischer explica por que razão a sua variante lhe parece mais viável do que, por exemplo, a variante de Capablanca, que introduz peças adicionais num tabuleiro de dimensões maiores.\n\n\n\n\n\n\nFigura 5: Viagem de Tóquio para Reykjavík onde R. Fischer mostra ser um homem inteligente, sóbrio, atualizado e de grande humanidade, ao contrário do que os interesses políticos especularam durante anos."
+  },
+  {
+    "objectID": "reflexoes/2024-10-15-Fisher-Chess/index.html#dedicatória",
+    "href": "reflexoes/2024-10-15-Fisher-Chess/index.html#dedicatória",
+    "title": "O Xadrez Aleatório de Fischer",
+    "section": "Dedicatória",
+    "text": "Dedicatória\nDedico este texto ao meu amigo Pedro Caldeira com quem tenho passado óptimos momentos a jogar Chess960 🥱 😴 e muito mais… 🎸🎸"
   }
 ]
