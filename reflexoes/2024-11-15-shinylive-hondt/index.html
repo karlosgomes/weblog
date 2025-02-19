@@ -78,9 +78,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
 <link href="../../site_libs/bootstrap/bootstrap-dark.min.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <meta name="shinylive:serviceworker_dir" content="../..">
-<script src="../../site_libs/quarto-contrib/shinylive-0.5.0/shinylive/load-shinylive-sw.js" type="module"></script>
-<script src="../../site_libs/quarto-contrib/shinylive-0.5.0/shinylive/run-python-blocks.js" type="module"></script>
-<link href="../../site_libs/quarto-contrib/shinylive-0.5.0/shinylive/shinylive.css" rel="stylesheet">
+<script src="../../site_libs/quarto-contrib/shinylive-0.9.1/shinylive/load-shinylive-sw.js" type="module"></script>
+<script src="../../site_libs/quarto-contrib/shinylive-0.9.1/shinylive/run-python-blocks.js" type="module"></script>
+<link href="../../site_libs/quarto-contrib/shinylive-0.9.1/shinylive/shinylive.css" rel="stylesheet">
 <link href="../../site_libs/quarto-contrib/shinylive-quarto-css/shinylive-quarto.css" rel="stylesheet">
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -538,7 +538,7 @@ Figura&nbsp;1: Victor Hondt
 <!-- shinyApp(ui, server) -->
 <!-- ``` -->
 <!-- ::: -->
-<div class="column-page">
+<div class="column-body-outset">
 <pre class="shinylive-r" data-engine="r"><code>#| '!! shinylive warning !!': |
 #|   shinylive does not work in self-contained HTML documents.
 #|   Please set `embed-resources: false` in your metadata.
@@ -640,30 +640,47 @@ parse_party_votes &lt;- function(input_text) {
 }
 
 ui &lt;- page_sidebar(
+  theme = bs_theme(preset = "shiny"),
+  title = "Simulador D'Hondt",
   sidebar = sidebar(
-    width = 300,  # Increased sidebar width
+    width = 250,
     textAreaInput(
       "party_votes",
       "Partidos e Votos:",
-      value = "Ex: \nPartido A, 100000\nPartido B, 80000\nPartido C, 60000",
+      value = "Partido A, 100000\nPartido B, 80000\nPartido C, 60000",
       height = "150px",
       placeholder = "Enter in format: Party, votes"
     ),
-    numericInput("n_seats", "Número de Lugares a Alocar:", 
+    numericInput("n_seats", "Lugares a Alocar:", 
                  value = 7, min = 1, max = 100),
-    sliderInput("animation_speed", "Velocidade Animação:",
-                min = 0.1, max = 1, value = 0.5, step = 0.1),
-    layout_columns(
-      col_widths = c(6, 6),
-      actionButton("calculate", "Calcular \nAlocação", 
-                  class = "btn-primary w-100"),
-      actionButton("reset_axis", "Ajustar \nGráfico", 
-                  class = "btn-secondary w-100")
+    sliderInput("animation_speed", "Δt",
+                min = 0.1, max = 0.5, value = 0.3, step = 0.1),
+    tags$style(HTML("
+      .action-button {
+        height: 45px !important;
+        font-size: 0.85em !important;
+        white-space: pre-line !important;
+        padding: 3px !important;
+        margin: 2px !important;
+        width: calc(95%) !important;
+      }
+      .button-container {
+        display: flex;
+        gap: 4px;
+        padding: 0 2px;
+      }
+    ")),
+    div(class = "button-container",
+      actionButton("calculate", "Calcular\nAlocação", 
+                  class = "btn-primary action-button"),
+      actionButton("reset_axis", "Ajustar\nGráfico", 
+                  class = "btn-secondary action-button")
     )
   ),
   
   card(
     full_screen = TRUE,
+    card_header("Distribuição de Lugares"),
     plotlyOutput("seats_plot")
   )
 )
@@ -1343,7 +1360,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
 });
 </script>
 </div> <!-- /content -->
-<script>var lightboxQuarto = GLightbox({"loop":false,"openEffect":"zoom","closeEffect":"zoom","descPosition":"bottom","selector":".lightbox"});
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","selector":".lightbox","descPosition":"bottom","loop":false,"openEffect":"zoom"});
 (function() {
   let previousOnload = window.onload;
   window.onload = () => {
