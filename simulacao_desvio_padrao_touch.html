@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Desvio padrão — Autonomia de telemóveis</title>
+<style>
+:root{--bg-primary:#ffffff;--bg-secondary:#f5f5f4;--text-primary:#1a1a1a;--text-secondary:#6b6b6b;--text-tertiary:#9a9a9a;--border:#e0e0e0;--border-light:#eeeeee;--font-sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-mono:'SF Mono','Cascadia Code','Fira Code',monospace;--radius:8px;--radius-lg:12px}
+@media(prefers-color-scheme:dark){:root{--bg-primary:#1e1e1e;--bg-secondary:#2a2a2a;--text-primary:#e4e4e4;--text-secondary:#a0a0a0;--text-tertiary:#707070;--border:#3a3a3a;--border-light:#333333}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-primary);background:var(--bg-primary);padding:1.5rem;max-width:1000px;margin:0 auto;font-size:15px;-webkit-user-select:none;user-select:none}
+h1{font-size:22px;font-weight:500;margin-bottom:0.25rem}
+.subtitle{font-size:15px;color:var(--text-secondary);margin-bottom:1.5rem}
+.data-row{display:flex;gap:16px;margin-bottom:1.5rem}
+.data-col{flex:1;background:var(--bg-secondary);border-radius:var(--radius-lg);padding:12px 16px;min-width:0}
+.data-col h3{font-size:15px;font-weight:500;margin-bottom:6px;color:var(--text-secondary)}
+.data-vals{font-size:13px;line-height:1.8;font-family:var(--font-mono);color:var(--text-primary);word-spacing:4px;overflow-wrap:break-word}
+.main-area{display:flex;gap:20px}
+.charts-area{flex:1;min-width:0}
+.stats-panel{width:200px;flex-shrink:0}
+.chart-block{margin-bottom:1.5rem}
+.chart-label{font-size:15px;font-weight:500;margin-bottom:4px;color:var(--text-secondary)}
+.plot-container{position:relative;height:140px;border:0.5px solid var(--border);border-radius:var(--radius);overflow:visible;background:var(--bg-primary);touch-action:none}
+.box-container{position:relative;height:65px;margin-top:2px}
+.axis-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text-tertiary);margin-top:2px;padding:0 4px}
+.dot{position:absolute;width:18px;height:18px;border-radius:50%;cursor:grab;z-index:2;transform:translate(-50%,-50%);touch-action:none}
+.dot:hover{filter:brightness(1.15);z-index:10}
+.dot.dragging{cursor:grabbing;z-index:20;filter:brightness(1.3);width:22px;height:22px}
+.dot-a{background:#378ADD;border:1.5px solid #185FA5}
+.dot-b{background:#D85A30;border:1.5px solid #993C1D}
+.mean-line{position:absolute;top:0;bottom:0;width:1.5px;z-index:1;opacity:0.6}
+.mean-line-a{background:#185FA5}
+.mean-line-b{background:#993C1D}
+.mean-label{position:absolute;top:-16px;font-size:10px;font-weight:500;transform:translateX(-50%);white-space:nowrap}
+.mean-label-a{color:#185FA5}
+.mean-label-b{color:#993C1D}
+.stats-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:12px}
+.stats-card h3{font-size:14px;font-weight:500;margin-bottom:8px}
+.stat-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:0.5px solid var(--border-light)}
+.stat-row:last-child{border-bottom:none}
+.stat-label{color:var(--text-secondary)}
+.stat-val{font-weight:500;font-family:var(--font-mono)}
+.stat-val-a{color:#185FA5}
+.stat-val-b{color:#993C1D}
+.btn-row{display:flex;gap:8px;margin-bottom:1rem;align-items:center;flex-wrap:wrap}
+.btn-row button{font-size:14px;padding:7px 16px;border:0.5px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--text-primary);cursor:pointer;transition:background 0.15s}
+.btn-row button:hover{background:var(--bg-secondary)}
+.btn-row button.active{background:#E6F1FB;color:#185FA5;border-color:#85B7EB}
+@media(prefers-color-scheme:dark){.btn-row button.active{background:#0C447C;color:#B5D4F4;border-color:#378ADD}}
+.slider-group{display:flex;align-items:center;gap:8px;margin-left:12px;padding-left:12px;border-left:0.5px solid var(--border)}
+.slider-group label{font-size:14px;color:var(--text-secondary);white-space:nowrap}
+.slider-group input[type=range]{width:110px;accent-color:#378ADD}
+.slider-group .slider-val{font-size:14px;font-weight:500;min-width:18px;text-align:center}
+.hist-bar{position:absolute;bottom:0;opacity:0.55;border-radius:2px 2px 0 0;transition:height 0.15s}
+.hist-bar-a{background:#378ADD}
+.hist-bar-b{background:#D85A30}
+.hist-count{position:absolute;font-size:10px;text-align:center;color:var(--text-secondary);transform:translateX(-50%)}
+.footer{margin-top:2rem;font-size:11px;color:var(--text-tertiary);text-align:center}
+.box-label{position:absolute;font-size:10px;font-weight:500;transform:translateX(-50%);white-space:nowrap}
+.box-label-bot{bottom:-14px}
+.outlier-dot{position:absolute;width:10px;height:10px;border-radius:50%;border:1.5px solid;background:transparent;transform:translate(-50%,-50%);top:50%}
+@media(max-width:700px){
+  .data-row{flex-direction:column;gap:10px}
+  .main-area{flex-direction:column}
+  .stats-panel{width:100%;display:flex;gap:12px}
+  .stats-card{flex:1}
+  .slider-group{margin-left:0;padding-left:0;border-left:none;margin-top:8px;width:100%}
+  body{padding:1rem}
+}
+</style>
+</head>
+<body>
+
+<h1>A importância do desvio padrão</h1>
+<p class="subtitle">Autonomia de dois modelos de telemóvel (horas) — mesma média, dispersões diferentes. Arrasta os pontos para explorar.</p>
+
+<div class="data-row">
+<div class="data-col"><h3>Modelo A — autonomia (horas)</h3><div class="data-vals" id="vals-a"></div></div>
+<div class="data-col"><h3>Modelo B — autonomia (horas)</h3><div class="data-vals" id="vals-b"></div></div>
+</div>
+
+<div class="btn-row">
+<button id="btn-dot" class="active">Dotplot</button>
+<button id="btn-hist">Histograma</button>
+<button id="btn-reset">Repor dados</button>
+<button id="btn-box" class="active">Boxplot</button>
+<label id="outlier-wrap" style="display:flex;align-items:center;gap:5px;margin-left:8px;font-size:14px;color:var(--text-secondary);cursor:pointer"><input type="checkbox" id="chk-outliers" style="accent-color:#378ADD;width:18px;height:18px;cursor:pointer"> Outliers</label>
+<div class="slider-group" id="slider-wrap" style="display:none">
+<label for="classes-slider">Classes:</label>
+<input type="range" id="classes-slider" min="3" max="12" step="1" value="5">
+<span class="slider-val" id="classes-val">5</span>
+</div>
+</div>
+
+<div class="main-area">
+<div class="charts-area">
+<div class="chart-block">
+<div class="chart-label">Modelo A</div>
+<div class="plot-container" id="plot-a"></div>
+<div class="axis-labels" id="axis-a"></div>
+<div class="box-container" id="box-a"></div>
+</div>
+<div class="chart-block">
+<div class="chart-label">Modelo B</div>
+<div class="plot-container" id="plot-b"></div>
+<div class="axis-labels" id="axis-b"></div>
+<div class="box-container" id="box-b"></div>
+</div>
+</div>
+<div class="stats-panel">
+<div class="stats-card"><h3 style="color:#185FA5">Modelo A</h3><div id="stats-a"></div></div>
+<div class="stats-card"><h3 style="color:#993C1D">Modelo B</h3><div id="stats-b"></div></div>
+</div>
+</div>
+
+<div class="footer">Escola Secundária de Amarante · Estatística · 10.º CSE</div>
+
+<script>
+const origA=[26.2,27.0,27.4,27.7,28.5,29.0,29.3,29.6,29.6,30.0,30.2,30.6,30.8,30.8,31.2,31.4,31.5,32.0,33.1,34.1];
+const origB=[11.0,18.2,20.1,25.7,25.9,27.0,27.6,28.4,28.9,29.6,30.1,30.5,31.1,32.6,32.8,35.3,35.9,38.3,41.8,49.2];
+let dataA=[...origA],dataB=[...origB];
+let mode='dot';
+let showBox=true;
+let showOutliers=false;
+let numClasses=Math.ceil(1+3.322*Math.log10(20));
+const PAD=30;
+const slider=document.getElementById('classes-slider');
+const sliderVal=document.getElementById('classes-val');
+const sliderWrap=document.getElementById('slider-wrap');
+slider.value=numClasses;sliderVal.textContent=numClasses;
+
+const FIXED_RANGE=[Math.floor(Math.min(...origA,...origB))-3,Math.ceil(Math.max(...origA,...origB))+3];
+function globalRange(){return FIXED_RANGE;}
+function valToX(v,r,w){return PAD+(v-r[0])/(r[1]-r[0])*(w-2*PAD);}
+function xToVal(x,r,w){return r[0]+(x-PAD)/(w-2*PAD)*(r[1]-r[0]);}
+function percentile(a,p){const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*p/100;const lo=Math.floor(i),hi=Math.ceil(i);return lo===hi?s[lo]:s[lo]+(i-lo)*(s[hi]-s[lo]);}
+function mean(a){return a.reduce((s,v)=>s+v,0)/a.length;}
+function stddev(a){const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));}
+
+function renderVals(){
+  document.getElementById('vals-a').textContent=dataA.map(v=>v.toFixed(1)).join('   ');
+  document.getElementById('vals-b').textContent=dataB.map(v=>v.toFixed(1)).join('   ');
+}
+
+function renderStats(){
+  const rows=(data,cls)=>{
+    const m=mean(data),s=stddev(data),q1=percentile(data,25),med=percentile(data,50),q3=percentile(data,75);
+    return[['Média (x̅)',m],['Desvio padrão (s)',s],['Mínimo',Math.min(...data)],['Q₁',q1],['Mediana (x̃)',med],['Q₃',q3],['Máximo',Math.max(...data)]].map(([l,v])=>`<div class="stat-row"><span class="stat-label">${l}</span><span class="stat-val ${cls}">${v.toFixed(2)}</span></div>`).join('');
+  };
+  document.getElementById('stats-a').innerHTML=rows(dataA,'stat-val-a');
+  document.getElementById('stats-b').innerHTML=rows(dataB,'stat-val-b');
+}
+
+function renderAxis(id,range){
+  const el=document.getElementById(id);
+  const step=Math.max(1,Math.round((range[1]-range[0])/10));
+  const ticks=[];
+  for(let v=Math.ceil(range[0]/step)*step;v<=range[1];v+=step)ticks.push(v);
+  el.innerHTML=ticks.map(t=>`<span>${t}</span>`).join('');
+}
+
+function renderBoxplot(id,data,range,color,lightColor){
+  const el=document.getElementById(id);
+  const w=el.parentElement.querySelector('.plot-container').offsetWidth;
+  const q1=percentile(data,25),med=percentile(data,50),q3=percentile(data,75);
+  const iqr=q3-q1;
+  const mn=Math.min(...data),mx=Math.max(...data);
+  const x=v=>valToX(v,range,w);
+  let wLow=mn,wHigh=mx;
+  let outliers=[];
+  if(showOutliers){
+    const fence1=q1-1.5*iqr, fence3=q3+1.5*iqr;
+    const sorted=[...data].sort((a,b)=>a-b);
+    wLow=sorted.find(v=>v>=fence1)||mn;
+    wHigh=[...sorted].reverse().find(v=>v<=fence3)||mx;
+    outliers=sorted.filter(v=>v<fence1||v>fence3);
+  }
+  let html=`
+    <div style="position:absolute;top:50%;left:${x(wLow)}px;width:${x(q1)-x(wLow)}px;height:1.5px;background:${color};transform:translateY(-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(q3)}px;width:${x(wHigh)-x(q3)}px;height:1.5px;background:${color};transform:translateY(-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(wLow)}px;width:1.5px;height:22px;background:${color};transform:translate(-50%,-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(wHigh)}px;width:1.5px;height:22px;background:${color};transform:translate(-50%,-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(q1)}px;width:${x(q3)-x(q1)}px;height:30px;background:${lightColor};border:1.5px solid ${color};border-radius:3px;transform:translateY(-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(med)}px;width:2px;height:30px;background:${color};transform:translate(-50%,-50%)"></div>`;
+  outliers.forEach(v=>{
+    html+=`<div class="outlier-dot" style="left:${x(v)}px;border-color:${color}" title="Outlier: ${v.toFixed(1)}"></div>`;
+  });
+  html+=`<div class="box-label box-label-bot" style="left:${x(wLow)}px;color:${color}">${wLow.toFixed(1)}</div>`;
+  html+=`<div class="box-label box-label-bot" style="left:${x(q1)}px;color:${color}">${q1.toFixed(1)}</div>`;
+  html+=`<div class="box-label box-label-bot" style="left:${x(med)}px;color:${color}">${med.toFixed(1)}</div>`;
+  html+=`<div class="box-label box-label-bot" style="left:${x(q3)}px;color:${color}">${q3.toFixed(1)}</div>`;
+  html+=`<div class="box-label box-label-bot" style="left:${x(wHigh)}px;color:${color}">${wHigh.toFixed(1)}</div>`;
+  el.innerHTML=html;
+}
+
+let dragInfo=null;
+
+function getPointerX(e){
+  if(e.touches&&e.touches.length>0)return e.touches[0].clientX;
+  if(e.changedTouches&&e.changedTouches.length>0)return e.changedTouches[0].clientX;
+  return e.clientX;
+}
+
+function startDrag(e,el,idx,dotClass,setData,data,range,dot){
+  e.preventDefault();
+  const w=el.offsetWidth;
+  dragInfo={el,idx,dotClass,setData,data,range,w};
+  dot.classList.add('dragging');
+}
+
+function moveDrag(e){
+  if(!dragInfo)return;
+  e.preventDefault();
+  const rect=dragInfo.el.getBoundingClientRect();
+  let nv=xToVal(getPointerX(e)-rect.left,dragInfo.range,dragInfo.w);
+  nv=Math.round(nv*10)/10;
+  nv=Math.max(dragInfo.range[0],Math.min(dragInfo.range[1],nv));
+  dragInfo.data[dragInfo.idx]=nv;
+  dragInfo.setData([...dragInfo.data]);
+  renderAll();
+}
+
+function endDrag(){
+  if(dragInfo){
+    document.querySelectorAll('.dragging').forEach(d=>d.classList.remove('dragging'));
+    dragInfo=null;
+  }
+}
+
+document.addEventListener('mousemove',moveDrag);
+document.addEventListener('mouseup',endDrag);
+document.addEventListener('touchmove',moveDrag,{passive:false});
+document.addEventListener('touchend',endDrag);
+document.addEventListener('touchcancel',endDrag);
+
+function renderDots(id,data,range,dotClass,setData){
+  const el=document.getElementById(id);
+  el.innerHTML='';
+  const w=el.offsetWidth,h=el.offsetHeight;
+  const m=mean(data);
+  const mLine=document.createElement('div');
+  mLine.className='mean-line '+(dotClass==='dot-a'?'mean-line-a':'mean-line-b');
+  mLine.style.left=valToX(m,range,w)+'px';
+  el.appendChild(mLine);
+  const mLabel=document.createElement('div');
+  mLabel.className='mean-label '+(dotClass==='dot-a'?'mean-label-a':'mean-label-b');
+  mLabel.style.left=valToX(m,range,w)+'px';
+  mLabel.textContent='x̅ = '+m.toFixed(1);
+  el.appendChild(mLabel);
+  const sorted=[...data].map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);
+  const counter={};
+  sorted.forEach(d=>{
+    const k=Math.round(d.v*2);
+    counter[k]=(counter[k]||0)+1;
+    const dot=document.createElement('div');
+    dot.className='dot '+dotClass;
+    dot.style.left=valToX(d.v,range,w)+'px';
+    dot.style.top=Math.max(7,h-12-(counter[k]-1)*18)+'px';
+    dot.dataset.idx=d.i;
+    dot.title=d.v.toFixed(1)+' h';
+    dot.addEventListener('mousedown',e=>startDrag(e,el,d.i,dotClass,setData,data,range,dot));
+    dot.addEventListener('touchstart',e=>startDrag(e,el,d.i,dotClass,setData,data,range,dot),{passive:false});
+    el.appendChild(dot);
+  });
+}
+
+function renderHistogram(id,data,range,barClass){
+  const el=document.getElementById(id);
+  el.innerHTML='';
+  const w=el.offsetWidth,h=el.offsetHeight;
+  const k=numClasses;
+  const binW=(range[1]-range[0])/k;
+  const bins=Array(k).fill(0);
+  data.forEach(v=>{let b=Math.floor((v-range[0])/binW);if(b>=k)b=k-1;if(b<0)b=0;bins[b]++;});
+  const maxB=Math.max(...bins,1);
+  const m=mean(data);
+  bins.forEach((c,i)=>{
+    const lx=valToX(range[0]+i*binW,range,w);
+    const rx=valToX(range[0]+(i+1)*binW,range,w);
+    const bar=document.createElement('div');
+    bar.className='hist-bar '+barClass;
+    bar.style.left=lx+'px';
+    bar.style.width=Math.max(1,rx-lx-1)+'px';
+    bar.style.height=(c/maxB*(h-16))+'px';
+    bar.title='['+(range[0]+i*binW).toFixed(1)+', '+(range[0]+(i+1)*binW).toFixed(1)+'[: '+c;
+    el.appendChild(bar);
+    if(c>0){
+      const label=document.createElement('div');
+      label.className='hist-count';
+      label.style.left=((lx+rx)/2)+'px';
+      label.style.bottom=(c/maxB*(h-16)+2)+'px';
+      label.textContent=c;
+      el.appendChild(label);
+    }
+  });
+  const mLine=document.createElement('div');
+  mLine.className='mean-line '+(barClass==='hist-bar-a'?'mean-line-a':'mean-line-b');
+  mLine.style.left=valToX(m,range,w)+'px';
+  el.appendChild(mLine);
+  const mLabel=document.createElement('div');
+  mLabel.className='mean-label '+(barClass==='hist-bar-a'?'mean-label-a':'mean-label-b');
+  mLabel.style.left=valToX(m,range,w)+'px';
+  mLabel.textContent='x̅ = '+m.toFixed(1);
+  el.appendChild(mLabel);
+}
+
+function renderAll(){
+  const range=globalRange();
+  renderVals();renderStats();
+  if(mode==='dot'){
+    renderDots('plot-a',dataA,range,'dot-a',d=>{dataA=d;});
+    renderDots('plot-b',dataB,range,'dot-b',d=>{dataB=d;});
+  }else{
+    renderHistogram('plot-a',dataA,range,'hist-bar-a');
+    renderHistogram('plot-b',dataB,range,'hist-bar-b');
+  }
+  if(showBox){
+    document.getElementById('box-a').style.display='';
+    document.getElementById('box-b').style.display='';
+    renderBoxplot('box-a',dataA,range,'#185FA5','rgba(55,138,221,0.15)');
+    renderBoxplot('box-b',dataB,range,'#993C1D','rgba(216,90,48,0.15)');
+  }else{
+    document.getElementById('box-a').style.display='none';
+    document.getElementById('box-a').innerHTML='';
+    document.getElementById('box-b').style.display='none';
+    document.getElementById('box-b').innerHTML='';
+  }
+  renderAxis('axis-a',range);renderAxis('axis-b',range);
+}
+
+document.getElementById('btn-dot').addEventListener('click',()=>{mode='dot';document.getElementById('btn-dot').classList.add('active');document.getElementById('btn-hist').classList.remove('active');sliderWrap.style.display='none';renderAll();});
+document.getElementById('btn-hist').addEventListener('click',()=>{mode='hist';document.getElementById('btn-hist').classList.add('active');document.getElementById('btn-dot').classList.remove('active');sliderWrap.style.display='flex';renderAll();});
+document.getElementById('btn-reset').addEventListener('click',()=>{dataA=[...origA];dataB=[...origB];renderAll();});
+document.getElementById('btn-box').addEventListener('click',()=>{showBox=!showBox;document.getElementById('btn-box').classList.toggle('active',showBox);document.getElementById('outlier-wrap').style.display=showBox?'flex':'none';renderAll();});
+document.getElementById('chk-outliers').addEventListener('change',function(){showOutliers=this.checked;renderAll();});
+slider.addEventListener('input',()=>{numClasses=parseInt(slider.value);sliderVal.textContent=numClasses;renderAll();});
+
+renderAll();
+window.addEventListener('resize',renderAll);
+</script>
+</body>
+</html>

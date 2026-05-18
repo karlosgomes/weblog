@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explorador de dispersão — Desvio padrão</title>
+<style>
+:root{--bg-primary:#ffffff;--bg-secondary:#f5f5f4;--text-primary:#1a1a1a;--text-secondary:#6b6b6b;--text-tertiary:#9a9a9a;--border:#e0e0e0;--border-light:#eeeeee;--font-sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-mono:'SF Mono','Cascadia Code','Fira Code',monospace;--radius:8px;--radius-lg:12px}
+@media(prefers-color-scheme:dark){:root{--bg-primary:#1e1e1e;--bg-secondary:#2a2a2a;--text-primary:#e4e4e4;--text-secondary:#a0a0a0;--text-tertiary:#707070;--border:#3a3a3a;--border-light:#333333}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-primary);background:var(--bg-primary);padding:2rem;max-width:1000px;margin:0 auto;font-size:15px}
+h1{font-size:22px;font-weight:500;margin-bottom:0.25rem}
+.subtitle{font-size:15px;color:var(--text-secondary);margin-bottom:1.5rem}
+.data-row{display:flex;gap:24px;margin-bottom:1.5rem;overflow:hidden;max-height:300px;transition:max-height 0.3s ease,margin-bottom 0.3s ease,opacity 0.3s ease}
+.data-row.collapsed{max-height:0;margin-bottom:0;opacity:0;pointer-events:none}
+.data-col{flex:1;background:var(--bg-secondary);border-radius:var(--radius-lg);padding:12px 16px;display:flex;flex-direction:column}
+.data-col h3{font-size:15px;font-weight:500;margin-bottom:6px;color:var(--text-secondary)}
+.data-input{font-size:13px;line-height:1.8;font-family:var(--font-mono);color:var(--text-primary);background:transparent;border:1px dashed var(--border);border-radius:var(--radius);padding:6px 8px;resize:vertical;min-height:42px;width:100%;outline:none;transition:border-color 0.2s}
+.data-input:focus{border-color:#378ADD;border-style:solid}
+.data-input.error{border-color:#c44;border-style:solid}
+.data-input-b:focus{border-color:#D85A30}
+.data-hint{font-size:11px;color:var(--text-tertiary);margin-top:4px}
+.main-area{display:flex;gap:20px}
+.charts-area{flex:1;min-width:0}
+.stats-panel{width:200px;flex-shrink:0}
+.chart-block{margin-bottom:1.5rem}
+.chart-label{font-size:15px;font-weight:500;margin-bottom:4px;color:var(--text-secondary)}
+.plot-container{position:relative;height:140px;border:0.5px solid var(--border);border-radius:var(--radius);overflow:visible;background:var(--bg-primary)}
+.box-container{position:relative;height:65px;margin-top:2px}
+.axis-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--text-tertiary);margin-top:2px;padding:0 4px}
+.dot{position:absolute;width:14px;height:14px;border-radius:50%;cursor:grab;z-index:2;transform:translate(-50%,-50%)}
+.dot:hover{filter:brightness(1.15);z-index:10}
+.dot.dragging{cursor:grabbing;z-index:20;filter:brightness(1.3)}
+.dot-a{background:#378ADD;border:1.5px solid #185FA5}
+.dot-b{background:#D85A30;border:1.5px solid #993C1D}
+.mean-line{position:absolute;top:0;bottom:0;width:1.5px;z-index:1;opacity:0.6}
+.mean-line-a{background:#185FA5}
+.mean-line-b{background:#993C1D}
+.mean-label{position:absolute;top:-16px;font-size:10px;font-weight:500;transform:translateX(-50%);white-space:nowrap}
+.mean-label-a{color:#185FA5}
+.mean-label-b{color:#993C1D}
+.stats-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:12px}
+.stats-card h3{font-size:14px;font-weight:500;margin-bottom:8px}
+.stat-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:0.5px solid var(--border-light)}
+.stat-row:last-child{border-bottom:none}
+.stat-label{color:var(--text-secondary)}
+.stat-val{font-weight:500;font-family:var(--font-mono)}
+.stat-val-a{color:#185FA5}
+.stat-val-b{color:#993C1D}
+.btn-row{display:flex;gap:8px;margin-bottom:1rem;align-items:center;flex-wrap:wrap}
+.btn-row button{font-size:14px;padding:7px 16px;border:0.5px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--text-primary);cursor:pointer;transition:background 0.15s}
+.btn-row button:hover{background:var(--bg-secondary)}
+.btn-row button.active{background:#E6F1FB;color:#185FA5;border-color:#85B7EB}
+@media(prefers-color-scheme:dark){.btn-row button.active{background:#0C447C;color:#B5D4F4;border-color:#378ADD}}
+.slider-group{display:flex;align-items:center;gap:8px;margin-left:12px;padding-left:12px;border-left:0.5px solid var(--border)}
+.slider-group label{font-size:14px;color:var(--text-secondary);white-space:nowrap}
+.slider-group input[type=range]{width:110px;accent-color:#378ADD}
+.slider-group .slider-val{font-size:14px;font-weight:500;min-width:18px;text-align:center}
+.hist-bar{position:absolute;bottom:0;opacity:0.55;border-radius:2px 2px 0 0;transition:height 0.15s}
+.hist-bar-a{background:#378ADD}
+.hist-bar-b{background:#D85A30}
+.hist-count{position:absolute;font-size:10px;text-align:center;color:var(--text-secondary);transform:translateX(-50%)}
+.box-label{position:absolute;font-size:10px;font-weight:500;transform:translateX(-50%);white-space:nowrap}
+.box-label-top{top:-14px}
+.box-label-bot{bottom:-14px}
+.outlier-dot{position:absolute;width:10px;height:10px;border-radius:50%;border:1.5px solid;background:transparent;transform:translate(-50%,-50%);top:50%}
+.n-badge{font-size:12px;color:var(--text-tertiary);font-weight:400;margin-left:6px}
+:fullscreen body{display:flex;flex-direction:column;height:100vh;padding:1.5rem 2rem;justify-content:space-between;overflow:hidden}
+:fullscreen .data-row{margin-bottom:0.8rem}
+:fullscreen .data-col{padding:8px 14px}
+:fullscreen .data-col h3{margin-bottom:3px}
+:fullscreen .data-input{line-height:1.5;min-height:32px}
+:fullscreen .btn-row{margin-bottom:0.6rem}
+:fullscreen .main-area{flex:1;min-height:0}
+:fullscreen .charts-area{display:flex;flex-direction:column;justify-content:space-around}
+:fullscreen .chart-block{margin-bottom:0.5rem}
+:fullscreen .plot-container{height:18vh}
+:fullscreen .box-container{height:8vh}
+:fullscreen .subtitle{margin-bottom:0.8rem}
+</style>
+</head>
+<body>
+
+<h1>Explorador de dispersão</h1>
+<p class="subtitle">Cola ou edita os dados em cada caixa. Arrasta os pontos no dotplot para explorar o efeito na dispersão.</p>
+
+<div class="data-row">
+<div class="data-col">
+  <h3>Conjunto A <span class="n-badge" id="n-a"></span></h3>
+  <textarea class="data-input" id="input-a" spellcheck="false" rows="2"></textarea>
+  <div class="data-hint">Separa valores com espaços, vírgulas, tabs ou newlines. Usa ponto ou vírgula decimal.</div>
+</div>
+<div class="data-col">
+  <h3>Conjunto B <span class="n-badge" id="n-b"></span></h3>
+  <textarea class="data-input data-input-b" id="input-b" spellcheck="false" rows="2"></textarea>
+  <div class="data-hint">Separa valores com espaços, vírgulas, tabs ou newlines. Usa ponto ou vírgula decimal.</div>
+</div>
+</div>
+
+<div class="btn-row">
+<button id="btn-data" class="active">Dados</button>
+<button id="btn-dot" class="active">Dotplot</button>
+<button id="btn-hist">Histograma</button>
+<button id="btn-reset">Exemplo</button>
+<button id="btn-box" class="active">Boxplot</button>
+<label id="outlier-wrap" style="display:flex;align-items:center;gap:5px;margin-left:8px;font-size:14px;color:var(--text-secondary);cursor:pointer"><input type="checkbox" id="chk-outliers" style="accent-color:#378ADD;width:16px;height:16px;cursor:pointer"> Outliers</label>
+<label style="display:flex;align-items:center;gap:5px;margin-left:8px;font-size:14px;color:var(--text-secondary);cursor:pointer"><input type="checkbox" id="chk-sort" style="accent-color:#378ADD;width:16px;height:16px;cursor:pointer"> Ordenar</label>
+<button id="btn-fs" style="margin-left:auto" title="Ecrã inteiro">&#x26F6; Ecrã inteiro</button>
+<div class="slider-group" id="slider-wrap" style="display:none">
+<label for="slider-a" style="color:#185FA5">A:</label>
+<input type="range" id="slider-a" min="1" max="10" step="1" value="1" style="accent-color:#378ADD;width:90px">
+<span class="slider-val" id="slider-val-a" style="color:#185FA5">1</span>
+<label for="slider-b" style="color:#993C1D;margin-left:10px">B:</label>
+<input type="range" id="slider-b" min="1" max="10" step="1" value="1" style="accent-color:#D85A30;width:90px">
+<span class="slider-val" id="slider-val-b" style="color:#993C1D">1</span>
+</div>
+</div>
+
+<div class="main-area">
+<div class="charts-area">
+<div class="chart-block">
+  <div class="chart-label">Conjunto A</div>
+  <div class="plot-container" id="plot-a"></div>
+  <div class="axis-labels" id="axis-a"></div>
+  <div class="box-container" id="box-a"></div>
+</div>
+<div class="chart-block">
+  <div class="chart-label">Conjunto B</div>
+  <div class="plot-container" id="plot-b"></div>
+  <div class="axis-labels" id="axis-b"></div>
+  <div class="box-container" id="box-b"></div>
+</div>
+</div>
+<div class="stats-panel">
+  <div class="stats-card"><h3 style="color:#185FA5">Conjunto A</h3><div id="stats-a"></div></div>
+  <div class="stats-card"><h3 style="color:#993C1D">Conjunto B</h3><div id="stats-b"></div></div>
+</div>
+</div>
+
+
+<script>
+/* ---------- dados de exemplo (telemóveis) ---------- */
+const exampleA=[34.1,29.0,31.2,28.5,30.0,30.8,31.4,33.1,29.3,30.8,32.0,30.2,27.0,30.6,27.4,31.5,29.6,29.6,26.2,27.7];
+const exampleB=[32.8,28.9,25.7,30.5,30.1,35.9,18.2,31.1,27.0,41.8,20.1,11.0,25.9,29.6,35.3,28.4,32.6,49.2,27.6,38.3];
+
+let dataA=[...exampleA], dataB=[...exampleB];
+let mode='dot', showBox=true, showOutliers=false, sortData=false;
+let classWidthA=1, classWidthB=1;
+const PAD=30;
+
+/* ---------- elementos ---------- */
+const inputA=document.getElementById('input-a');
+const inputB=document.getElementById('input-b');
+const sliderA=document.getElementById('slider-a');
+const sliderValA=document.getElementById('slider-val-a');
+const sliderB=document.getElementById('slider-b');
+const sliderValB=document.getElementById('slider-val-b');
+const sliderWrap=document.getElementById('slider-wrap');
+
+/* ---------- parsing ---------- */
+function parseData(raw){
+  /* Aceita: espaço, tab, newline, ponto-e-vírgula como separadores.
+     Vírgula: se aparecer entre dígitos sem espaço (ex: "3,5") trata como decimal.
+     Se aparecer entre dígitos com espaço/tab antes ou depois, trata como separador.
+     Heurística: se a string contém ";" usa ";" como separador e "," como decimal.
+     Caso contrário, se contém "\t" ou "\n" usa-os como separador e "," como decimal.
+     Senão, decide se "," é separador ou decimal pelo contexto. */
+  if(!raw||!raw.trim()) return [];
+
+  let text=raw.trim();
+  let useCommaAsDecimal=false;
+
+  /* Se há ponto-e-vírgula, vírgula é sempre decimal */
+  if(text.includes(';')){
+    useCommaAsDecimal=true;
+    text=text.replace(/;/g,' ');
+  }
+  /* Se há tabs ou newlines mas não ";" decide pela vírgula */
+  else if(/[\t\n]/.test(text)){
+    useCommaAsDecimal=true;
+    text=text.replace(/[\t\n]+/g,' ');
+  }
+  /* Só vírgulas e espaços: heurística */
+  else if(text.includes(',')){
+    /* Se alguma vírgula tem dígito-vírgula-1ou2dígitos-fim/espaço → decimal */
+    const decPattern=/\d,\d{1,2}(?=\s|$)/;
+    /* Se alguma vírgula tem dígito-vírgula-espaço ou vírgula no fim → separador */
+    const sepPattern=/,\s|,$/;
+    if(decPattern.test(text)&&!sepPattern.test(text)){
+      useCommaAsDecimal=true;
+    }else{
+      /* trata como separador */
+      text=text.replace(/,/g,' ');
+    }
+  }
+
+  if(useCommaAsDecimal){
+    /* substitui vírgula decimal por ponto, mas só entre dígitos */
+    text=text.replace(/(\d),(\d)/g,'$1.$2');
+    /* vírgulas restantes são separadores */
+    text=text.replace(/,/g,' ');
+  }
+
+  const tokens=text.split(/\s+/).filter(t=>t.length>0);
+  const nums=[];
+  for(const t of tokens){
+    const n=parseFloat(t);
+    if(!isNaN(n)&&isFinite(n)) nums.push(Math.round(n*100)/100);
+  }
+  return nums;
+}
+
+/* ---------- sync textareas ↔ dataA/dataB ---------- */
+let suppressInputA=false, suppressInputB=false;
+
+function dataToText(arr){
+  return (sortData?[...arr].sort((a,b)=>a-b):arr).map(v=>v%1===0?v.toFixed(0):v.toFixed(1)).join('   ');
+}
+
+function syncTextareaFromData(){
+  suppressInputA=true; suppressInputB=true;
+  inputA.value=dataToText(dataA);
+  inputB.value=dataToText(dataB);
+  requestAnimationFrame(()=>{suppressInputA=false;suppressInputB=false;});
+}
+
+function handleInput(textarea,setter,errorClass){
+  const parsed=parseData(textarea.value);
+  if(parsed.length>=2){
+    textarea.classList.remove('error');
+    setter(parsed);
+    renderAll(false); /* false = don't overwrite textareas */
+  }else if(textarea.value.trim().length>0){
+    textarea.classList.add('error');
+  }
+}
+
+inputA.addEventListener('input',()=>{if(!suppressInputA) handleInput(inputA,d=>{dataA=d;});});
+inputB.addEventListener('input',()=>{if(!suppressInputB) handleInput(inputB,d=>{dataB=d;});});
+
+/* ---------- range dinâmico ---------- */
+function dynamicRange(){
+  const all=[...dataA,...dataB];
+  const mn=Math.min(...all), mx=Math.max(...all);
+  const span=mx-mn||1;
+  const margin=Math.max(span*0.08,1);
+  return[mn-margin, mx+margin];
+}
+
+function valToX(v,r,w){return PAD+(v-r[0])/(r[1]-r[0])*(w-2*PAD);}
+function xToVal(x,r,w){return r[0]+(x-PAD)/(w-2*PAD)*(r[1]-r[0]);}
+function percentile(a,p){const s=[...a].sort((x,y)=>x-y);const i=(s.length-1)*p/100;const lo=Math.floor(i),hi=Math.ceil(i);return lo===hi?s[lo]:s[lo]+(i-lo)*(s[hi]-s[lo]);}
+function mean(a){return a.reduce((s,v)=>s+v,0)/a.length;}
+function stddev(a){const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));}
+
+/* ---------- render stats ---------- */
+function renderStats(){
+  const rows=(data,cls)=>{
+    if(data.length<2) return '<div class="stat-row"><span class="stat-label" style="font-style:italic">mín. 2 valores</span></div>';
+    const m=mean(data),s=stddev(data),q1=percentile(data,25),med=percentile(data,50),q3=percentile(data,75);
+    return[['Média (x̅)',m],['Desvio padrão (s)',s],['Mínimo',Math.min(...data)],['Q₁',q1],['Mediana (x̃)',med],['Q₃',q3],['Máximo',Math.max(...data)]].map(([l,v])=>`<div class="stat-row"><span class="stat-label">${l}</span><span class="stat-val ${cls}">${v.toFixed(2)}</span></div>`).join('');
+  };
+  document.getElementById('stats-a').innerHTML=rows(dataA,'stat-val-a');
+  document.getElementById('stats-b').innerHTML=rows(dataB,'stat-val-b');
+  document.getElementById('n-a').textContent='(n = '+dataA.length+')';
+  document.getElementById('n-b').textContent='(n = '+dataB.length+')';
+}
+
+/* ---------- render axis ---------- */
+function renderAxis(id,range){
+  const el=document.getElementById(id);
+  const span=range[1]-range[0];
+  /* escolhe step "bonito" */
+  const raw=span/10;
+  const mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  const residual=raw/mag;
+  const nice=residual<=1.5?1:residual<=3?2:residual<=7?5:10;
+  const step=nice*mag;
+  const ticks=[];
+  for(let v=Math.ceil(range[0]/step)*step;v<=range[1];v+=step) ticks.push(Math.round(v*1000)/1000);
+  el.innerHTML=ticks.map(t=>`<span>${t}</span>`).join('');
+}
+
+/* ---------- render boxplot ---------- */
+function renderBoxplot(id,data,range,color,lightColor){
+  const el=document.getElementById(id);
+  if(data.length<4){el.innerHTML='';return;}
+  const w=el.parentElement.querySelector('.plot-container').offsetWidth;
+  const q1=percentile(data,25),med=percentile(data,50),q3=percentile(data,75);
+  const iqr=q3-q1;
+  const mn=Math.min(...data),mx=Math.max(...data);
+  const x=v=>valToX(v,range,w);
+  let wLow=mn,wHigh=mx;
+  let outliers=[];
+  if(showOutliers){
+    const fence1=q1-1.5*iqr, fence3=q3+1.5*iqr;
+    const sorted=[...data].sort((a,b)=>a-b);
+    wLow=sorted.find(v=>v>=fence1)||mn;
+    wHigh=[...sorted].reverse().find(v=>v<=fence3)||mx;
+    outliers=sorted.filter(v=>v<fence1||v>fence3);
+  }
+  let html=`
+    <div style="position:absolute;top:50%;left:${x(wLow)}px;width:${x(q1)-x(wLow)}px;height:1.5px;background:${color};transform:translateY(-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(q3)}px;width:${x(wHigh)-x(q3)}px;height:1.5px;background:${color};transform:translateY(-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(wLow)}px;width:1.5px;height:22px;background:${color};transform:translate(-50%,-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(wHigh)}px;width:1.5px;height:22px;background:${color};transform:translate(-50%,-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(q1)}px;width:${x(q3)-x(q1)}px;height:30px;background:${lightColor};border:1.5px solid ${color};border-radius:3px;transform:translateY(-50%)"></div>
+    <div style="position:absolute;top:50%;left:${x(med)}px;width:2px;height:30px;background:${color};transform:translate(-50%,-50%)"></div>`;
+  outliers.forEach(v=>{
+    html+=`<div class="outlier-dot" style="left:${x(v)}px;border-color:${color}" title="Outlier: ${v.toFixed(1)}"></div>`;
+  });
+  html+=`<div class="box-label box-label-bot" style="left:${x(wLow)}px;color:${color}">${wLow.toFixed(1)}</div>`;
+  html+=`<div class="box-label box-label-bot" style="left:${x(q1)}px;color:${color}">${q1.toFixed(1)}</div>`;
+  html+=`<div class="box-label box-label-bot" style="left:${x(med)}px;color:${color}">${med.toFixed(1)}</div>`;
+  html+=`<div class="box-label box-label-bot" style="left:${x(q3)}px;color:${color}">${q3.toFixed(1)}</div>`;
+  html+=`<div class="box-label box-label-bot" style="left:${x(wHigh)}px;color:${color}">${wHigh.toFixed(1)}</div>`;
+  el.innerHTML=html;
+}
+
+/* ---------- drag ---------- */
+let dragInfo=null;
+
+function renderDots(id,data,range,dotClass,setData){
+  const el=document.getElementById(id);
+  el.innerHTML='';
+  if(data.length<1) return;
+  const w=el.offsetWidth,h=el.offsetHeight;
+  const m=mean(data);
+  const mLine=document.createElement('div');
+  mLine.className='mean-line '+(dotClass==='dot-a'?'mean-line-a':'mean-line-b');
+  mLine.style.left=valToX(m,range,w)+'px';
+  el.appendChild(mLine);
+  const mLabel=document.createElement('div');
+  mLabel.className='mean-label '+(dotClass==='dot-a'?'mean-label-a':'mean-label-b');
+  mLabel.style.left=valToX(m,range,w)+'px';
+  mLabel.textContent='x̅ = '+m.toFixed(1);
+  el.appendChild(mLabel);
+  const sorted=[...data].map((v,i)=>({v,i})).sort((a,b)=>a.v-b.v);
+  const counter={};
+  sorted.forEach(d=>{
+    const k=Math.round(d.v*2);
+    counter[k]=(counter[k]||0)+1;
+    const dot=document.createElement('div');
+    dot.className='dot '+dotClass;
+    dot.style.left=valToX(d.v,range,w)+'px';
+    dot.style.top=Math.max(7,h-12-(counter[k]-1)*16)+'px';
+    dot.dataset.idx=d.i;
+    dot.title=d.v.toFixed(1);
+    dot.addEventListener('mousedown',e=>{
+      e.preventDefault();
+      dragInfo={el,idx:d.i,dotClass,setData,data,range,w};
+      dot.classList.add('dragging');
+    });
+    el.appendChild(dot);
+  });
+}
+
+document.addEventListener('mousemove',e=>{
+  if(!dragInfo) return;
+  const rect=dragInfo.el.getBoundingClientRect();
+  const range=dynamicRange();
+  const w=dragInfo.el.offsetWidth;
+  let nv=xToVal(e.clientX-rect.left,range,w);
+  nv=Math.round(nv*10)/10;
+  nv=Math.max(range[0],Math.min(range[1],nv));
+  dragInfo.data[dragInfo.idx]=nv;
+  dragInfo.setData([...dragInfo.data]);
+  renderAll(true);
+});
+document.addEventListener('mouseup',()=>{if(dragInfo){document.querySelectorAll('.dragging').forEach(d=>d.classList.remove('dragging'));dragInfo=null;}});
+
+/* ---------- render histogram ---------- */
+function renderHistogram(id,data,range,barClass,binW){
+  const el=document.getElementById(id);
+  el.innerHTML='';
+  if(data.length<1) return;
+  const w=el.offsetWidth,h=el.offsetHeight;
+  const dataMin=Math.min(...data),dataMax=Math.max(...data);
+  const k=Math.max(1,Math.ceil((dataMax-dataMin)/binW));
+  const binStart=dataMin;
+  const bins=Array(k).fill(0);
+  data.forEach(v=>{let b=Math.floor((v-binStart)/binW);if(b>=k)b=k-1;if(b<0)b=0;bins[b]++;});
+  const maxB=Math.max(...bins,1);
+  const m=mean(data);
+  bins.forEach((c,i)=>{
+    const lx=valToX(binStart+i*binW,range,w);
+    const rx=valToX(binStart+(i+1)*binW,range,w);
+    const bar=document.createElement('div');
+    bar.className='hist-bar '+barClass;
+    bar.style.left=lx+'px';
+    bar.style.width=Math.max(1,rx-lx-1)+'px';
+    bar.style.height=(c/maxB*(h-16))+'px';
+    bar.title='['+(binStart+i*binW).toFixed(1)+', '+(binStart+(i+1)*binW).toFixed(1)+'[: '+c;
+    el.appendChild(bar);
+    if(c>0){
+      const label=document.createElement('div');
+      label.className='hist-count';
+      label.style.left=((lx+rx)/2)+'px';
+      label.style.bottom=(c/maxB*(h-16)+2)+'px';
+      label.textContent=c;
+      el.appendChild(label);
+    }
+  });
+  const mLine=document.createElement('div');
+  mLine.className='mean-line '+(barClass==='hist-bar-a'?'mean-line-a':'mean-line-b');
+  mLine.style.left=valToX(m,range,w)+'px';
+  el.appendChild(mLine);
+  const mLabel=document.createElement('div');
+  mLabel.className='mean-label '+(barClass==='hist-bar-a'?'mean-label-a':'mean-label-b');
+  mLabel.style.left=valToX(m,range,w)+'px';
+  mLabel.textContent='x̅ = '+m.toFixed(1);
+  el.appendChild(mLabel);
+}
+
+/* ---------- render all ---------- */
+function renderAll(updateTextareas){
+  if(dataA.length<2&&dataB.length<2) return;
+  const range=dynamicRange();
+  if(updateTextareas!==false) syncTextareaFromData();
+  renderStats();
+  if(mode==='dot'){
+    renderDots('plot-a',dataA,range,'dot-a',d=>{dataA=d;});
+    renderDots('plot-b',dataB,range,'dot-b',d=>{dataB=d;});
+  }else{
+    renderHistogram('plot-a',dataA,range,'hist-bar-a',classWidthA);
+    renderHistogram('plot-b',dataB,range,'hist-bar-b',classWidthB);
+  }
+  if(showBox){
+    document.getElementById('box-a').style.display='';
+    document.getElementById('box-b').style.display='';
+    renderBoxplot('box-a',dataA,range,'#185FA5','rgba(55,138,221,0.15)');
+    renderBoxplot('box-b',dataB,range,'#993C1D','rgba(216,90,48,0.15)');
+  }else{
+    document.getElementById('box-a').style.display='none';
+    document.getElementById('box-a').innerHTML='';
+    document.getElementById('box-b').style.display='none';
+    document.getElementById('box-b').innerHTML='';
+  }
+  renderAxis('axis-a',range);renderAxis('axis-b',range);
+}
+
+/* ---------- botões ---------- */
+document.getElementById('btn-data').addEventListener('click',()=>{
+  const row=document.querySelector('.data-row');
+  const btn=document.getElementById('btn-data');
+  row.classList.toggle('collapsed');
+  btn.classList.toggle('active',!row.classList.contains('collapsed'));
+  setTimeout(()=>renderAll(false),310);
+});
+document.getElementById('btn-dot').addEventListener('click',()=>{mode='dot';document.getElementById('btn-dot').classList.add('active');document.getElementById('btn-hist').classList.remove('active');sliderWrap.style.display='none';renderAll();});
+document.getElementById('btn-hist').addEventListener('click',()=>{mode='hist';document.getElementById('btn-hist').classList.add('active');document.getElementById('btn-dot').classList.remove('active');sliderWrap.style.display='flex';renderAll();});
+document.getElementById('btn-reset').addEventListener('click',()=>{dataA=[...exampleA];dataB=[...exampleB];inputA.classList.remove('error');inputB.classList.remove('error');renderAll(true);});
+document.getElementById('btn-box').addEventListener('click',()=>{showBox=!showBox;document.getElementById('btn-box').classList.toggle('active',showBox);document.getElementById('outlier-wrap').style.display=showBox?'flex':'none';renderAll();});
+document.getElementById('chk-outliers').addEventListener('change',function(){showOutliers=this.checked;renderAll();});
+document.getElementById('chk-sort').addEventListener('change',function(){sortData=this.checked;renderAll(true);});
+sliderA.addEventListener('input',()=>{classWidthA=parseInt(sliderA.value);sliderValA.textContent=classWidthA;renderAll();});
+sliderB.addEventListener('input',()=>{classWidthB=parseInt(sliderB.value);sliderValB.textContent=classWidthB;renderAll();});
+document.getElementById('btn-fs').addEventListener('click',()=>{
+  const el=document.documentElement;
+  if(!document.fullscreenElement){el.requestFullscreen().then(()=>setTimeout(renderAll,100)).catch(()=>{});}
+  else{document.exitFullscreen();}
+});
+document.addEventListener('fullscreenchange',()=>{
+  const btn=document.getElementById('btn-fs');
+  btn.innerHTML=document.fullscreenElement?'&#x26F6; Sair':'&#x26F6; Ecrã inteiro';
+  setTimeout(renderAll,100);
+});
+
+/* ---------- arranque ---------- */
+syncTextareaFromData();
+renderAll(false);
+window.addEventListener('resize',()=>renderAll(false));
+</script>
+</body>
+</html>

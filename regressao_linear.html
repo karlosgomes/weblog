@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regressão linear — Explorador</title>
+<style>
+:root{--bg-primary:#ffffff;--bg-secondary:#f5f5f4;--text-primary:#1a1a1a;--text-secondary:#6b6b6b;--text-tertiary:#9a9a9a;--border:#e0e0e0;--border-light:#eeeeee;--accent:#2E7D32;--accent-light:#4CAF50;--accent-bg:rgba(46,125,50,0.08);--dot:#1565C0;--dot-border:#0D47A1;--line-color:#C62828;--font-sans:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--font-mono:'SF Mono','Cascadia Code','Fira Code',monospace;--radius:8px;--radius-lg:12px}
+@media(prefers-color-scheme:dark){:root{--bg-primary:#1e1e1e;--bg-secondary:#2a2a2a;--text-primary:#e4e4e4;--text-secondary:#a0a0a0;--text-tertiary:#707070;--border:#3a3a3a;--border-light:#333333;--accent:#66BB6A;--accent-light:#81C784;--accent-bg:rgba(102,187,106,0.12);--dot:#64B5F6;--dot-border:#42A5F5;--line-color:#EF5350}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--text-primary);background:var(--bg-primary);padding:2rem;max-width:1100px;margin:0 auto;font-size:15px}
+h1{font-size:22px;font-weight:500;margin-bottom:0.25rem}
+.subtitle{font-size:15px;color:var(--text-secondary);margin-bottom:1.5rem}
+
+/* --- data row --- */
+.data-row{display:flex;gap:24px;margin-bottom:1.5rem;overflow:hidden;max-height:300px;transition:max-height 0.3s ease,margin-bottom 0.3s ease,opacity 0.3s ease}
+.data-row.collapsed{max-height:0;margin-bottom:0;opacity:0;pointer-events:none}
+.data-col{flex:1;background:var(--bg-secondary);border-radius:var(--radius-lg);padding:12px 16px;display:flex;flex-direction:column}
+.data-col h3{font-size:15px;font-weight:500;margin-bottom:6px;color:var(--text-secondary)}
+.data-input{font-size:13px;line-height:1.8;font-family:var(--font-mono);color:var(--text-primary);background:transparent;border:1px dashed var(--border);border-radius:var(--radius);padding:6px 8px;resize:vertical;min-height:42px;width:100%;outline:none;transition:border-color 0.2s}
+.data-input:focus{border-color:var(--dot);border-style:solid}
+.data-input.error{border-color:#c44;border-style:solid}
+.data-hint{font-size:11px;color:var(--text-tertiary);margin-top:4px}
+.n-badge{font-size:12px;color:var(--text-tertiary);font-weight:400;margin-left:6px}
+.data-warn{font-size:12px;color:#c44;margin-top:4px;min-height:16px}
+
+/* --- buttons --- */
+.btn-row{display:flex;gap:8px;margin-bottom:1rem;align-items:center;flex-wrap:wrap}
+.btn-row button{font-size:14px;padding:7px 16px;border:0.5px solid var(--border);border-radius:var(--radius);background:transparent;color:var(--text-primary);cursor:pointer;transition:background 0.15s}
+.btn-row button:hover{background:var(--bg-secondary)}
+.btn-row button.active{background:var(--accent-bg);color:var(--accent);border-color:var(--accent-light)}
+
+/* --- main layout --- */
+.main-area{display:flex;gap:20px}
+.chart-area{flex:1;min-width:0}
+.stats-panel{width:210px;flex-shrink:0}
+
+/* --- scatter --- */
+.scatter-wrap{position:relative;width:100%;padding-bottom:70%;border:0.5px solid var(--border);border-radius:var(--radius);overflow:visible;background:var(--bg-primary)}
+.scatter-svg{position:absolute;top:0;left:0;width:100%;height:100%;overflow:visible}
+.scatter-dot{cursor:grab;transition:r 0.1s}
+.scatter-dot:hover{r:7;filter:brightness(1.15)}
+.scatter-dot.dragging{cursor:grabbing;r:8;filter:brightness(1.3)}
+
+/* --- stats --- */
+.stats-card{background:var(--bg-secondary);border-radius:var(--radius-lg);padding:12px 16px;margin-bottom:12px}
+.stats-card h3{font-size:14px;font-weight:500;margin-bottom:8px;color:var(--accent)}
+.stat-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0;border-bottom:0.5px solid var(--border-light)}
+.stat-row:last-child{border-bottom:none}
+.stat-label{color:var(--text-secondary)}
+.stat-val{font-weight:500;font-family:var(--font-mono);color:var(--text-primary)}
+.eq-display{font-family:var(--font-mono);font-size:14px;padding:8px;background:var(--bg-primary);border-radius:var(--radius);margin-bottom:8px;text-align:center;color:var(--line-color);border:0.5px solid var(--border-light);min-height:34px;display:flex;align-items:center;justify-content:center}
+
+/* --- fullscreen --- */
+:fullscreen body{display:flex;flex-direction:column;height:100vh;padding:1.5rem 2rem;justify-content:space-between;overflow:hidden}
+:fullscreen .data-row{margin-bottom:0.8rem}
+:fullscreen .data-col{padding:8px 14px}
+:fullscreen .btn-row{margin-bottom:0.6rem}
+:fullscreen .main-area{flex:1;min-height:0}
+:fullscreen .scatter-wrap{padding-bottom:0;height:100%}
+:fullscreen .subtitle{margin-bottom:0.8rem}
+</style>
+</head>
+<body>
+
+<h1>Regressão linear</h1>
+<p class="subtitle">Cola ou edita os dados em cada caixa. Arrasta os pontos no gráfico para explorar o efeito na reta de regressão.</p>
+
+<div class="data-row" id="data-row">
+<div class="data-col" style="flex:1">
+  <h3>Dados (X , Y) <span class="n-badge" id="n-pairs"></span></h3>
+  <textarea class="data-input" id="input-pairs" spellcheck="false" rows="4" style="min-height:60px"></textarea>
+  <div class="data-hint">Um par por linha: [label]  X  Y — separados por tab, ; ou espaço. O label é opcional. Ex: Portugal  30000  81.5</div>
+  <div class="data-warn" id="data-warn"></div>
+</div>
+</div>
+
+<div class="btn-row">
+<button id="btn-data" class="active">Dados</button>
+<button id="btn-line">Reta</button>
+<button id="btn-reset">Exemplo</button>
+<button id="btn-fs" style="margin-left:auto" title="Ecrã inteiro">&#x26F6; Ecrã inteiro</button>
+</div>
+
+<div class="main-area">
+<div class="chart-area">
+  <div class="scatter-wrap" id="scatter-wrap">
+    <svg class="scatter-svg" id="scatter-svg"></svg>
+  </div>
+</div>
+<div class="stats-panel">
+  <div class="stats-card">
+    <h3>Regressão</h3>
+    <div class="eq-display" id="eq-display">—</div>
+    <div id="stats-reg"></div>
+  </div>
+  <div class="stats-card">
+    <h3>Variável X</h3>
+    <div id="stats-x"></div>
+  </div>
+  <div class="stats-card">
+    <h3>Variável Y</h3>
+    <div id="stats-y"></div>
+  </div>
+</div>
+</div>
+
+<script>
+/* ========== dados de exemplo ========== */
+const exampleX=[1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5];
+const exampleY=[2.8, 3.1, 4.2, 3.9, 5.1, 5.8, 5.5, 6.7, 7.0, 6.4, 7.9, 8.2, 7.6, 9.1, 9.5];
+const exampleLabels=['','','','','','','','','','','','','','',''];
+
+let dataX=[...exampleX], dataY=[...exampleY], dataLabels=[...exampleLabels];
+let showLine=false;
+
+/* ========== elementos ========== */
+const inputPairs=document.getElementById('input-pairs');
+const svg=document.getElementById('scatter-svg');
+const warnEl=document.getElementById('data-warn');
+
+/* ========== parsing de pares [label] X Y ========== */
+/*  Cada linha: [label opcional]  X  Y
+    Separador de colunas: tab > ; > espaço(s).
+    Vírgula decimal quando tab ou ; é separador.
+    O label é qualquer token inicial que não seja numérico. */
+function splitLine(line){
+  /* retorna array de tokens pela prioridade de separador */
+  if(line.includes('\t')) return line.split('\t').map(s=>s.trim()).filter(s=>s);
+  if(line.includes(';'))  return line.split(';').map(s=>s.trim()).filter(s=>s);
+  return line.split(/\s+/).map(s=>s.trim()).filter(s=>s);
+}
+
+function fixDecimal(s){
+  /* substitui vírgula decimal por ponto */
+  return s.replace(/(\d),(\d)/g,'$1.$2');
+}
+
+function parsePairs(raw){
+  if(!raw||!raw.trim()) return {x:[],y:[],labels:[]};
+  const lines=raw.trim().split(/\n/);
+  const xs=[], ys=[], labels=[];
+  /* detectar se separador global é tab ou ; (para saber tratar , como decimal) */
+  const hasTab=raw.includes('\t');
+  const hasSemicolon=raw.includes(';');
+  const commaIsDecimal=hasTab||hasSemicolon;
+
+  for(const rawLine of lines){
+    const line=rawLine.trim();
+    if(!line) continue;
+    let parts=splitLine(line);
+    /* se vírgula é decimal, converter */
+    if(commaIsDecimal) parts=parts.map(fixDecimal);
+
+    /* separar label (tokens não numéricos no início) dos valores numéricos */
+    let label='';
+    const nums=[];
+    for(const p of parts){
+      const n=parseFloat(p);
+      if(!isNaN(n)&&isFinite(n)){
+        nums.push(Math.round(n*100)/100);
+      } else if(nums.length===0){
+        /* ainda não encontrámos números → faz parte do label */
+        label+=(label?' ':'')+p;
+      }
+      /* tokens não numéricos depois dos números são ignorados */
+    }
+    if(nums.length>=2){
+      xs.push(nums[0]);
+      ys.push(nums[1]);
+      labels.push(label);
+    }
+  }
+  return {x:xs, y:ys, labels};
+}
+
+/* ========== sync textarea ========== */
+let suppressInput=false;
+
+function pairsToText(xs,ys,lbls){
+  const n=Math.min(xs.length,ys.length);
+  const lines=[];
+  const fmt=v=>v%1===0?v.toFixed(0):v.toFixed(2);
+  for(let i=0;i<n;i++){
+    const lbl=lbls[i]||'';
+    lines.push((lbl?lbl+'\t':'')+fmt(xs[i])+'\t'+fmt(ys[i]));
+  }
+  return lines.join('\n');
+}
+
+function syncTextarea(){
+  suppressInput=true;
+  inputPairs.value=pairsToText(dataX,dataY,dataLabels);
+  requestAnimationFrame(()=>{suppressInput=false;});
+}
+
+function handlePairsInput(){
+  if(suppressInput) return;
+  const {x,y,labels}=parsePairs(inputPairs.value);
+  if(x.length>=2){
+    inputPairs.classList.remove('error');
+    dataX=x; dataY=y; dataLabels=labels;
+    renderAll(false);
+  } else if(inputPairs.value.trim().length>0){
+    inputPairs.classList.add('error');
+  }
+}
+inputPairs.addEventListener('input',handlePairsInput);
+inputPairs.addEventListener('dblclick',()=>inputPairs.select());
+
+/* ========== estatísticas ========== */
+function mean(a){return a.reduce((s,v)=>s+v,0)/a.length;}
+function stddev(a){const m=mean(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1));}
+
+function regression(x,y){
+  const n=Math.min(x.length,y.length);
+  if(n<2) return null;
+  const mx=mean(x.slice(0,n)), my=mean(y.slice(0,n));
+  let sxx=0,sxy=0;
+  for(let i=0;i<n;i++){
+    sxx+=(x[i]-mx)**2;
+    sxy+=(x[i]-mx)*(y[i]-my);
+  }
+  if(sxx===0) return null;
+  const b=sxy/sxx;
+  const a=my-b*mx;
+  /* correlação */
+  let syy=0;
+  for(let i=0;i<n;i++) syy+=(y[i]-my)**2;
+  const r=(syy===0||sxx===0)?0:sxy/Math.sqrt(sxx*syy);
+  return {a,b,r,r2:r*r,n,mx,my};
+}
+
+/* ========== eixos: nice ticks ========== */
+function niceRange(mn,mx){
+  if(mn===mx){mn-=1;mx+=1;}
+  const span=mx-mn;
+  const margin=span*0.08||1;
+  return[mn-margin,mx+margin];
+}
+
+function niceTicks(lo,hi,target){
+  const raw=(hi-lo)/target;
+  const mag=Math.pow(10,Math.floor(Math.log10(raw)));
+  const res=raw/mag;
+  const nice=res<=1.5?1:res<=3?2:res<=7?5:10;
+  const step=nice*mag;
+  const ticks=[];
+  for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step) ticks.push(Math.round(v*1e8)/1e8);
+  return {ticks,step};
+}
+
+/* ========== render ========== */
+const MARGIN={top:20,right:20,bottom:40,left:50};
+
+function renderAll(updateTextareas){
+  const n=Math.min(dataX.length,dataY.length);
+  if(n<2) return;
+  if(updateTextareas!==false) syncTextarea();
+  renderStats(n);
+  renderScatter(n);
+}
+
+function renderStats(n){
+  const x=dataX.slice(0,n), y=dataY.slice(0,n);
+  const reg=regression(dataX,dataY);
+
+  /* equação */
+  const eqEl=document.getElementById('eq-display');
+  if(reg&&showLine){
+    const sign=reg.a>=0?'+ '+reg.a.toFixed(2):'− '+Math.abs(reg.a).toFixed(2);
+    eqEl.textContent='y = '+reg.b.toFixed(4)+'x '+sign;
+  } else {
+    eqEl.textContent='—';
+  }
+
+  /* regressão */
+  const regEl=document.getElementById('stats-reg');
+  if(reg){
+    regEl.innerHTML=[
+      ['r',reg.r.toFixed(4)],
+      ['r²',reg.r2.toFixed(4)],
+      ['Declive (b)',reg.b.toFixed(4)],
+      ['Ordenada (a)',reg.a.toFixed(4)],
+      ['n',reg.n]
+    ].map(([l,v])=>`<div class="stat-row"><span class="stat-label">${l}</span><span class="stat-val">${v}</span></div>`).join('');
+  } else {
+    regEl.innerHTML='<div class="stat-row"><span class="stat-label" style="font-style:italic">mín. 2 pares</span></div>';
+  }
+
+  /* X e Y */
+  function varStats(arr,id){
+    const el=document.getElementById(id);
+    if(arr.length<2){el.innerHTML='';return;}
+    const m=mean(arr),s=stddev(arr);
+    el.innerHTML=[
+      ['Média',m.toFixed(2)],
+      ['Desvio padrão',s.toFixed(2)],
+      ['Mínimo',Math.min(...arr).toFixed(2)],
+      ['Máximo',Math.max(...arr).toFixed(2)],
+      ['n',arr.length]
+    ].map(([l,v])=>`<div class="stat-row"><span class="stat-label">${l}</span><span class="stat-val">${v}</span></div>`).join('');
+  }
+  varStats(x,'stats-x');
+  varStats(y,'stats-y');
+
+  document.getElementById('n-pairs').textContent='(n = '+n+')';
+  warnEl.textContent='';
+}
+
+/* ========== scatter plot (SVG) ========== */
+let dragIdx=null;
+
+function renderScatter(n){
+  const wrap=document.getElementById('scatter-wrap');
+  const W=wrap.offsetWidth, H=wrap.offsetHeight;
+  const pw=W-MARGIN.left-MARGIN.right;
+  const ph=H-MARGIN.top-MARGIN.bottom;
+
+  const x=dataX.slice(0,n), y=dataY.slice(0,n);
+  const [xLo,xHi]=niceRange(Math.min(...x),Math.max(...x));
+  const [yLo,yHi]=niceRange(Math.min(...y),Math.max(...y));
+
+  const sx=v=>MARGIN.left+(v-xLo)/(xHi-xLo)*pw;
+  const sy=v=>MARGIN.top+(1-(v-yLo)/(yHi-yLo))*ph;
+  const invX=px=>(px-MARGIN.left)/pw*(xHi-xLo)+xLo;
+  const invY=py=>(1-(py-MARGIN.top)/ph)*(yHi-yLo)+yLo;
+
+  let html='';
+
+  /* grid + eixos */
+  const xt=niceTicks(xLo,xHi,8);
+  const yt=niceTicks(yLo,yHi,6);
+
+  xt.ticks.forEach(v=>{
+    const px=sx(v);
+    html+=`<line x1="${px}" y1="${MARGIN.top}" x2="${px}" y2="${H-MARGIN.bottom}" stroke="var(--border-light)" stroke-width="0.5"/>`;
+    html+=`<text x="${px}" y="${H-MARGIN.bottom+16}" text-anchor="middle" fill="var(--text-tertiary)" font-size="11">${parseFloat(v.toFixed(6))}</text>`;
+  });
+  yt.ticks.forEach(v=>{
+    const py=sy(v);
+    html+=`<line x1="${MARGIN.left}" y1="${py}" x2="${W-MARGIN.right}" y2="${py}" stroke="var(--border-light)" stroke-width="0.5"/>`;
+    html+=`<text x="${MARGIN.left-8}" y="${py+4}" text-anchor="end" fill="var(--text-tertiary)" font-size="11">${parseFloat(v.toFixed(6))}</text>`;
+  });
+
+  /* eixos */
+  html+=`<line x1="${MARGIN.left}" y1="${H-MARGIN.bottom}" x2="${W-MARGIN.right}" y2="${H-MARGIN.bottom}" stroke="var(--border)" stroke-width="1"/>`;
+  html+=`<line x1="${MARGIN.left}" y1="${MARGIN.top}" x2="${MARGIN.left}" y2="${H-MARGIN.bottom}" stroke="var(--border)" stroke-width="1"/>`;
+
+  /* labels */
+  html+=`<text x="${MARGIN.left+pw/2}" y="${H-4}" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="500">X</text>`;
+  html+=`<text x="14" y="${MARGIN.top+ph/2}" text-anchor="middle" fill="var(--text-secondary)" font-size="13" font-weight="500" transform="rotate(-90,14,${MARGIN.top+ph/2})">Y</text>`;
+
+  /* reta de regressão */
+  if(showLine){
+    const reg=regression(dataX,dataY);
+    if(reg){
+      const yAtXlo=reg.b*xLo+reg.a;
+      const yAtXhi=reg.b*xHi+reg.a;
+      html+=`<line x1="${sx(xLo)}" y1="${sy(yAtXlo)}" x2="${sx(xHi)}" y2="${sy(yAtXhi)}" stroke="var(--line-color)" stroke-width="2" stroke-dasharray="6,3" opacity="0.8"/>`;
+    }
+  }
+
+  /* pontos */
+  for(let i=0;i<n;i++){
+    html+=`<circle class="scatter-dot" data-idx="${i}" cx="${sx(x[i])}" cy="${sy(y[i])}" r="6" fill="var(--dot)" stroke="var(--dot-border)" stroke-width="1.5"/>`;
+  }
+
+  /* grupo do tooltip (renderizado por cima de tudo) */
+  html+=`<g id="svg-tooltip" visibility="hidden">
+    <rect id="tt-bg" rx="4" ry="4" fill="var(--bg-secondary)" stroke="var(--border)" stroke-width="0.5"/>
+    <text id="tt-text" font-size="12" font-family="var(--font-mono)" fill="var(--text-primary)" text-anchor="middle" dominant-baseline="central"></text>
+  </g>`;
+
+  svg.innerHTML=html;
+
+  /* tooltip + drag */
+  const ttGroup=document.getElementById('svg-tooltip');
+  const ttBg=document.getElementById('tt-bg');
+  const ttText=document.getElementById('tt-text');
+
+  function showTooltip(dot,i){
+    const cx=parseFloat(dot.getAttribute('cx'));
+    const cy=parseFloat(dot.getAttribute('cy'));
+    const lbl=dataLabels[i]||'';
+    const coords='('+x[i].toFixed(2)+' ; '+y[i].toFixed(2)+')';
+    const label=lbl?(lbl+'  '+coords):coords;
+    ttText.textContent=label;
+    /* medir o texto para dimensionar o fundo */
+    const bbox=ttText.getBBox();
+    const padX=8, padY=4;
+    const tw=bbox.width+padX*2;
+    const th=bbox.height+padY*2;
+    /* posicionar acima do ponto; se muito perto do topo, colocar abaixo */
+    const above=cy-14-th;
+    const tipY=above>=0?cy-14:cy+14+th;
+    let tipX=cx;
+    /* evitar sair dos lados */
+    if(tipX-tw/2<MARGIN.left) tipX=MARGIN.left+tw/2;
+    if(tipX+tw/2>W-MARGIN.right) tipX=W-MARGIN.right-tw/2;
+    ttBg.setAttribute('x',tipX-tw/2);
+    ttBg.setAttribute('y',tipY-th/2);
+    ttBg.setAttribute('width',tw);
+    ttBg.setAttribute('height',th);
+    ttText.setAttribute('x',tipX);
+    ttText.setAttribute('y',tipY);
+    ttGroup.setAttribute('visibility','visible');
+  }
+
+  function hideTooltip(){ ttGroup.setAttribute('visibility','hidden'); }
+
+  svg.querySelectorAll('.scatter-dot').forEach(dot=>{
+    const i=parseInt(dot.dataset.idx);
+    dot.addEventListener('mousedown',e=>{
+      e.preventDefault();
+      dragIdx=i;
+      dot.classList.add('dragging');
+    });
+    dot.addEventListener('mouseenter',()=>showTooltip(dot,i));
+    dot.addEventListener('mouseleave',()=>{ if(dragIdx===null) hideTooltip(); });
+  });
+
+  /* guardar inversas para drag */
+  svg._invX=invX; svg._invY=invY;
+  svg._xRange=[xLo,xHi]; svg._yRange=[yLo,yHi];
+  svg._n=n;
+}
+
+document.addEventListener('mousemove',e=>{
+  if(dragIdx===null) return;
+  const rect=svg.getBoundingClientRect();
+  const px=e.clientX-rect.left;
+  const py=e.clientY-rect.top;
+  let nx=svg._invX(px);
+  let ny=svg._invY(py);
+  nx=Math.round(nx*100)/100;
+  ny=Math.round(ny*100)/100;
+  nx=Math.max(svg._xRange[0],Math.min(svg._xRange[1],nx));
+  ny=Math.max(svg._yRange[0],Math.min(svg._yRange[1],ny));
+  dataX[dragIdx]=nx;
+  dataY[dragIdx]=ny;
+  renderAll(true);
+});
+
+document.addEventListener('mouseup',()=>{
+  if(dragIdx!==null){
+    svg.querySelectorAll('.dragging').forEach(d=>d.classList.remove('dragging'));
+    dragIdx=null;
+  }
+});
+
+/* ========== botões ========== */
+document.getElementById('btn-data').addEventListener('click',()=>{
+  const row=document.getElementById('data-row');
+  const btn=document.getElementById('btn-data');
+  row.classList.toggle('collapsed');
+  btn.classList.toggle('active',!row.classList.contains('collapsed'));
+  setTimeout(()=>renderAll(false),310);
+});
+
+document.getElementById('btn-line').addEventListener('click',()=>{
+  showLine=!showLine;
+  document.getElementById('btn-line').classList.toggle('active',showLine);
+  renderAll(false);
+});
+
+document.getElementById('btn-reset').addEventListener('click',()=>{
+  dataX=[...exampleX];dataY=[...exampleY];dataLabels=[...exampleLabels];
+  inputPairs.classList.remove('error');
+  renderAll(true);
+});
+
+document.getElementById('btn-fs').addEventListener('click',()=>{
+  const el=document.documentElement;
+  if(!document.fullscreenElement){el.requestFullscreen().then(()=>setTimeout(()=>renderAll(false),100)).catch(()=>{});}
+  else{document.exitFullscreen();}
+});
+document.addEventListener('fullscreenchange',()=>{
+  const btn=document.getElementById('btn-fs');
+  btn.innerHTML=document.fullscreenElement?'&#x26F6; Sair':'&#x26F6; Ecrã inteiro';
+  setTimeout(()=>renderAll(false),100);
+});
+
+/* ========== arranque ========== */
+syncTextarea();
+renderAll(false);
+window.addEventListener('resize',()=>renderAll(false));
+</script>
+</body>
+</html>
