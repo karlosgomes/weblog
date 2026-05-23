@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Reta de Regressão — Simulação Interativa</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:#f8fafc;color:#1e293b;padding:14px 20px 14px 14px;display:flex;flex-direction:column;height:100vh;overflow:hidden}
+h2{text-align:center;font-size:1.25rem;margin-bottom:10px;color:#334155;font-weight:600}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;padding:7px 12px;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.toolbar label{display:flex;align-items:center;gap:4px;font-size:.82rem;cursor:pointer;white-space:nowrap}
+.file-label{padding:5px 12px;background:#2563eb;color:#fff;border-radius:6px;font-size:.82rem;cursor:pointer;transition:background .2s}
+.file-label:hover{background:#1d4ed8}
+.file-label input{display:none}
+.toolbar button{padding:5px 12px;border:none;border-radius:6px;font-size:.82rem;cursor:pointer;transition:background .2s}
+.btn-p{background:#2563eb;color:#fff}.btn-p:hover{background:#1d4ed8}
+.btn-s{background:#e2e8f0;color:#334155}.btn-s:hover{background:#cbd5e1}
+.btn-g{background:#10b981;color:#fff}.btn-g:hover{background:#059669}
+.btn-i{background:#e2e8f0;font-size:1.05rem;padding:5px 9px}.btn-i:hover{background:#cbd5e1}
+.sep{width:1px;height:20px;background:#cbd5e1;margin:0 2px}
+.main{display:flex;gap:14px;flex:1;min-height:0}
+.chart-wrap{flex:1;min-width:0;overflow:hidden;background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:6px;position:relative;display:flex;align-items:stretch}
+canvas{width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}
+.stats{width:220px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;flex-shrink:0;padding-right:2px}
+.stats-section{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.1);padding:10px 12px}
+.stats-section h3{font-size:.82rem;margin-bottom:6px;padding-bottom:4px;border-bottom:2px solid}
+.eq{font-family:'Consolas','Courier New',monospace;font-size:.85rem;font-weight:700;margin-bottom:6px;text-align:center;word-break:break-all}
+.row{display:flex;justify-content:space-between;padding:2px 0;font-size:.8rem}
+.row .lb{color:#64748b}
+.row .vl{font-family:'Consolas',monospace;font-weight:600}
+.h-o{color:#d97706;border-color:#f59e0b}
+.h-g{color:#059669;border-color:#10b981}
+.h-b{color:#2563eb;border-color:#2563eb}
+.legend{display:flex;gap:14px;align-items:center;font-size:.78rem;color:#64748b;margin-top:auto;padding:6px 0}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
+:fullscreen{background:#f8fafc;padding:14px;display:flex;flex-direction:column}
+:fullscreen .main{flex:1}
+@media(prefers-color-scheme:dark){
+body,:fullscreen{background:#0f172a;color:#e2e8f0}
+h2{color:#cbd5e1}
+.toolbar,.chart-wrap,.stats-section{background:#1e293b;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.btn-s,.btn-i{background:#334155;color:#e2e8f0}.btn-s:hover,.btn-i:hover{background:#475569}
+.sep{background:#475569}
+.row .lb{color:#94a3b8}
+.legend{color:#64748b}
+}
+@media(max-width:750px){
+.main{flex-direction:column}
+.stats{width:100%;flex-direction:row;flex-wrap:wrap;overflow-y:visible}
+.stats-section{flex:1;min-width:180px}
+}
+</style>
+</head>
+<body>
+<h2>Reta de Regressão Linear</h2>
+<div class="toolbar">
+  <label class="file-label">Carregar CSV<input type="file" id="file-input" accept=".csv,.txt"></label>
+  <button class="btn-p" id="btn-sample">Dados de exemplo</button>
+  <div class="sep"></div>
+  <label><input type="checkbox" id="chk-line"> Reta de ajuste</label>
+  <label><input type="checkbox" id="chk-resid"> Resíduos</label>
+  <label><input type="checkbox" id="chk-squares"> Quadrados</label>
+  <div class="sep"></div>
+  <button class="btn-g" id="btn-reg">Mostrar regressão</button>
+  <button class="btn-s" id="btn-reset">Repor</button>
+  <button class="btn-i" id="btn-fs" title="Ecrã inteiro">⛶</button>
+</div>
+<div class="main">
+  <div class="chart-wrap"><canvas id="chart"></canvas></div>
+  <div class="stats">
+    <div class="stats-section" id="sec-user" style="display:none">
+      <h3 class="h-o">A minha reta</h3>
+      <div class="eq" id="user-eq">—</div>
+      <div class="row"><span class="lb">a (declive)</span><span class="vl" id="user-a">—</span></div>
+      <div class="row"><span class="lb">b (ordenada)</span><span class="vl" id="user-b">—</span></div>
+      <div class="row"><span class="lb">SQR</span><span class="vl" id="user-sqr">—</span></div>
+      <div class="row"><span class="lb">R²</span><span class="vl" id="user-r2">—</span></div>
+    </div>
+    <div class="stats-section" id="sec-reg" style="display:none">
+      <h3 class="h-g">Reta de regressão</h3>
+      <div class="eq" id="reg-eq">—</div>
+      <div class="row"><span class="lb">a (declive)</span><span class="vl" id="reg-a">—</span></div>
+      <div class="row"><span class="lb">b (ordenada)</span><span class="vl" id="reg-b">—</span></div>
+      <div class="row"><span class="lb">SQR</span><span class="vl" id="reg-sqr">—</span></div>
+      <div class="row"><span class="lb">R²</span><span class="vl" id="reg-r2">—</span></div>
+    </div>
+    <div class="stats-section" id="sec-data" style="display:none">
+      <h3 class="h-b">Correlação</h3>
+      <div class="row"><span class="lb">n</span><span class="vl" id="data-n">—</span></div>
+      <div class="row"><span class="lb">r (Pearson)</span><span class="vl" id="data-r">—</span></div>
+      <div class="row"><span class="lb">r²</span><span class="vl" id="data-r2">—</span></div>
+    </div>
+    <div class="legend">
+      <span><i style="background:#f59e0b"></i> A minha reta</span>
+      <span><i style="background:#10b981"></i> Regressão</span>
+    </div>
+  </div>
+</div>
+<script>
+const SAMPLE={
+  label:'Horas de estudo vs. Classificação (20 alunos)',
+  xLabel:'Horas de estudo',
+  yLabel:'Classificação (%)',
+  data:[
+    {x:4.4,y:50.2},{x:9.6,y:89.1},{x:7.6,y:70.6},{x:6.4,y:60.6},
+    {x:2.4,y:50.2},{x:2.4,y:41.8},{x:1.5,y:37.6},{x:8.8,y:75.4},
+    {x:6.4,y:65.0},{x:7.4,y:74.4},{x:1.2,y:29.7},{x:9.7,y:90.0},
+    {x:8.5,y:77.7},{x:2.9,y:44.5},{x:2.6,y:41.1},{x:2.7,y:54.0},
+    {x:3.7,y:50.9},{x:5.7,y:58.1},{x:4.9,y:62.5},{x:3.6,y:44.2}
+  ]
+};
+
+let rawData=[],origData=[],ctrl=[{x:0,y:0},{x:0,y:0}],dragIdx=-1,dragDataIdx=-1;
+let lineOn=false,residOn=false,squaresOn=false,regOn=false;
+let hoverIdx=-1; // índice do ponto sob o cursor
+let reg={a:0,b:0,r:0,r2:0,mx:0,my:0,sstot:0};
+let ax={xMin:0,xMax:10,yMin:0,yMax:100,xStep:1,yStep:10};
+let xLabel='x',yLabel='y';
+
+const cvs=document.getElementById('chart');
+const cx=cvs.getContext('2d');
+const dpr=window.devicePixelRatio||1;
+const M={top:20,right:25,bottom:90,left:52};
+
+function pw(){return cvs.width/dpr-M.left-M.right}
+function ph(){return cvs.height/dpr-M.top-M.bottom}
+function tx(x){return M.left+(x-ax.xMin)/(ax.xMax-ax.xMin)*pw()}
+function ty(y){return M.top+ph()-(y-ax.yMin)/(ax.yMax-ax.yMin)*ph()}
+function fx(px){return ax.xMin+(px-M.left)/pw()*(ax.xMax-ax.xMin)}
+function fy(py){return ax.yMin+(ph()-(py-M.top))/ph()*(ax.yMax-ax.yMin)}
+function isDark(){return matchMedia('(prefers-color-scheme:dark)').matches}
+
+function niceAxis(dMin,dMax,tgt){
+  tgt=tgt||7;let range=dMax-dMin;if(range===0)range=1;
+  const pad=range*0.08;let lo=dMin-pad,hi=dMax+pad;
+  const rough=(hi-lo)/tgt,mag=Math.pow(10,Math.floor(Math.log10(rough))),res=rough/mag;
+  let step;
+  if(res<=1.5)step=mag;else if(res<=3)step=2*mag;else if(res<=7)step=5*mag;else step=10*mag;
+  lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
+  return{min:lo,max:hi,step};
+}
+function niceLabel(v){
+  if(Math.abs(v)<1e-10)return'0';
+  if(Number.isInteger(v))return v.toString();
+  if(Math.abs(v)>=1000)return v.toFixed(0);
+  return v.toFixed(1);
+}
+
+function parseCSV(text){
+  const lines=text.trim().split(/\r?\n/).filter(l=>l.trim());
+  if(lines.length<2)return[];
+  const sep=lines[0].includes(';')?';':',';
+  const parseN=s=>{s=s.trim();if(sep===';')s=s.replace(',','.');return parseFloat(s)};
+  let start=0;const hdr=lines[0].split(sep);
+  if(isNaN(parseN(hdr[0]))||isNaN(parseN(hdr[1]))){xLabel=hdr[0].trim();yLabel=hdr[1].trim();start=1}
+  const data=[];
+  for(let i=start;i<lines.length;i++){
+    const p=lines[i].split(sep);
+    if(p.length>=2){const x=parseN(p[0]),y=parseN(p[1]);if(!isNaN(x)&&!isNaN(y))data.push({x,y})}
+  }
+  return data;
+}
+
+function computeStats(){
+  const n=rawData.length;if(n<2)return;
+  let sx=0,sy=0,sxx=0,syy=0,sxy=0;
+  for(const p of rawData){sx+=p.x;sy+=p.y;sxx+=p.x*p.x;syy+=p.y*p.y;sxy+=p.x*p.y}
+  const mx=sx/n,my=sy/n,vx=sxx/n-mx*mx,vy=syy/n-my*my,cov=sxy/n-mx*my;
+  const r=(vx>0&&vy>0)?cov/Math.sqrt(vx*vy):0;
+  const a=vx>0?cov/vx:0,b=my-a*mx;
+  let sstot=0;for(const p of rawData)sstot+=(p.y-my)**2;
+  reg={a,b,r,r2:r*r,mx,my,sstot};
+}
+
+function userLine(){
+  if(ctrl[0].x===ctrl[1].x)return{a:Infinity,b:0};
+  const a=(ctrl[1].y-ctrl[0].y)/(ctrl[1].x-ctrl[0].x),b=ctrl[0].y-a*ctrl[0].x;
+  return{a,b};
+}
+function calcSQR(a,b){let s=0;for(const p of rawData)s+=(p.y-(a*p.x+b))**2;return s}
+function userR2(){if(reg.sstot===0)return 0;const{a,b}=userLine();return 1-calcSQR(a,b)/reg.sstot}
+
+function resize(){
+  // Reset canvas inline size to let flex layout recalculate freely
+  cvs.style.width='100%';cvs.style.height='100%';
+  const rect=cvs.getBoundingClientRect();
+  cvs.width=rect.width*dpr;cvs.height=rect.height*dpr;
+  cvs.style.width=rect.width+'px';cvs.style.height=rect.height+'px';
+  cx.setTransform(dpr,0,0,dpr,0,0);draw();
+}
+
+function draw(){
+  const w=cvs.width/dpr,h=cvs.height/dpr;
+  cx.clearRect(0,0,w,h);
+  if(!rawData.length){
+    drawGrid();drawAxes();
+    cx.fillStyle='#94a3b8';cx.font='.9rem sans-serif';cx.textAlign='center';
+    cx.fillText('Clique no gráfico para criar pontos, carregue CSV ou use dados de exemplo',w/2,M.top+ph()/2);
+    return;
+  }
+  drawGrid();drawAxes();
+  // Quadrados dos resíduos (sob tudo)
+  if(squaresOn&&lineOn){const{a,b}=userLine();if(a!==Infinity)drawSquares(a,b,'rgba(245,158,11,0.15)')}
+  if(squaresOn&&regOn)drawSquares(reg.a,reg.b,'rgba(16,185,129,0.15)');
+  // Resíduos lineares
+  if(residOn&&lineOn){const{a,b}=userLine();if(a!==Infinity)drawResiduals(a,b,'rgba(245,158,11,0.35)')}
+  if(residOn&&regOn)drawResiduals(reg.a,reg.b,'rgba(16,185,129,0.35)');
+  // Linhas
+  if(lineOn){const{a,b}=userLine();if(a!==Infinity)drawFullLine(a,b,'#f59e0b',[])}
+  if(regOn)drawFullLine(reg.a,reg.b,'#10b981',[10,6]);
+  drawPoints();
+  if(lineOn)drawCtrlPts();
+  // Quadrado resumo (sobre tudo, no canto)
+  if(squaresOn&&lineOn){const{a,b}=userLine();if(a!==Infinity)drawSummarySquare(a,b,'rgba(245,158,11,0.3)','A minha reta')}
+  if(squaresOn&&regOn){
+    // Desloca o segundo quadrado resumo para baixo do primeiro
+    const sqrU=lineOn?calcSQR(userLine().a,userLine().b):0;
+    const maxSide=Math.min(pw(),ph())*0.25;
+    const ratioU=reg.sstot>0?Math.min(sqrU/reg.sstot,1):1;
+    const offsetY=lineOn?maxSide*Math.sqrt(ratioU)+38:0;
+    drawSummarySquareAt(reg.a,reg.b,'rgba(16,185,129,0.3)','Regressão',offsetY);
+  }
+  drawTooltip();
+  drawCorrelationBar();
+  updateStats();
+}
+
+function drawGrid(){
+  cx.save();cx.strokeStyle=isDark()?'rgba(255,255,255,0.06)':'rgba(0,0,0,0.06)';cx.lineWidth=1;
+  for(let x=ax.xMin;x<=ax.xMax+ax.xStep*0.01;x+=ax.xStep){
+    const px=tx(x);cx.beginPath();cx.moveTo(px,M.top);cx.lineTo(px,M.top+ph());cx.stroke();
+  }
+  for(let y=ax.yMin;y<=ax.yMax+ax.yStep*0.01;y+=ax.yStep){
+    const py=ty(y);cx.beginPath();cx.moveTo(M.left,py);cx.lineTo(M.left+pw(),py);cx.stroke();
+  }
+  cx.restore();
+}
+
+function drawAxes(){
+  cx.save();const dk=isDark();
+  cx.strokeStyle=dk?'#94a3b8':'#334155';cx.fillStyle=dk?'#94a3b8':'#334155';cx.lineWidth=1.5;
+  cx.beginPath();cx.moveTo(M.left,M.top+ph());cx.lineTo(M.left+pw(),M.top+ph());cx.stroke();
+  cx.beginPath();cx.moveTo(M.left,M.top);cx.lineTo(M.left,M.top+ph());cx.stroke();
+  cx.font='11px sans-serif';cx.textAlign='center';cx.textBaseline='top';
+  for(let x=ax.xMin;x<=ax.xMax+ax.xStep*0.01;x+=ax.xStep){
+    const px=tx(x);cx.beginPath();cx.moveTo(px,M.top+ph());cx.lineTo(px,M.top+ph()+4);cx.stroke();
+    cx.fillText(niceLabel(x),px,M.top+ph()+6);
+  }
+  // Label x: abaixo dos ticks, à direita
+  cx.font='italic 13px sans-serif';cx.textAlign='right';cx.textBaseline='top';
+  cx.fillText(xLabel,M.left+pw(),M.top+ph()+20);
+  cx.textAlign='right';cx.textBaseline='middle';cx.font='11px sans-serif';
+  for(let y=ax.yMin;y<=ax.yMax+ax.yStep*0.01;y+=ax.yStep){
+    const py=ty(y);cx.beginPath();cx.moveTo(M.left,py);cx.lineTo(M.left-4,py);cx.stroke();
+    cx.fillText(niceLabel(y),M.left-7,py);
+  }
+  // Label y: no topo do eixo
+  cx.font='italic 13px sans-serif';cx.textAlign='center';cx.textBaseline='bottom';
+  cx.fillText(yLabel,M.left,M.top-5);
+  cx.restore();
+}
+
+function drawPoints(){
+  cx.save();const dk=isDark();
+  for(const p of rawData){
+    cx.beginPath();cx.arc(tx(p.x),ty(p.y),5,0,Math.PI*2);
+    cx.fillStyle=dk?'#60a5fa':'#2563eb';cx.fill();
+    cx.strokeStyle=dk?'#1e293b':'#fff';cx.lineWidth=1.5;cx.stroke();
+  }
+  cx.restore();
+}
+
+function drawFullLine(a,b,color,dash){
+  cx.save();cx.beginPath();cx.rect(M.left,M.top,pw(),ph());cx.clip();
+  const y0=a*ax.xMin+b,y1=a*ax.xMax+b;
+  cx.setLineDash(dash);cx.strokeStyle=color;cx.lineWidth=2.5;
+  cx.beginPath();cx.moveTo(tx(ax.xMin),ty(y0));cx.lineTo(tx(ax.xMax),ty(y1));cx.stroke();
+  cx.restore();
+}
+
+function drawResiduals(a,b,color){
+  cx.save();cx.beginPath();cx.rect(M.left,M.top,pw(),ph());cx.clip();
+  cx.strokeStyle=color;cx.lineWidth=1.5;
+  for(const p of rawData){
+    const yh=a*p.x+b;cx.beginPath();cx.moveTo(tx(p.x),ty(p.y));cx.lineTo(tx(p.x),ty(yh));cx.stroke();
+  }
+  cx.restore();
+}
+
+function drawSquares(a,b,color){
+  cx.save();cx.beginPath();cx.rect(M.left,M.top,pw(),ph());cx.clip();
+  cx.fillStyle=color;cx.strokeStyle=color.replace(/[\d.]+\)$/,'0.6)');cx.lineWidth=1;
+  for(const p of rawData){
+    const pyData=ty(p.y),pyHat=ty(a*p.x+b);
+    const side=Math.abs(pyData-pyHat);
+    if(side<1)continue;
+    const topY=Math.min(pyData,pyHat);
+    const px=tx(p.x);
+    cx.fillRect(px,topY,side,side);
+    cx.strokeRect(px,topY,side,side);
+  }
+  cx.restore();
+}
+
+function drawSummarySquare(a,b,color,label){drawSummarySquareAt(a,b,color,label,0)}
+function drawSummarySquareAt(a,b,color,label,offsetY){
+  const sqrVal=calcSQR(a,b);
+  const maxSide=Math.min(pw(),ph())*0.25;
+  const ratio=reg.sstot>0?Math.min(sqrVal/reg.sstot,1):1;
+  const side=maxSide*Math.sqrt(ratio);
+  if(side<4)return;
+  const sx=M.left+10,sy=M.top+10+offsetY;
+  cx.save();
+  cx.fillStyle=color;cx.fillRect(sx,sy,side,side);
+  cx.strokeStyle=color.replace(/[\d.]+\)$/,'0.8)');cx.lineWidth=1.5;cx.strokeRect(sx,sy,side,side);
+  cx.fillStyle=isDark()?'#e2e8f0':'#1e293b';
+  cx.font='bold 11px sans-serif';cx.textAlign='left';cx.textBaseline='top';
+  cx.fillText(label,sx,sy+side+4);
+  cx.font='11px Consolas,monospace';
+  cx.fillText('SQR = '+fmtN(sqrVal),sx,sy+side+18);
+  cx.restore();
+}
+
+function drawCtrlPts(){
+  cx.save();
+  for(let i=0;i<2;i++){
+    const px=tx(ctrl[i].x),py=ty(ctrl[i].y);
+    cx.beginPath();cx.arc(px,py,11,0,Math.PI*2);cx.fillStyle='rgba(245,158,11,0.2)';cx.fill();
+    cx.beginPath();cx.arc(px,py,8,0,Math.PI*2);cx.fillStyle='#f59e0b';cx.fill();
+    cx.strokeStyle='#fff';cx.lineWidth=2.5;cx.stroke();
+    cx.fillStyle=isDark()?'#fbbf24':'#92400e';
+    cx.font='bold 11px sans-serif';cx.textAlign='center';cx.textBaseline='bottom';
+    cx.fillText(i===0?'P':'Q',px,py-13);
+  }
+  cx.restore();
+}
+
+function drawTooltip(){
+  if(hoverIdx<0||hoverIdx>=rawData.length)return;
+  const p=rawData[hoverIdx];
+  const px=tx(p.x),py=ty(p.y);
+  const dk=isDark();
+  // Highlight do ponto
+  cx.save();
+  cx.beginPath();cx.arc(px,py,8,0,Math.PI*2);
+  cx.strokeStyle=dk?'#fbbf24':'#d97706';cx.lineWidth=2.5;cx.stroke();
+  // Tooltip box
+  const txt='('+p.x.toFixed(1)+' ; '+p.y.toFixed(1)+')';
+  cx.font='12px Consolas,monospace';
+  const tm=cx.measureText(txt);
+  const pad=5,bw=tm.width+pad*2,bh=20;
+  // Posição: acima do ponto, ajustada se sair do canvas
+  let bx=px-bw/2,by=py-30;
+  if(bx<M.left)bx=M.left+2;
+  if(bx+bw>M.left+pw())bx=M.left+pw()-bw-2;
+  if(by<M.top)by=py+14;
+  // Fundo
+  cx.fillStyle=dk?'rgba(30,41,59,0.92)':'rgba(255,255,255,0.94)';
+  cx.strokeStyle=dk?'#475569':'#cbd5e1';cx.lineWidth=1;
+  cx.beginPath();cx.roundRect(bx,by,bw,bh,4);cx.fill();cx.stroke();
+  // Texto
+  cx.fillStyle=dk?'#e2e8f0':'#1e293b';
+  cx.textAlign='left';cx.textBaseline='middle';
+  cx.fillText(txt,bx+pad,by+bh/2);
+  cx.restore();
+}
+
+function drawCorrelationBar(){
+  if(rawData.length<2)return;
+  const dk=isDark();
+  const barW=Math.min(pw()*0.55,320);
+  const barCx=M.left+pw()/2; // centro horizontal
+  const barY=M.top+ph()+52;  // abaixo do label do eixo x
+  const barL=barCx-barW/2,barR=barCx+barW/2;
+  cx.save();
+  // Valor de r
+  cx.fillStyle=dk?'#cbd5e1':'#334155';
+  cx.font='italic 16px serif';cx.textAlign='center';cx.textBaseline='bottom';
+  cx.fillText('r = '+reg.r.toFixed(3),barCx,barY-14);
+  // Linha principal
+  cx.strokeStyle=dk?'#94a3b8':'#334155';cx.lineWidth=2;
+  cx.beginPath();cx.moveTo(barL,barY);cx.lineTo(barR,barY);cx.stroke();
+  // Ticks e labels
+  const ticks=[-1,-0.5,0,0.5,1];
+  cx.lineWidth=1.5;cx.font='11px sans-serif';cx.textBaseline='top';
+  for(const t of ticks){
+    const px=barL+(t+1)/2*barW;
+    const tickH=(t===-1||t===0||t===1)?8:5;
+    cx.beginPath();cx.moveTo(px,barY-tickH);cx.lineTo(px,barY+tickH);cx.stroke();
+    if(t===-1||t===0||t===1){
+      cx.fillStyle=dk?'#94a3b8':'#334155';
+      cx.textAlign='center';
+      cx.fillText(t===0?'0':t.toString(),px,barY+10);
+    }
+  }
+  // Ponto vermelho do r
+  const rPx=barL+(reg.r+1)/2*barW;
+  cx.beginPath();cx.arc(rPx,barY,7,0,Math.PI*2);
+  cx.fillStyle='#ef4444';cx.fill();
+  cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();
+  cx.restore();
+}
+
+// === Interação (pointer events = mouse + touch) ===
+function getPos(e){const rect=cvs.getBoundingClientRect();return{x:e.clientX-rect.left,y:e.clientY-rect.top}}
+
+function hitTestData(mx,my){
+  for(let i=0;i<rawData.length;i++){
+    const dx=tx(rawData[i].x)-mx,dy=ty(rawData[i].y)-my;
+    if(dx*dx+dy*dy<12*12)return i;
+  }
+  return -1;
+}
+function inPlotArea(px,py){return px>=M.left&&px<=M.left+pw()&&py>=M.top&&py<=M.top+ph()}
+
+cvs.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return; // só botão esquerdo
+  const{x,y}=getPos(e);
+  // 1. Pontos controladores (P, Q)
+  if(lineOn&&rawData.length){
+    for(let i=0;i<2;i++){
+      const dx=tx(ctrl[i].x)-x,dy=ty(ctrl[i].y)-y;
+      if(dx*dx+dy*dy<25*25){dragIdx=i;cvs.setPointerCapture(e.pointerId);e.preventDefault();return}
+    }
+  }
+  // 2. Arrastar ponto de dados existente
+  const dIdx=hitTestData(x,y);
+  if(dIdx>=0){dragDataIdx=dIdx;cvs.setPointerCapture(e.pointerId);e.preventDefault();return}
+  // 3. Criar novo ponto (click em zona vazia dentro do gráfico)
+  if(inPlotArea(x,y)){
+    const nx=fx(x),ny=fy(y);
+    rawData.push({x:Math.round(nx*10)/10,y:Math.round(ny*10)/10});
+    computeStats();
+    // Recolocar controladores se é o primeiro/segundo ponto
+    if(rawData.length<=2){
+      const xr=ax.xMax-ax.xMin;
+      ctrl[0]={x:ax.xMin+xr*0.2,y:reg.my};
+      ctrl[1]={x:ax.xMax-xr*0.2,y:reg.my};
+    }
+    draw();
+  }
+});
+cvs.addEventListener('pointermove',e=>{
+  // Arrastar ponto controlador
+  if(dragIdx>=0){
+    e.preventDefault();const{x,y}=getPos(e);
+    ctrl[dragIdx].x=Math.max(ax.xMin,Math.min(ax.xMax,fx(x)));
+    ctrl[dragIdx].y=Math.max(ax.yMin,Math.min(ax.yMax,fy(y)));
+    draw();return;
+  }
+  // Arrastar ponto de dados
+  if(dragDataIdx>=0){
+    e.preventDefault();const{x,y}=getPos(e);
+    rawData[dragDataIdx].x=Math.round(Math.max(ax.xMin,Math.min(ax.xMax,fx(x)))*10)/10;
+    rawData[dragDataIdx].y=Math.round(Math.max(ax.yMin,Math.min(ax.yMax,fy(y)))*10)/10;
+    computeStats();hoverIdx=dragDataIdx;draw();return;
+  }
+  const{x,y}=getPos(e);
+  // Hover sobre pontos controladores
+  let ctrlHover=false;
+  if(lineOn&&rawData.length){
+    for(let i=0;i<2;i++){const dx=tx(ctrl[i].x)-x,dy=ty(ctrl[i].y)-y;if(dx*dx+dy*dy<25*25){ctrlHover=true;break}}
+  }
+  // Hover sobre pontos de dados
+  const newHover=hitTestData(x,y);
+  if(newHover!==hoverIdx){hoverIdx=newHover;draw()}
+  cvs.style.cursor=ctrlHover?'grab':hoverIdx>=0?'pointer':inPlotArea(x,y)?'crosshair':'default';
+});
+cvs.addEventListener('pointerup',()=>{dragIdx=-1;dragDataIdx=-1});
+cvs.addEventListener('pointercancel',()=>{dragIdx=-1;dragDataIdx=-1});
+cvs.addEventListener('pointerleave',()=>{if(hoverIdx>=0){hoverIdx=-1;draw()}});
+
+// === Right-click para apagar ponto ===
+cvs.addEventListener('contextmenu',e=>{
+  e.preventDefault();
+  if(rawData.length<=2)return;
+  const{x,y}=getPos(e);
+  const idx=hitTestData(x,y);
+  if(idx<0)return;
+  rawData.splice(idx,1);
+  hoverIdx=-1;
+  computeStats();
+  draw();
+});
+
+// === Estatísticas ===
+function fmtEq(a,b){
+  const as=a.toFixed(3),bs=Math.abs(b).toFixed(3);
+  return 'y = '+as+'x '+(b>=0?'+ ':'− ')+bs;
+}
+function fmtN(v){
+  if(Math.abs(v)>=10000)return v.toFixed(0);
+  if(Math.abs(v)>=100)return v.toFixed(1);
+  if(Math.abs(v)>=1)return v.toFixed(2);
+  return v.toFixed(4);
+}
+
+function updateStats(){
+  const secU=document.getElementById('sec-user'),secR=document.getElementById('sec-reg'),secD=document.getElementById('sec-data');
+  if(!rawData.length){secU.style.display=secR.style.display=secD.style.display='none';return}
+  secD.style.display='';
+  document.getElementById('data-n').textContent=rawData.length;
+  document.getElementById('data-r').textContent=reg.r.toFixed(4);
+  document.getElementById('data-r2').textContent=reg.r2.toFixed(4);
+  if(lineOn){
+    const{a,b}=userLine();
+    if(a===Infinity){secU.style.display='none'}
+    else{
+      secU.style.display='';
+      document.getElementById('user-eq').textContent=fmtEq(a,b);
+      document.getElementById('user-a').textContent=a.toFixed(4);
+      document.getElementById('user-b').textContent=fmtN(b);
+      document.getElementById('user-sqr').textContent=fmtN(calcSQR(a,b));
+      document.getElementById('user-r2').textContent=userR2().toFixed(4);
+    }
+  }else{secU.style.display='none'}
+  if(regOn){
+    secR.style.display='';
+    document.getElementById('reg-eq').textContent=fmtEq(reg.a,reg.b);
+    document.getElementById('reg-a').textContent=reg.a.toFixed(4);
+    document.getElementById('reg-b').textContent=fmtN(reg.b);
+    document.getElementById('reg-sqr').textContent=fmtN(calcSQR(reg.a,reg.b));
+    document.getElementById('reg-r2').textContent=reg.r2.toFixed(4);
+  }else{secR.style.display='none'}
+}
+
+function loadData(data,xl,yl){
+  origData=data.map(p=>({x:p.x,y:p.y})); // cópia para repor
+  rawData=data;xLabel=xl||'x';yLabel=yl||'y';
+  computeStats();
+  const xs=data.map(p=>p.x),ys=data.map(p=>p.y);
+  const aX=niceAxis(Math.min(...xs),Math.max(...xs));
+  const aY=niceAxis(Math.min(...ys),Math.max(...ys));
+  ax={xMin:aX.min,xMax:aX.max,xStep:aX.step,yMin:aY.min,yMax:aY.max,yStep:aY.step};
+  const xr=ax.xMax-ax.xMin;
+  ctrl[0]={x:ax.xMin+xr*0.2,y:reg.my};
+  ctrl[1]={x:ax.xMax-xr*0.2,y:reg.my};
+  lineOn=false;regOn=false;residOn=false;squaresOn=false;
+  document.getElementById('chk-line').checked=false;
+  document.getElementById('chk-resid').checked=false;
+  document.getElementById('chk-squares').checked=false;
+  document.getElementById('btn-reg').textContent='Mostrar regressão';
+  resize();
+}
+
+document.getElementById('file-input').addEventListener('change',e=>{
+  const file=e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    xLabel='x';yLabel='y';
+    const data=parseCSV(ev.target.result);
+    if(data.length<2){alert('Ficheiro inválido ou sem dados suficientes.');return}
+    loadData(data,xLabel,yLabel);
+  };
+  reader.readAsText(file);
+});
+
+document.getElementById('btn-sample').addEventListener('click',()=>{
+  loadData(SAMPLE.data.map(p=>({x:p.x,y:p.y})),SAMPLE.xLabel,SAMPLE.yLabel);
+});
+document.getElementById('chk-line').addEventListener('change',e=>{lineOn=e.target.checked;draw()});
+document.getElementById('chk-resid').addEventListener('change',e=>{residOn=e.target.checked;draw()});
+document.getElementById('chk-squares').addEventListener('change',e=>{squaresOn=e.target.checked;draw()});
+document.getElementById('btn-reg').addEventListener('click',()=>{
+  if(!rawData.length)return;regOn=!regOn;
+  document.getElementById('btn-reg').textContent=regOn?'Ocultar regressão':'Mostrar regressão';draw();
+});
+document.getElementById('btn-reset').addEventListener('click',()=>{
+  if(origData.length){
+    // Recarregar dados originais (CSV ou exemplo)
+    loadData(origData.map(p=>({x:p.x,y:p.y})),xLabel,yLabel);
+  }else{
+    // Limpar tudo (pontos criados manualmente)
+    rawData=[];origData=[];
+    reg={a:0,b:0,r:0,r2:0,mx:0,my:0,sstot:0};
+    lineOn=false;regOn=false;residOn=false;squaresOn=false;hoverIdx=-1;
+    document.getElementById('chk-line').checked=false;
+    document.getElementById('chk-resid').checked=false;
+    document.getElementById('chk-squares').checked=false;
+    document.getElementById('btn-reg').textContent='Mostrar regressão';
+    draw();
+  }
+});
+document.getElementById('btn-fs').addEventListener('click',()=>{
+  if(!document.fullscreenElement)document.documentElement.requestFullscreen();
+  else document.exitFullscreen();
+});
+document.addEventListener('fullscreenchange',()=>{resize();setTimeout(resize,150)});
+let resizeTimer;
+window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(resize,50)});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>draw());
+resize();
+</script>
+</body>
+</html>
