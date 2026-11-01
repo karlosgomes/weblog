@@ -248,35 +248,17 @@ Figura&nbsp;1: O <code>Epsilon</code> é um sistema operativo de calculadora gr�
 </div>
 <p>Pode experimentar o <code>Epsilon</code> abaixo. Pode ainda consultar o código-fonte e reportar problemas ou sugerir alterações em <a href="https://github.com/numworks/epsilon">github.com/numworks/epsilon</a>.</p>
 <p align="center">
-<button type="button" class="btn btn-outline-secondary btn-sm" onclick="ecraInteiroEpsilon()">⛶ Ampliar</button>
-<a class="btn btn-outline-secondary btn-sm" href="https://www.numworks.com/simulator/" target="_blank" rel="noopener">Abrir no site da NumWorks ↗</a>
-</p>
-<p align="center">
 <iframe src="https://www.numworks.com/simulator/embed/" width="368px" height="720px"></iframe><script src="https://www.numworks.com/simulator/embed.js"></script>
 </p>
+<p align="center">
+<a class="btn btn-outline-secondary btn-sm" href="https://www.numworks.com/simulator/" target="_blank" rel="noopener">Abrir no site da NumWorks ↗</a>
+</p>
 <style>
+/* o emulador maximizado (controlos do embed.js, no canto superior direito) fica por cima do menu do weblog */
 .winbox { z-index: 2000 !important; }
-#fechar-epsilon { position: fixed; top: 8px; right: 12px; z-index: 2001; }
 /* a captura do ecrã do embed.js só funciona no site da NumWorks (o browser bloqueia o acesso ao iframe de outro site) */
 .nws-screenshot { display: none !important; }
 </style>
-<script>
-// a calculadora ocupa toda a página, dentro da janela do browser (✕ ou Esc para voltar): usa os controlos do próprio
-// embed.js da NumWorks (destacar e maximizar); com espaço, o simulador mostra também o ecrã da calculadora ampliado
-function ecraInteiroEpsilon() {
-  document.querySelector('.nws-pop')?.click();
-  setTimeout(() => document.querySelector('.nws-fullscreen')?.click(), 50);
-  const b = document.createElement('button');
-  b.id = 'fechar-epsilon'; b.type = 'button'; b.className = 'btn btn-secondary btn-sm'; b.textContent = '✕ Fechar';
-  b.onclick = fecharEpsilon;
-  document.body.appendChild(b);
-}
-function fecharEpsilon() {
-  document.querySelector('.nws-placeholder btn')?.click();
-  document.getElementById('fechar-epsilon')?.remove();
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') fecharEpsilon(); });
-</script>
 
 
 </section>
