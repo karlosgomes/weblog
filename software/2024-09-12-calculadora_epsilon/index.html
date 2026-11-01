@@ -250,6 +250,16 @@ Figura&nbsp;1: O <code>Epsilon</code> é um sistema operativo de calculadora gr�
 <p align="center">
 <iframe src="https://www.numworks.com/simulator/embed/" width="368px" height="720px"></iframe><script src="https://www.numworks.com/simulator/embed.js"></script>
 </p>
+<p align="center">
+<button type="button" class="btn btn-outline-secondary btn-sm" onclick="ecraInteiroEpsilon()">⛶ Ecrã inteiro</button>
+</p>
+<script>
+// a calculadora em ecrã inteiro (Esc para sair); com o ecrã largo, o simulador mostra também o ecrã da calculadora ampliado
+function ecraInteiroEpsilon() {
+  const f = document.querySelector('iframe[src*="numworks.com/simulator"]');
+  (f.requestFullscreen || f.webkitRequestFullscreen).call(f);
+}
+</script>
 
 
 </section>
