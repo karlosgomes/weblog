@@ -81,14 +81,14 @@
     "href": "software/2024-09-12-calculadora_epsilon/index.html",
     "title": "Epsilon: Sistema Operativo de Calculadora Gráfica",
     "section": "",
-    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui oito aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda aceder ao código fonte e participar no seu desenvolvimento em github.com/numworks/epsilon."
+    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui onze aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda consultar o código-fonte e reportar problemas ou sugerir alterações em github.com/numworks/epsilon."
   },
   {
     "objectID": "software/2024-09-12-calculadora_epsilon/index.html#epsilon",
     "href": "software/2024-09-12-calculadora_epsilon/index.html#epsilon",
     "title": "Epsilon: Sistema Operativo de Calculadora Gráfica",
     "section": "",
-    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui oito aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda aceder ao código fonte e participar no seu desenvolvimento em github.com/numworks/epsilon."
+    "text": "Figura 1: O Epsilon é um sistema operativo de calculadora gráfica de elevado desempenho. Inclui onze aplicações que abrangem o currículo de matemática do ensino secundário.\n\n\n\nPode experimentar o Epsilon abaixo. Pode ainda consultar o código-fonte e reportar problemas ou sugerir alterações em github.com/numworks/epsilon."
   },
   {
     "objectID": "reflexoes/2024-06-23-Trigonometria-06/Trigonometria-06-revealjs.html#o-problema",
@@ -382,27 +382,27 @@
     "href": "software/2026-09-30-matematica-a-z/index.html",
     "title": "Matemática A...Z: ver para compreender",
     "section": "",
-    "text": "Figura 1: Cada problema do Matemática A...Z tem o enunciado à esquerda e uma animação à direita.\n\n\n\nO Matemática A...Z é uma apresentação com resumos teóricos e problemas selecionados de Matemática A, cada um acompanhado por uma animação interativa feita com p5.js. Em cada problema, o enunciado fica ao lado da animação, que se controla com cursores e botões. A apresentação usa Reveal.js e tem caneta e quadro branco para escrever sobre os slides durante a aula."
+    "text": "Figura 1: Cada problema do Matemática A...Z tem o enunciado à esquerda e uma animação à direita.\n\n\n\nO Matemática A...Z é uma apresentação com resumos teóricos e problemas selecionados de Matemática, cada um acompanhado por uma animação interativa feita com p5.js. Em cada problema, o enunciado fica ao lado da animação, que se controla com cursores e botões. A apresentação usa Reveal.js e tem caneta e quadro branco para escrever sobre os slides durante a aula."
   },
   {
     "objectID": "software/2026-09-30-matematica-a-z/index.html#apresentacao",
     "href": "software/2026-09-30-matematica-a-z/index.html#apresentacao",
     "title": "Matemática A...Z: ver para compreender",
     "section": "Apresentação",
-    "text": "Figura 1: Cada problema do Matemática A...Z tem o enunciado à esquerda e uma animação à direita.\n\n\n\nO Matemática A...Z é uma apresentação com resumos teóricos e problemas selecionados de Matemática A, cada um acompanhado por uma animação interativa feita com p5.js. Em cada problema, o enunciado fica ao lado da animação, que se controla com cursores e botões. A apresentação usa Reveal.js e tem caneta e quadro branco para escrever sobre os slides durante a aula."
+    "text": "Figura 1: Cada problema do Matemática A...Z tem o enunciado à esquerda e uma animação à direita.\n\n\n\nO Matemática A...Z é uma apresentação com resumos teóricos e problemas selecionados de Matemática, cada um acompanhado por uma animação interativa feita com p5.js. Em cada problema, o enunciado fica ao lado da animação, que se controla com cursores e botões. A apresentação usa Reveal.js e tem caneta e quadro branco para escrever sobre os slides durante a aula."
   },
   {
     "objectID": "software/2026-09-27-apps-matematica/index.html",
     "href": "software/2026-09-27-apps-matematica/index.html",
     "title": "Aplicações Interativas de Matemática",
     "section": "",
-    "text": "Figura 1: As Aplicações Interativas de Matemática reúnem pequenas aplicações para explorar, na aula ou em casa, conceitos de Matemática A.\n\n\n\nAs Aplicações Interativas de Matemática são pequenas aplicações, feitas com p5.js, para explorar conceitos de Matemática A: a função de enrolamento, as funções sinusoidais e os seus parâmetros, a redução ao 1.º quadrante, o oscilador harmónico e as ondas sonoras. Funcionam no browser, no computador ou no smartphone, e várias estão pensadas para projeção na sala de aula."
+    "text": "Figura 1: As Aplicações Interativas de Matemática reúnem pequenas aplicações para explorar, na aula ou em casa, conceitos de Matemática.\n\n\n\nAs Aplicações Interativas de Matemática são pequenas aplicações, feitas com p5.js, para explorar conceitos de Matemática: a função de enrolamento, as funções sinusoidais e os seus parâmetros, a redução ao 1.º quadrante, o oscilador harmónico e as ondas sonoras. Funcionam no browser, no computador ou no smartphone, e várias estão pensadas para projeção na sala de aula."
   },
   {
     "objectID": "software/2026-09-27-apps-matematica/index.html#apresentacao",
     "href": "software/2026-09-27-apps-matematica/index.html#apresentacao",
     "title": "Aplicações Interativas de Matemática",
     "section": "Apresentação",
-    "text": "Figura 1: As Aplicações Interativas de Matemática reúnem pequenas aplicações para explorar, na aula ou em casa, conceitos de Matemática A.\n\n\n\nAs Aplicações Interativas de Matemática são pequenas aplicações, feitas com p5.js, para explorar conceitos de Matemática A: a função de enrolamento, as funções sinusoidais e os seus parâmetros, a redução ao 1.º quadrante, o oscilador harmónico e as ondas sonoras. Funcionam no browser, no computador ou no smartphone, e várias estão pensadas para projeção na sala de aula."
+    "text": "Figura 1: As Aplicações Interativas de Matemática reúnem pequenas aplicações para explorar, na aula ou em casa, conceitos de Matemática.\n\n\n\nAs Aplicações Interativas de Matemática são pequenas aplicações, feitas com p5.js, para explorar conceitos de Matemática: a função de enrolamento, as funções sinusoidais e os seus parâmetros, a redução ao 1.º quadrante, o oscilador harmónico e as ondas sonoras. Funcionam no browser, no computador ou no smartphone, e várias estão pensadas para projeção na sala de aula."
   }
 ]
