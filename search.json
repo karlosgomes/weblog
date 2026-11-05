@@ -396,13 +396,13 @@
     "href": "software/2026-09-27-apps-matematica/index.html",
     "title": "Aplicações Interativas de Matemática",
     "section": "",
-    "text": "Figura 1: As Aplicações Interativas de Matemática reúnem pequenas aplicações para explorar, na aula ou em casa, conceitos de Matemática.\n\n\n\nAs Aplicações Interativas de Matemática são pequenas aplicações, feitas com p5.js, para explorar conceitos de Matemática: a função de enrolamento, as funções sinusoidais e os seus parâmetros, a redução ao 1.º quadrante, o oscilador harmónico e as ondas sonoras. Funcionam no browser, no computador ou no smartphone, e várias estão pensadas para projeção na sala de aula."
+    "text": "Figura 1: As Aplicações Interativas de Matemática reúnem pequenas aplicações para explorar, na aula ou em casa, conceitos de Matemática.\n\n\n\nAs Aplicações Interativas de Matemática são pequenas aplicações, feitas em JavaScript, com KaTeX para as fórmulas, para explorar conceitos de Matemática: a função de enrolamento, as funções sinusoidais e os seus parâmetros, a redução ao 1.º quadrante, o oscilador harmónico e as ondas sonoras. Funcionam no browser, no computador ou no smartphone, e várias estão pensadas para projeção na sala de aula."
   },
   {
     "objectID": "software/2026-09-27-apps-matematica/index.html#apresentacao",
     "href": "software/2026-09-27-apps-matematica/index.html#apresentacao",
     "title": "Aplicações Interativas de Matemática",
     "section": "Apresentação",
-    "text": "Figura 1: As Aplicações Interativas de Matemática reúnem pequenas aplicações para explorar, na aula ou em casa, conceitos de Matemática.\n\n\n\nAs Aplicações Interativas de Matemática são pequenas aplicações, feitas com p5.js, para explorar conceitos de Matemática: a função de enrolamento, as funções sinusoidais e os seus parâmetros, a redução ao 1.º quadrante, o oscilador harmónico e as ondas sonoras. Funcionam no browser, no computador ou no smartphone, e várias estão pensadas para projeção na sala de aula."
+    "text": "Figura 1: As Aplicações Interativas de Matemática reúnem pequenas aplicações para explorar, na aula ou em casa, conceitos de Matemática.\n\n\n\nAs Aplicações Interativas de Matemática são pequenas aplicações, feitas em JavaScript, com KaTeX para as fórmulas, para explorar conceitos de Matemática: a função de enrolamento, as funções sinusoidais e os seus parâmetros, a redução ao 1.º quadrante, o oscilador harmónico e as ondas sonoras. Funcionam no browser, no computador ou no smartphone, e várias estão pensadas para projeção na sala de aula."
   }
 ]
