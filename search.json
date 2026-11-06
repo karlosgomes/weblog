@@ -396,13 +396,13 @@
     "href": "software/2026-09-27-apps-matematica/index.html",
     "title": "Aplicações Interativas de Matemática",
     "section": "",
-    "text": "Figura 1: As Aplicações Interativas de Matemática são pequenas aplicações, feitas em JavaScript, com KaTeX para as fórmulas, para explorar conceitos de Matemática. Funcionam no browser, no computador ou no smartphone, sem instalar nada, e várias estão pensadas para projeção na sala de aula."
+    "text": "Figura 1: As Aplicações Interativas de Matemática são pequenas aplicações, feitas em JavaScript, com KaTeX para as fórmulas, para explorar conceitos de Matemática. Funcionam no browser, no computador ou no smartphone, sem instalar nada, e várias estão pensadas para projeção na sala de aula. A Função sinusoidal simples, a da imagem, é desenhada com p5.js."
   },
   {
     "objectID": "software/2026-09-27-apps-matematica/index.html#apresentacao",
     "href": "software/2026-09-27-apps-matematica/index.html#apresentacao",
     "title": "Aplicações Interativas de Matemática",
     "section": "Apresentação",
-    "text": "Figura 1: As Aplicações Interativas de Matemática são pequenas aplicações, feitas em JavaScript, com KaTeX para as fórmulas, para explorar conceitos de Matemática. Funcionam no browser, no computador ou no smartphone, sem instalar nada, e várias estão pensadas para projeção na sala de aula."
+    "text": "Figura 1: As Aplicações Interativas de Matemática são pequenas aplicações, feitas em JavaScript, com KaTeX para as fórmulas, para explorar conceitos de Matemática. Funcionam no browser, no computador ou no smartphone, sem instalar nada, e várias estão pensadas para projeção na sala de aula. A Função sinusoidal simples, a da imagem, é desenhada com p5.js."
   }
 ]
