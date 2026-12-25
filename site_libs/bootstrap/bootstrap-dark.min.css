@@ -21,3 +21,6 @@ nav.quarto-secondary-nav.color-navbar h1,nav.quarto-secondary-nav.color-navbar .
 /* modo escuro: código em linha (ex.: `shiny`, `R`) com fundo escuro (o darkly deixava-o quase branco, com texto claro por cima) */
 :root{--bs-code-color:#d8a7ff}
 code,p code:not(.sourceCode),li code:not(.sourceCode),td code:not(.sourceCode){background-color:#343434}
+
+/* faixa do título mais baixa (2026-12-25): 76px e título 28px em vez de 126px e 34px */
+@media(min-width: 992px){.quarto-title-banner{padding-top:21px;padding-bottom:21px}.quarto-title-banner h1.title{font-size:28px}}
